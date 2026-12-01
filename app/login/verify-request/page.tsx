@@ -44,6 +44,7 @@ export default async function VerifyRequestPage({
         </p>
 
         <Link
+          prefetch={false}
           href="/login"
           className="mt-6 inline-flex items-center justify-center rounded-lg border border-border bg-canvas px-4 py-2 text-sm font-medium text-fg-default transition-colors hover:bg-canvas-subtle"
         >

@@ -183,6 +183,7 @@ export function SearchClient() {
 
               return (
                 <Link
+                  prefetch={false}
                   key={`${result.type}-${result.slug}`}
                   href={href}
                   className="group flex items-start gap-4 rounded-xl border border-border bg-canvas p-4 transition-all hover:border-accent-fg hover:shadow-sm"

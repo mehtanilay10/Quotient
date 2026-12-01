@@ -38,6 +38,7 @@ export default async function LoginErrorPage({
         <p className="mt-2 text-sm text-fg-muted">{message}</p>
 
         <Link
+          prefetch={false}
           href="/login"
           className="mt-6 inline-flex items-center justify-center rounded-lg bg-accent-fg px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-emphasis"
         >

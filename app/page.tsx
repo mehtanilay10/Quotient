@@ -256,6 +256,7 @@ export default function HomePage() {
               );
               return (
                 <Link
+                  prefetch={false}
                   key={course.id}
                   href={`/${category}/courses/${course.slug}`}
                   className="group flex flex-col gap-3 rounded-xl border border-border bg-canvas p-5 transition-all hover:-translate-y-0.5 hover:border-accent-fg/50 hover:shadow-md"
@@ -306,6 +307,7 @@ export default function HomePage() {
               </p>
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Link
+                  prefetch={false}
                   href={
                     firstCourse
                       ? `/${getCourseCategory(firstCourse.slug)}/courses/${firstCourse.slug}`
@@ -320,6 +322,7 @@ export default function HomePage() {
                   />
                 </Link>
                 <Link
+                  prefetch={false}
                   href="/search"
                   className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 font-medium text-fg-default transition-colors hover:bg-canvas-subtle"
                 >

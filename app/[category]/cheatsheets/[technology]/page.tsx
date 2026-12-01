@@ -87,6 +87,7 @@ export default async function CheatsheetPage({
 
         <div className="mb-8">
           <Link
+            prefetch={false}
             href={`/${category}/cheatsheets`}
             className="inline-flex items-center gap-1 text-sm text-fg-muted transition-colors hover:text-accent-fg"
           >

@@ -51,6 +51,7 @@ export function LessonCard({
   if (variant === "list") {
     return (
       <Link
+        prefetch={false}
         href={lessonHref}
         className={cn(
           "group flex items-center gap-3 rounded-lg border border-border bg-canvas p-3",
@@ -88,6 +89,7 @@ export function LessonCard({
 
   return (
     <Link
+      prefetch={false}
       href={lessonHref}
       className={cn(
         "group flex flex-col rounded-xl border border-border bg-canvas p-4",

@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://quotient.dev";
-
+// Block all crawlers while the site is private. Note this is advisory only —
+// scrapers that ignore robots.txt still generate requests; SITE_REQUIRE_AUTH
+// is the enforcement layer.
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      // API routes are internal; every account page under /user is login-gated.
-      disallow: ["/api/", "/login", "/user/"],
-    },
-    sitemap: `${BASE_URL}/sitemap.xml`,
+    rules: [
+      {
+        userAgent: "*",
+        disallow: "/",
+      },
+    ],
   };
 }

@@ -97,7 +97,7 @@ export function OfflineQueueClient() {
             key={`${item.courseSlug}-${item.moduleSlug}-${item.lessonSlug}`}
             className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-canvas px-4 py-3 transition-colors hover:border-accent-fg"
           >
-            <Link href={href} className="min-w-0 flex-1">
+            <Link prefetch={false} href={href} className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-fg-default group-hover:text-accent-fg transition-colors">
                 {item.title}
               </p>

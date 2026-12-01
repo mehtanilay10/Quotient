@@ -115,6 +115,7 @@ export function BookmarksClient() {
         description="Save lessons, problems, and question answers to find them again quickly."
         action={
           <Link
+            prefetch={false}
             href="/"
             className="rounded-lg bg-accent-emphasis px-4 py-2 text-sm font-medium text-accent-fg"
           >
@@ -181,7 +182,7 @@ export function BookmarksClient() {
                 key={bookmark.id}
                 className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-canvas px-4 py-3 transition-colors hover:border-accent-fg"
               >
-                <Link href={href} className="min-w-0 flex-1">
+                <Link prefetch={false} href={href} className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-fg-default group-hover:text-accent-fg transition-colors truncate">
                     {bookmark.title}
                   </p>

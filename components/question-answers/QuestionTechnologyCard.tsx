@@ -30,6 +30,7 @@ export function QuestionTechnologyCard({
 }: QuestionTechnologyCardProps) {
   return (
     <Link
+      prefetch={false}
       href={`/${category}/question-answers/${slug}`}
       className={cn(
         "group flex flex-col rounded-xl border border-border bg-canvas p-5",

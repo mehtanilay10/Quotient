@@ -53,6 +53,7 @@ export default async function CategoryProblemsPage({ params }: Params) {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {courses.map((course) => (
           <Link
+            prefetch={false}
             key={course.id}
             href={`/${category}/problems/${course.slug}`}
             className="group flex flex-col gap-3 rounded-xl border border-border bg-canvas p-4 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"

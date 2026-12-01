@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 function StepCard({ step, index }: { step: ResolvedRoadmapStep; index: number }) {
   return (
     <Link
+      prefetch={false}
       href={step.href}
       className="group flex items-start gap-3 rounded-lg border border-border bg-canvas p-3 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"
     >

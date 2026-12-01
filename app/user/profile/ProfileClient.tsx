@@ -167,18 +167,21 @@ export function ProfileClient({ user }: ProfileClientProps) {
         )}
         <div className="mt-3 flex flex-wrap gap-2">
           <Link
+            prefetch={false}
             href="/user/progress"
             className="rounded-lg border border-border bg-canvas px-3 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:border-accent-fg hover:text-fg-default"
           >
             View progress
           </Link>
           <Link
+            prefetch={false}
             href="/user/bookmarks"
             className="rounded-lg border border-border bg-canvas px-3 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:border-accent-fg hover:text-fg-default"
           >
             View bookmarks
           </Link>
           <Link
+            prefetch={false}
             href="/user/notes"
             className="rounded-lg border border-border bg-canvas px-3 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:border-accent-fg hover:text-fg-default"
           >

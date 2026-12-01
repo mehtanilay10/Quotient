@@ -66,6 +66,7 @@ export default async function QuestionTechnologyPage({ params }: Params) {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <div className="mb-6">
         <Link
+          prefetch={false}
           href={`/${category}/question-answers`}
           className="inline-flex items-center gap-1 text-sm text-fg-muted transition-colors hover:text-accent-fg"
         >
@@ -105,6 +106,7 @@ export default async function QuestionTechnologyPage({ params }: Params) {
           <div className="space-y-3">
             {group.questions.map((q) => (
               <Link
+                prefetch={false}
                 key={q.id}
                 href={`/${category}/question-answers/${technology}/${q.slug}`}
                 className="group flex items-center gap-4 rounded-lg border border-border bg-canvas p-4 transition-all hover:border-accent-fg hover:shadow-sm"

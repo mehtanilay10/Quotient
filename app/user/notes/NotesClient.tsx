@@ -75,6 +75,7 @@ export function NotesClient() {
         description="Take notes while reading a lesson to capture key ideas and reminders."
         action={
           <Link
+            prefetch={false}
             href="/"
             className="rounded-lg bg-accent-emphasis px-4 py-2 text-sm font-medium text-accent-fg"
           >
@@ -132,7 +133,7 @@ export function NotesClient() {
               key={`${note.courseSlug}-${note.moduleSlug}-${note.lessonSlug}-${idx}`}
               className="rounded-xl border border-border bg-canvas p-4 transition-colors hover:border-accent-fg"
             >
-              <Link href={note.href} className="flex flex-col gap-1.5">
+              <Link prefetch={false} href={note.href} className="flex flex-col gap-1.5">
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-sm font-semibold text-fg-default">{note.title}</p>
                   <span className="shrink-0 text-xs text-fg-subtle">

@@ -224,6 +224,7 @@ export default async function CourseLessonDetailPage({ params }: Params) {
               <div className="mt-10 flex items-center justify-between gap-4 border-t border-border pt-6">
                 {prev ? (
                   <Link
+                    prefetch={false}
                     href={`/${category}/courses/${courseSlug}/${prev.moduleSlug}/${prev.slug}`}
                     data-lesson-nav="prev"
                     className="flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-fg-muted transition-colors hover:border-accent-fg hover:text-accent-fg max-w-[45%]"
@@ -236,6 +237,7 @@ export default async function CourseLessonDetailPage({ params }: Params) {
                 )}
                 {next && (
                   <Link
+                    prefetch={false}
                     href={`/${category}/courses/${courseSlug}/${next.moduleSlug}/${next.slug}`}
                     data-lesson-nav="next"
                     className="flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-fg-muted transition-colors hover:border-accent-fg hover:text-accent-fg max-w-[45%]"

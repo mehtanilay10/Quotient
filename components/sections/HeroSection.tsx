@@ -98,6 +98,7 @@ export function HeroSection({
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
+              prefetch={false}
               href={startHref}
               className="group inline-flex items-center justify-center gap-2 rounded-lg bg-accent-fg px-5 py-3 font-medium text-white shadow-sm transition-all hover:bg-accent-emphasis hover:shadow-md"
             >
@@ -109,6 +110,7 @@ export function HeroSection({
               />
             </Link>
             <Link
+              prefetch={false}
               href={questionsHref}
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-border px-5 py-3 font-medium text-fg-default transition-colors hover:bg-canvas-subtle"
             >

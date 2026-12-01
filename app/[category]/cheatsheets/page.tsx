@@ -53,6 +53,7 @@ export default async function CategoryCheatsheetsPage({ params }: Params) {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {cheatsheets.map((mod) => (
           <Link
+            prefetch={false}
             key={mod.id}
             href={`/${category}/cheatsheets/${mod.slug}`}
             className="group flex flex-col gap-3 rounded-xl border border-border bg-canvas p-4 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"

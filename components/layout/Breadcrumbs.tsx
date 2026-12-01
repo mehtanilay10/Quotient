@@ -18,6 +18,7 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
       className={cn("flex min-w-0 flex-wrap items-center gap-1 text-xs text-fg-muted", className)}
     >
       <Link
+        prefetch={false}
         href="/"
         className="flex shrink-0 items-center gap-1 transition-colors hover:text-fg-default"
       >
@@ -29,7 +30,11 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
         <span key={idx} className="flex items-center gap-1">
           <ChevronRight className="h-3 w-3 shrink-0 text-fg-subtle" aria-hidden="true" />
           {item.href ? (
-            <Link href={item.href} className="transition-colors hover:text-fg-default">
+            <Link
+              prefetch={false}
+              href={item.href}
+              className="transition-colors hover:text-fg-default"
+            >
               {item.label}
             </Link>
           ) : (
@@ -43,7 +48,11 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
         <span className="flex items-center gap-1">
           <ChevronRight className="h-3 w-3 shrink-0 text-fg-subtle" aria-hidden="true" />
           {lastItem.href ? (
-            <Link href={lastItem.href} className="truncate transition-colors hover:text-fg-default">
+            <Link
+              prefetch={false}
+              href={lastItem.href}
+              className="truncate transition-colors hover:text-fg-default"
+            >
               {lastItem.label}
             </Link>
           ) : (

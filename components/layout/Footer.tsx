@@ -51,6 +51,7 @@ export function Footer() {
           {/* Part 1 — brand and what the site is for */}
           <div className="max-w-xl">
             <Link
+              prefetch={false}
               href="/"
               className="inline-flex items-center gap-2 font-semibold text-fg-default transition-colors hover:text-accent-fg"
             >

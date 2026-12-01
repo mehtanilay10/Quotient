@@ -135,6 +135,7 @@ export default async function QuestionAnswerPage({ params }: Params) {
         <div className="mt-10 flex items-center justify-between gap-4 border-t border-border pt-6">
           {prev ? (
             <Link
+              prefetch={false}
               href={`/${category}/question-answers/${technology}/${prev.slug}`}
               data-lesson-nav="prev"
               className="flex max-w-[45%] items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-fg-muted transition-colors hover:border-accent-fg hover:text-accent-fg"
@@ -147,6 +148,7 @@ export default async function QuestionAnswerPage({ params }: Params) {
           )}
           {next && (
             <Link
+              prefetch={false}
               href={`/${category}/question-answers/${technology}/${next.slug}`}
               data-lesson-nav="next"
               className="flex max-w-[45%] items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-fg-muted transition-colors hover:border-accent-fg hover:text-accent-fg"

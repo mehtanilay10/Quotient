@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "Structured courses, coding problems, cheat sheets, and question answers for software engineers — with runnable examples and worked solutions.",
   keywords: ["software engineering", "programming courses", "coding problems", "career"],
   authors: [{ name: "Quotient" }],
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false },
   manifest: "/manifest.json",
   icons: {
     icon: [{ url: "/logo-light.svg", type: "image/svg+xml" }],

@@ -103,6 +103,7 @@ export default function Error({
           Try again
         </button>
         <Link
+          prefetch={false}
           href="/"
           className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-fg-default transition-colors hover:border-accent-fg hover:text-accent-fg"
         >

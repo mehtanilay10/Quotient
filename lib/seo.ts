@@ -39,7 +39,7 @@ export function buildMetadata({
       images: [ogImage],
     },
     alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    robots: { index: false, follow: false },
   };
 }
 

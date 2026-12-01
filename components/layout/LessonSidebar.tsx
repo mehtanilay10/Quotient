@@ -98,6 +98,7 @@ export function LessonSidebar({
                     return (
                       <li key={lesson.slug}>
                         <Link
+                          prefetch={false}
                           href={lessonHref(mod.slug, lesson.slug)}
                           aria-current={isCurrent ? "page" : undefined}
                           className={cn(

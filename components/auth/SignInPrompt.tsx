@@ -53,6 +53,7 @@ export function SignInPrompt({ onDismiss }: { onDismiss?: () => void }) {
           </button>
         </div>
         <Link
+          prefetch={false}
           href={loginHref}
           className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-accent-fg px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-emphasis"
         >

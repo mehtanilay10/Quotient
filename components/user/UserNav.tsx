@@ -55,6 +55,7 @@ export function UserNav() {
           return (
             <li key={item.href}>
               <Link
+                prefetch={false}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(

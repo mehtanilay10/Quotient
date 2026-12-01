@@ -425,6 +425,7 @@ export function ProgressDashboardClient({ catalog }: { catalog: ProgressCatalog 
         <div className="space-y-6">
           {lastPath && (
             <Link
+              prefetch={false}
               href={lastPath}
               className="group flex items-center justify-between gap-4 rounded-xl border border-accent-fg/40 bg-accent-subtle p-5 transition-colors hover:border-accent-fg"
             >
@@ -501,6 +502,7 @@ export function ProgressDashboardClient({ catalog }: { catalog: ProgressCatalog 
                 description="Mark a lesson as complete and it will show up here."
                 action={
                   <Link
+                    prefetch={false}
                     href="/"
                     className="rounded-lg bg-accent-emphasis px-4 py-2 text-sm font-medium text-accent-fg"
                   >
@@ -515,7 +517,7 @@ export function ProgressDashboardClient({ catalog }: { catalog: ProgressCatalog 
                     key={`${lesson.category}-${lesson.lessonSlug}`}
                     className="flex items-center justify-between rounded-lg border border-border bg-canvas-subtle px-3 py-2 transition-colors hover:border-accent-fg"
                   >
-                    <Link href={lesson.href} className="flex-1 min-w-0">
+                    <Link prefetch={false} href={lesson.href} className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-fg-default group-hover:text-accent-fg transition-colors">
                         {lesson.title}
                       </p>
@@ -567,7 +569,7 @@ export function ProgressDashboardClient({ catalog }: { catalog: ProgressCatalog 
                             key={`${cat}-${lesson.lessonSlug}`}
                             className="flex items-center justify-between rounded-lg border border-border bg-canvas-subtle px-3 py-2 transition-colors hover:border-accent-fg"
                           >
-                            <Link href={lesson.href} className="flex-1 min-w-0">
+                            <Link prefetch={false} href={lesson.href} className="flex-1 min-w-0">
                               <p className="text-sm font-medium text-fg-default">{lesson.title}</p>
                               <p className="text-xs text-fg-muted">{lesson.href}</p>
                             </Link>
@@ -603,6 +605,7 @@ export function ProgressDashboardClient({ catalog }: { catalog: ProgressCatalog 
                 const colors = getProgressColor(course.percent);
                 return (
                   <Link
+                    prefetch={false}
                     key={course.courseSlug}
                     href={course.href}
                     className="group block rounded-xl border border-border bg-canvas p-5 transition-all hover:border-accent-fg hover:shadow-md"

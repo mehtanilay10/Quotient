@@ -32,6 +32,7 @@ export function ModuleCard({
   if (variant === "compact") {
     return (
       <Link
+        prefetch={false}
         href={moduleHref}
         className={cn(
           "flex items-center gap-3 rounded-lg border border-border bg-canvas p-3",
@@ -56,6 +57,7 @@ export function ModuleCard({
 
   return (
     <Link
+      prefetch={false}
       href={moduleHref}
       className={cn(
         "group flex flex-col rounded-xl border border-border bg-canvas p-5",

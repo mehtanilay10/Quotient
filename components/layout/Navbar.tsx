@@ -195,6 +195,7 @@ export function Navbar({ categories }: NavbarProps) {
                 <p className="truncate text-xs text-fg-muted">{session.user.email}</p>
               </div>
               <Link
+                prefetch={false}
                 href="/user/profile"
                 className="flex items-center gap-2 px-4 py-2 text-sm text-fg-default hover:bg-canvas-subtle"
                 onClick={() => setUserMenuOpen(false)}
@@ -203,6 +204,7 @@ export function Navbar({ categories }: NavbarProps) {
                 Profile
               </Link>
               <Link
+                prefetch={false}
                 href="/user/personalization"
                 className="flex items-center gap-2 px-4 py-2 text-sm text-fg-default hover:bg-canvas-subtle"
                 onClick={() => setUserMenuOpen(false)}
@@ -225,6 +227,7 @@ export function Navbar({ categories }: NavbarProps) {
               </button>
               <div className="my-1 border-t border-border" />
               <Link
+                prefetch={false}
                 href="/user/progress"
                 className="flex items-center gap-2 px-4 py-2 text-sm text-fg-default hover:bg-canvas-subtle"
                 onClick={() => setUserMenuOpen(false)}
@@ -233,6 +236,7 @@ export function Navbar({ categories }: NavbarProps) {
                 Progress Dashboard
               </Link>
               <Link
+                prefetch={false}
                 href="/user/bookmarks"
                 className="flex items-center gap-2 px-4 py-2 text-sm text-fg-default hover:bg-canvas-subtle"
                 onClick={() => setUserMenuOpen(false)}
@@ -241,6 +245,7 @@ export function Navbar({ categories }: NavbarProps) {
                 Bookmarks
               </Link>
               <Link
+                prefetch={false}
                 href="/user/notes"
                 className="flex items-center gap-2 px-4 py-2 text-sm text-fg-default hover:bg-canvas-subtle"
                 onClick={() => setUserMenuOpen(false)}
@@ -249,6 +254,7 @@ export function Navbar({ categories }: NavbarProps) {
                 Notes
               </Link>
               <Link
+                prefetch={false}
                 href="/user/offline"
                 className="flex items-center gap-2 px-4 py-2 text-sm text-fg-default hover:bg-canvas-subtle"
                 onClick={() => setUserMenuOpen(false)}
@@ -272,6 +278,7 @@ export function Navbar({ categories }: NavbarProps) {
         </div>
       ) : (
         <Link
+          prefetch={false}
           href="/login"
           className="rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:bg-canvas-subtle hover:text-fg-default"
         >
@@ -292,6 +299,7 @@ export function Navbar({ categories }: NavbarProps) {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
+          prefetch={false}
           href="/"
           className="flex items-center gap-2 font-semibold text-fg-default hover:text-accent-fg transition-colors"
         >
@@ -358,6 +366,7 @@ export function Navbar({ categories }: NavbarProps) {
                     <div className="absolute left-0 top-full mt-2 w-60 rounded-lg border border-border bg-canvas-overlay shadow-lg py-1 z-50">
                       {cat.sections.map((section) => (
                         <Link
+                          prefetch={false}
                           key={section.href}
                           href={section.href}
                           className={cn(
@@ -463,6 +472,7 @@ export function Navbar({ categories }: NavbarProps) {
                         {cat.sections.map((section) => (
                           <li key={section.href}>
                             <Link
+                              prefetch={false}
                               href={section.href}
                               className="flex items-center justify-between px-6 py-2 text-sm text-fg-muted hover:bg-canvas-subtle hover:text-fg-default"
                               onClick={() => setMobileOpen(false)}
