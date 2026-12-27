@@ -1,0 +1,23 @@
+{
+  "id": "module-ai-sec-06",
+  "slug": "06-data-privacy-pii-and-guardrails",
+  "courseSlug": "ai-security",
+  "title": "Data Privacy, PII, and Guardrails",
+  "description": "Protect sensitive customer data, control AI token spend, and choose safe deployment boundaries.",
+  "longDescription": "AI features send text to external model APIs, write traces for debugging, and consume expensive tokens per request. Learn how to redact PII, defend against denial-of-wallet attacks, and evaluate cloud APIs versus self-hosted models.",
+  "order": 6,
+  "difficulty": "intermediate",
+  "estimatedHours": 1.5,
+  "icon": "🛡️",
+  "tags": ["pii", "privacy", "rate-limiting", "cost-control"],
+  "lessonSlugs": [
+    "pii-redaction-and-prompt-logging",
+    "denial-of-wallet-and-token-quotas",
+    "cloud-api-vs-local-model-boundaries"
+  ],
+  "whatYouLearn": [
+    "Minimize and redact PII before sending prompts to third-party models or saving traces",
+    "Defend AI endpoints against denial-of-wallet and unbounded token consumption",
+    "Compare enterprise zero-data-retention APIs against private or local model hosting"
+  ]
+}

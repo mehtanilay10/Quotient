@@ -1,0 +1,23 @@
+{
+  "id": "module-ai-sec-03",
+  "slug": "03-rag-security-and-tenant-isolation",
+  "courseSlug": "ai-security",
+  "title": "RAG Security and Tenant Isolation",
+  "description": "Prevent cross-tenant data leaks and poisoned knowledge bases in Retrieval-Augmented Generation.",
+  "longDescription": "RAG indexes aggregate documents from across teams, customers, and public sources into one vector store. Without strict pre-retrieval access control and ingestion hygiene, a chatbot can surface confidential HR files or poisoned instructions to the wrong user.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedHours": 2,
+  "icon": "📚",
+  "tags": ["rag", "vectors", "multi-tenancy", "acl"],
+  "lessonSlugs": [
+    "vector-db-access-control-and-acls",
+    "rag-data-poisoning-and-untrusted-docs",
+    "preventing-cross-tenant-context-leaks"
+  ],
+  "whatYouLearn": [
+    "Enforce user and tenant permissions *inside* vector search before chunks reach the LLM",
+    "Protect RAG ingestion pipelines against poisoned documents and hidden instructions",
+    "Prevent cross-user caching and embedding leaks in multi-tenant AI apps"
+  ]
+}

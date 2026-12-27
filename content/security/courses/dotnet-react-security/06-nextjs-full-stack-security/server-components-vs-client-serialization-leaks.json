@@ -1,0 +1,59 @@
+{
+  "id": "lesson-dnr-sec-06-rsc-leaks",
+  "slug": "server-components-vs-client-serialization-leaks",
+  "moduleSlug": "06-nextjs-full-stack-security",
+  "courseSlug": "dotnet-react-security",
+  "title": "Server Components vs. Client Serialization Leaks",
+  "description": "Stop private database columns, env secrets, and full content graphs from leaking across the `'use client'` boundary.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "tags": ["nextjs", "rsc", "serialization", "server-only", "dto"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "In Next.js App Router, **Server Components** run exclusively on the server and can query databases or read secrets safely. The moment a Server Component passes a prop into a `'use client'` component, however, React serializes that entire object into the HTTP response stream—meaning any curious user can read every property in browser DevTools."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Protecting the Server-to-Client boundary with DTOs and server-only",
+        "content": "Project minimal public fields in your Data Access Layer and mark sensitive server modules with `import \"server-only\"` so an accidental `'use client'` import fails the build immediately.",
+        "language": "typescript",
+        "code": "import \"server-only\";\nimport { prisma } from \"@/lib/prisma\";\n\nexport interface AuthorCardDto {\n  id: string;\n  name: string | null;\n  image: string | null;\n}\n\nexport async function getAuthorCard(userId: string): Promise<AuthorCardDto | null> {\n  const user = await prisma.user.findUnique({\n    where: { id: userId },\n    select: { id: true, name: true, image: true }, // Never select email, passwordHash, or internal flags\n  });\n  return user;\n}"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "warning",
+        "title": "Avoid passing full domain objects \"just in case\"",
+        "text": "Passing `<UserMenu user={dbUser} />` or embedding full lesson/document graphs into a client sidebar bloats HTML payloads and risks leaking newly added database columns later. Always map to explicit slim DTOs (like `toLessonNavItem()`)."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Every prop crossing into `'use client'` is serialized and visible to the browser.",
+          "Use Prisma `select` / explicit DTO mappers before passing data to client components.",
+          "Guard database, auth, and secret-reading modules with `import \"server-only\"`."
+        ],
+        "takeaway": "Treat the `'use client'` boundary with the exact same caution as a public JSON API response."
+      }
+    }
+  ],
+  "relatedLessons": ["securing-server-actions-and-route-handlers", "middleware-auth-is-not-enough"],
+  "furtherReading": [
+    {
+      "title": "Next.js Data Security Guide",
+      "url": "https://nextjs.org/docs/app/guides/data-security",
+      "type": "article",
+      "author": "Vercel / Next.js",
+      "description": "Official patterns for Data Access Layers, DTOs, `server-only`, and React `taintObjectReference`."
+    }
+  ]
+}

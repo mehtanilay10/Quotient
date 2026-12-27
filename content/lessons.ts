@@ -250,6 +250,7 @@ import abstractClassesLesson from "./fundamentals/courses/oops-concepts/05-abstr
 import abstractVsInterfaceLesson from "./fundamentals/courses/oops-concepts/05-abstraction/abstract-vs-interface.json";
 import abstractionBasicsLesson from "./fundamentals/courses/oops-concepts/05-abstraction/abstraction-basics.json";
 import accessModifiersLesson from "./fundamentals/courses/oops-concepts/01-oop-fundamentals/access-modifiers.json";
+import accountRecoveryAndBruteForceDefenseLesson from "./security/courses/cybersecurity-fundamentals/06-identity-sessions-and-mfa/account-recovery-and-brute-force-defense.json";
 import acrAuthenticationAndManagedIdentityLesson from "./devops/courses/azure/04-containers-and-container-platforms/acr-authentication-and-managed-identity.json";
 import acrImagesTagsAndRepositoriesLesson from "./devops/courses/azure/04-containers-and-container-platforms/acr-images-tags-and-repositories.json";
 import actionFiltersLesson from "./backend/problems/aspnet-core/01-mvc-fundamentals-problems/action-filters.json";
@@ -266,6 +267,7 @@ import advancedQ2Lesson from "./backend/question-answers/csharp/advanced-q2.json
 import advancedQ3Lesson from "./backend/question-answers/aspnet-core/advanced-q3.json";
 import advancedQ4Lesson from "./fundamentals/question-answers/general/advanced-q4.json";
 import advancedQ5Lesson from "./backend/question-answers/aspnet-core/advanced-q5.json";
+import adversarialTestingForLlmAppsLesson from "./security/courses/ai-security/07-red-teaming-and-security-evals/adversarial-testing-for-llm-apps.json";
 import agentArchitecturePatternsLesson from "./ai/courses/dotnet-ai-backend/05-ai-agents-dotnet/agent-architecture-patterns.json";
 import agentGuardrailsAndApprovalsLesson from "./ai/courses/ai-basics/tool-calling-basics/agent-guardrails-and-approvals.json";
 import agenticCodingIntroLesson from "./ai/courses/codex/agentic-workflows/agentic-coding-intro.json";
@@ -339,7 +341,7 @@ import apiContractsLesson from "./architecture/courses/system-design-course/requ
 import apiControllersLesson from "./backend/courses/aspnet-core/10-web-api-rest/api-controllers.json";
 import apiDesignLesson from "./fundamentals/courses/senior-software-engineering/system-design-for-seniors/api-design.json";
 import apiDesignBestPracticesLesson from "./architecture/courses/microservices-architecture/service-to-service-communication/api-design-best-practices.json";
-import apiDesignPrinciplesLesson from "./architecture/courses/fullstack-security/05-secure-api-design/api-design-principles.json";
+import apiDesignPrinciplesLesson from "./security/courses/fullstack-security/05-secure-api-design/api-design-principles.json";
 import apiErrorHandlingLesson from "./backend/problems/aspnet-core/03-api-design-problems/api-error-handling.json";
 import apiGatewayLesson from "./devops/courses/aws/08-serverless/api-gateway.json";
 import apiGatewayBffLesson from "./architecture/question-answers/architecture/api-gateway-bff.json";
@@ -355,7 +357,7 @@ import apiManagementPoliciesLesson from "./devops/courses/azure/08-networking-an
 import apiManagementVersioningAndRevisionsLesson from "./devops/courses/azure/08-networking-and-api-platforms/api-management-versioning-and-revisions.json";
 import apiRoutesLesson from "./frontend/courses/next-js-full-stack-react/full-stack-api-design/api-routes.json";
 import apiSecurityLesson from "./architecture/courses/microservices-architecture/security-in-microservices/api-security.json";
-import apiSecurityFundamentalsLesson from "./architecture/courses/fullstack-security/04-api-security-rate-limiting/api-security-fundamentals.json";
+import apiSecurityFundamentalsLesson from "./security/courses/fullstack-security/04-api-security-rate-limiting/api-security-fundamentals.json";
 import apiTestingLesson from "./backend/courses/unit-testing-dotnet/04-integration-testing/api-testing.json";
 import apiVersioningLesson from "./architecture/courses/system-design-course/api-design/api-versioning.json";
 import apiVersioningLesson1 from "./backend/problems/aspnet-core/03-api-design-problems/api-versioning.json";
@@ -401,6 +403,7 @@ import aspnetApiGatewayGrpcLesson from "./architecture/problems/system-design/as
 import aspnetB01Lesson from "./backend/question-answers/aspnet-core/aspnet-b01.json";
 import aspnetB02Lesson from "./backend/question-answers/aspnet-core/aspnet-b02.json";
 import aspnetBackgroundJobsProcessingLesson from "./architecture/problems/system-design/aspnet-system-design/aspnet-background-jobs-processing.json";
+import aspnetCoreDataProtectionApiLesson from "./security/courses/dotnet-react-security/01-aspnet-core-hardening/aspnet-core-data-protection-api.json";
 import aspnetDatabaseScalingLesson from "./architecture/problems/system-design/aspnet-system-design/aspnet-database-scaling.json";
 import aspnetDistributedCachingLesson from "./architecture/problems/system-design/aspnet-system-design/aspnet-distributed-caching.json";
 import aspnetFiltersLesson from "./backend/question-answers/aspnet-core/aspnet-filters.json";
@@ -413,6 +416,7 @@ import assemblyLoadingAndMetadataLesson from "./backend/courses/csharp-fundament
 import assertionFrameworksLesson from "./backend/courses/unit-testing-dotnet/06-testing-patterns/assertion-frameworks.json";
 import assertionsLesson from "./backend/courses/unit-testing-dotnet/02-xunit-basics/assertions.json";
 import assetOptimizationLesson from "./architecture/courses/frontend-performance-engineering/build-optimization/asset-optimization.json";
+import assetsEntryPointsAndTrustBoundariesLesson from "./security/courses/cybersecurity-fundamentals/02-threat-modeling-basics/assets-entry-points-and-trust-boundaries.json";
 import asyncAwaitLesson from "./backend/courses/csharp-fundamentals/05-advanced-features/async-await.json";
 import asyncAwaitLesson1 from "./frontend/question-answers/javascript/async-await.json";
 import asyncAwaitPatternsLesson from "./architecture/courses/design-patterns/05-concurrency-patterns/async-await-patterns.json";
@@ -427,22 +431,23 @@ import attributeRoutingLesson1 from "./backend/courses/aspnet-core-web-api/02-co
 import attributeRoutingLesson2 from "./backend/problems/aspnet-core/01-mvc-fundamentals-problems/attribute-routing.json";
 import attributingAndControllingCostLesson from "./devops/problems/azure/14-azure-scaling-cost-problems/attributing-and-controlling-cost.json";
 import auditingLesson from "./database/courses/postgresql/security-hardening/auditing.json";
+import auditingNugetAndNpmDependenciesLesson from "./security/courses/dotnet-react-security/07-security-testing-and-cicd-for-dotnet-react/auditing-nuget-and-npm-dependencies.json";
 import authAndAuthorizationInMcpLesson from "./ai/courses/dotnet-ai-backend/04-mcp-servers-tools/auth-and-authorization-in-mcp.json";
 import authBasicsLesson from "./backend/courses/aspnet-core/09-authentication-authorization/auth-basics.json";
 import authBasicsLesson1 from "./backend/courses/graphql-dotnet/05-authentication/auth-basics.json";
 import authFlowsTokenRefreshLesson from "./frontend/courses/react-query/09-real-world-patterns/auth-flows-token-refresh.json";
 import authOverviewLesson from "./backend/courses/aspnet-core-web-api/07-authentication-basics/auth-overview.json";
-import authOverviewLesson1 from "./backend/courses/authentication-authorization/01-auth-basics/auth-overview.json";
-import auth0IntegrationLesson from "./backend/courses/authentication-authorization/08-sso-identity-providers/auth0-integration.json";
+import authOverviewLesson1 from "./security/courses/authentication-authorization/01-auth-basics/auth-overview.json";
+import auth0IntegrationLesson from "./security/courses/authentication-authorization/08-sso-identity-providers/auth0-integration.json";
 import authenticationAndAuthorizationBoundariesLesson from "./frontend/courses/next-js-full-stack-react/app-router-rendering/authentication-and-authorization-boundaries.json";
 import authenticationFlowLesson from "./frontend/courses/redux/08-redux-real-world/authentication-flow.json";
 import authenticationInApisLesson from "./frontend/courses/next-js-full-stack-react/full-stack-api-design/authentication-in-apis.json";
 import authenticationModesLesson from "./database/courses/sql-server/17-security-hardening/authentication-modes.json";
-import authenticationVsAuthorizationLesson from "./backend/courses/authentication-authorization/01-auth-basics/authentication-vs-authorization.json";
-import authenticationVsAuthorizationLesson1 from "./backend/question-answers/security/authentication-vs-authorization.json";
+import authenticationVsAuthorizationLesson from "./backend/question-answers/security/authentication-vs-authorization.json";
+import authenticationVsAuthorizationLesson1 from "./security/courses/authentication-authorization/01-auth-basics/authentication-vs-authorization.json";
 import authorizationLesson from "./backend/courses/graphql-dotnet/05-authentication/authorization.json";
-import authorizationCodeFlowLesson from "./backend/courses/authentication-authorization/05-oauth2-flows-deep-dive/authorization-code-flow.json";
-import authorizationCodeFlowWithPkceLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/authorization-code-flow-with-pkce.json";
+import authorizationCodeFlowLesson from "./security/courses/authentication-authorization/05-oauth2-flows-deep-dive/authorization-code-flow.json";
+import authorizationCodeFlowWithPkceLesson from "./security/courses/fullstack-security/modern-web-security-identity/authorization-code-flow-with-pkce.json";
 import authorizationPoliciesLesson from "./backend/courses/aspnet-core-web-api/07-authentication-basics/authorization-policies.json";
 import autoPropertiesLesson from "./fundamentals/courses/oops-concepts/02-encapsulation-data-hiding/auto-properties.json";
 import autoScalingLesson from "./architecture/courses/system-design-course/scalability-patterns/auto-scaling.json";
@@ -451,6 +456,7 @@ import autogenDotnetMultiAgentPatternsLesson from "./ai/courses/dotnet-ai-backen
 import automapperLesson from "./backend/courses/dotnet-nuget-packages/05-serialization-mapping/automapper.json";
 import automatedBisectLesson from "./devops/courses/git-linux-developer-workflow/git-bisect-debugging/automated-bisect.json";
 import automatedDlqProcessingLesson from "./architecture/courses/message-queues-event-streaming/dead-letter-queues/automated-dlq-processing.json";
+import automatedSecurityChecksInPrPipelinesLesson from "./security/courses/dotnet-react-security/07-security-testing-and-cicd-for-dotnet-react/automated-security-checks-in-pr-pipelines.json";
 import availabilityPatternsLesson from "./architecture/courses/system-design-course/consistency-availability/availability-patterns.json";
 import avoidingUnsafeTypeAssertionsLesson from "./frontend/courses/typescript-for-react/advanced-type-modeling-runtime-safety/avoiding-unsafe-type-assertions.json";
 import awsAccountSetupLesson from "./backend/courses/aws-for-aspnet/01-aws-for-dotnet-overview/aws-account-setup.json";
@@ -475,7 +481,7 @@ import awsXRayLesson from "./devops/courses/aws/11-monitoring-logging-observabil
 import axiosLesson from "./frontend/courses/yarn-npm-packages/http-clients/axios.json";
 import axiosReactLesson from "./frontend/courses/yarn-npm-packages/react-data-fetching/axios-react.json";
 import azureAccountSetupLesson from "./backend/courses/azure-for-aspnet/01-azure-for-dotnet-overview/azure-account-setup.json";
-import azureAdIntegrationLesson from "./backend/courses/authentication-authorization/08-sso-identity-providers/azure-ad-integration.json";
+import azureAdIntegrationLesson from "./security/courses/authentication-authorization/08-sso-identity-providers/azure-ad-integration.json";
 import azureAiFoundryAndModelBasedDevelopmentLesson from "./devops/courses/azure/13-ai-services-for-azure-developers/azure-ai-foundry-and-model-based-development.json";
 import azureAiSearchAndAzureInferenceLesson from "./ai/courses/dotnet-ai-backend/02-rag-implementation/azure-ai-search-and-azure-inference.json";
 import azureAiSearchOverviewLesson from "./devops/courses/azure/13-ai-services-for-azure-developers/azure-ai-search-overview.json";
@@ -540,6 +546,7 @@ import azureWorkloadScalingStrategiesLesson from "./devops/courses/azure/product
 import bTreeIndexesAndPageStructureLesson from "./database/courses/sql-server/database-internals-query-optimization/b-tree-indexes-and-page-structure.json";
 import babelLesson from "./frontend/courses/yarn-npm-packages/build-tools/babel.json";
 import backendForFrontendBffLesson from "./architecture/courses/microservices-architecture/api-gateway-patterns/backend-for-frontend-bff.json";
+import backendForFrontendBffWithDotnetAndReactLesson from "./security/courses/dotnet-react-security/05-token-storage-and-bff-pattern/backend-for-frontend-bff-with-dotnet-and-react.json";
 import backgroundRefetchingLesson from "./frontend/courses/react-query/05-caching-strategies/background-refetching.json";
 import backgroundServiceLesson from "./backend/courses/dotnet-nuget-packages/06-messaging-events/background-service.json";
 import backgroundSyncLesson from "./frontend/courses/react-query/06-offline-support-persistence/background-sync.json";
@@ -629,12 +636,14 @@ import branchingStrategiesLesson from "./devops/courses/git-linux-developer-work
 import branchingStrategiesAndTrunkBasedDevelopmentLesson from "./devops/courses/git-linux-developer-workflow/git-for-senior-engineers/branching-strategies-and-trunk-based-development.json";
 import breakingChangesLesson from "./backend/problems/api-design/api-versioning-problems/breaking-changes.json";
 import breakingDownLargeTechnicalInitiativesLesson from "./fundamentals/courses/senior-software-engineering/technical-leadership/breaking-down-large-technical-initiatives.json";
-import brokenAccessControlAndIdorbolaLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/broken-access-control-and-idorbola.json";
+import brokenAccessControlAndIdorLesson from "./security/courses/cybersecurity-fundamentals/05-owasp-top-10-overview/broken-access-control-and-idor.json";
+import brokenAccessControlAndIdorbolaLesson from "./security/courses/fullstack-security/modern-web-security-identity/broken-access-control-and-idorbola.json";
 import brokerDecisionFrameworkLesson from "./architecture/courses/message-queues-event-streaming/message-broker-selection/broker-decision-framework.json";
 import brokerMigrationLesson from "./architecture/courses/message-queues-event-streaming/message-broker-selection/broker-migration.json";
 import brokerOperationalComplexityLesson from "./architecture/courses/message-queues-event-streaming/message-broker-selection/broker-operational-complexity.json";
 import brokerPerformanceLesson from "./architecture/courses/message-queues-event-streaming/message-broker-selection/broker-performance.json";
 import brokerUseCaseAnalysisLesson from "./architecture/courses/message-queues-event-streaming/message-broker-selection/broker-use-case-analysis.json";
+import browserTokenStorageTradeoffsLesson from "./security/courses/dotnet-react-security/05-token-storage-and-bff-pattern/browser-token-storage-tradeoffs.json";
 import btreeIndexesLesson from "./database/courses/postgresql/indexes/btree-indexes.json";
 import btreeVsHashIndexLesson from "./database/problems/database-design/index-optimization/btree-vs-hash-index.json";
 import buildCachingLesson from "./architecture/courses/frontend-performance-engineering/build-optimization/build-caching.json";
@@ -647,6 +656,7 @@ import buildingARepeatableProductionInvestigationWorkflowLesson from "./devops/c
 import buildingAiAgentsLesson from "./ai/courses/codex/agentic-workflows/building-ai-agents.json";
 import buildingAiPoweredAppsOnAzureLesson from "./devops/problems/azure/08-azure-ai-services-problems/building-ai-powered-apps-on-azure.json";
 import buildingHookLibrariesLesson from "./frontend/courses/react-advanced-patterns/07-custom-hooks-architecture/building-hook-libraries.json";
+import buildingInjectionRegressionEvalsLesson from "./security/courses/ai-security/07-red-teaming-and-security-evals/building-injection-regression-evals.json";
 import buildingWithArtifactsLesson from "./ai/courses/claude/claude-artifacts/building-with-artifacts.json";
 import buildingYourAiStackLesson from "./ai/courses/ai-basics/personal-ai-stack/building-your-ai-stack.json";
 import buildingYourClaudeToolkitLesson from "./ai/courses/claude/mastering-claude/building-your-claude-toolkit.json";
@@ -700,6 +710,7 @@ import cartesianExplosionAndSplitQueriesLesson from "./backend/courses/ef-core/e
 import cdnArchitectureLesson from "./fundamentals/courses/programming-computer-web-foundations/networking-protocols/cdn-architecture.json";
 import cdnCachingLesson from "./architecture/courses/system-design-course/caching-strategies/cdn-caching.json";
 import cdnReverseProxyAndLoadBalancerLesson from "./fundamentals/courses/programming-computer-web-foundations/web-networking-fundamentals/cdn-reverse-proxy-and-load-balancer.json";
+import certificatesHstsAndMixedContentLesson from "./security/courses/cybersecurity-fundamentals/03-networking-tls-and-https/certificates-hsts-and-mixed-content.json";
 import chainOfResponsibilityLesson from "./architecture/courses/clean-code-csharp/04-behavioral-patterns/chain-of-responsibility.json";
 import chainOfThoughtPromptingLesson from "./ai/courses/ai-basics/advanced-prompting/chain-of-thought-prompting.json";
 import changeDataCaptureLesson from "./database/courses/sql-server/24-modern-sql-server-features/change-data-capture.json";
@@ -742,6 +753,8 @@ import chunkingAndEmbeddingDocumentsLesson from "./ai/courses/dotnet-ai-backend/
 import ciCdForAppServiceLesson from "./devops/courses/azure/11-application-deployment-and-devops/ci-cd-for-app-service.json";
 import ciCdForContainersAndAcrLesson from "./devops/courses/azure/11-application-deployment-and-devops/ci-cd-for-containers-and-acr.json";
 import ciCdForFunctionsLesson from "./devops/courses/azure/11-application-deployment-and-devops/ci-cd-for-functions.json";
+import ciaTriadAndSecurityGoalsLesson from "./security/courses/cybersecurity-fundamentals/01-security-mindset-cia-triad/cia-triad-and-security-goals.json";
+import cicdPipelineSecurityBasicsLesson from "./security/courses/cybersecurity-fundamentals/07-supply-chain-and-secrets/cicd-pipeline-security-basics.json";
 import cicdQ1Lesson from "./devops/question-answers/cicd-pipelines/cicd-q1.json";
 import cicdQ2Lesson from "./devops/question-answers/cicd-pipelines/cicd-q2.json";
 import cicdQ3Lesson from "./devops/question-answers/cicd-pipelines/cicd-q3.json";
@@ -750,7 +763,7 @@ import cicdQ5Lesson from "./devops/question-answers/cicd-pipelines/cicd-q5.json"
 import cicdQ6Lesson from "./devops/question-answers/cicd-pipelines/cicd-q6.json";
 import circuitBreakerPatternLesson from "./architecture/courses/microservices-architecture/resilience-patterns/circuit-breaker-pattern.json";
 import circuitBreakerRetryLesson from "./architecture/question-answers/architecture/circuit-breaker-retry.json";
-import claimsBasedAuthorizationLesson from "./backend/courses/authentication-authorization/06-advanced-authorization/claims-based-authorization.json";
+import claimsBasedAuthorizationLesson from "./security/courses/authentication-authorization/06-advanced-authorization/claims-based-authorization.json";
 import clarifyingAmbiguousRequirementsLesson from "./architecture/courses/clean-code-csharp/senior-engineering-judgment-architecture-decisions/clarifying-ambiguous-requirements.json";
 import clarifyingQuestionsLesson from "./architecture/courses/system-design-course/system-design-framework/clarifying-questions.json";
 import classesObjectsLesson from "./backend/courses/csharp-fundamentals/04-oop/classes-objects.json";
@@ -766,8 +779,8 @@ import cleanArchitectureLesson from "./architecture/courses/clean-code-csharp/06
 import cleanArchitectureLesson1 from "./architecture/courses/design-patterns/06-architectural-patterns/clean-architecture.json";
 import cleanupFunctionsLesson from "./frontend/courses/react-fundamentals/05-lifecycle-effects/cleanup-functions.json";
 import clientConfigLesson from "./architecture/courses/redis-caching-strategies/caching-in-nodejs/client-config.json";
-import clientCredentialsFlowLesson from "./backend/courses/authentication-authorization/05-oauth2-flows-deep-dive/client-credentials-flow.json";
-import clientCredentialsForServiceToServiceCallsLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/client-credentials-for-service-to-service-calls.json";
+import clientCredentialsFlowLesson from "./security/courses/authentication-authorization/05-oauth2-flows-deep-dive/client-credentials-flow.json";
+import clientCredentialsForServiceToServiceCallsLesson from "./security/courses/fullstack-security/modern-web-security-identity/client-credentials-for-service-to-service-calls.json";
 import clientEvaluationAndTranslationFailuresLesson from "./backend/courses/ef-core/ef-core-performance-orm-trade-offs/client-evaluation-and-translation-failures.json";
 import clientSideDataFetchingLesson from "./frontend/courses/next-js-full-stack-react/data-fetching-patterns/client-side-data-fetching.json";
 import clientSideDiscoveryLesson from "./architecture/courses/microservices-architecture/service-discovery/client-side-discovery.json";
@@ -775,6 +788,7 @@ import clientSideResolversLesson from "./frontend/courses/apollo/08-local-state-
 import clientSideValidationLesson from "./backend/courses/aspnet-core/04-model-binding-validation/client-side-validation.json";
 import climbingStairsLesson from "./backend/problems/csharp/05-dynamic-programming-problems/climbing-stairs.json";
 import cloneGraphLesson from "./backend/problems/csharp/04-tree-graph-problems/clone-graph.json";
+import cloudApiVsLocalModelBoundariesLesson from "./security/courses/ai-security/06-data-privacy-pii-and-guardrails/cloud-api-vs-local-model-boundaries.json";
 import cloudDeploymentLesson from "./backend/courses/aspnet-core/12-deployment-production/cloud-deployment.json";
 import cloudformationIacLesson from "./devops/courses/aws/10-devops-cicd/cloudformation-iac.json";
 import cloudfrontCdnLesson from "./devops/courses/aws/04-networking/cloudfront-cdn.json";
@@ -845,6 +859,7 @@ import configureOneToManyRelationshipsFluentApiLesson from "./backend/courses/ef
 import configureOneToOneRelationshipsFluentApiLesson from "./backend/courses/ef-core/03-conventions-relationships/configure-one-to-one-relationships-fluent-api.json";
 import configureStoreLesson from "./frontend/courses/redux/02-redux-toolkit/configure-store.json";
 import configuringServicesLesson from "./backend/courses/aspnet-core/06-dependency-injection/configuring-services.json";
+import confusedDeputyAndExcessiveAgencyLesson from "./security/courses/ai-security/04-tool-calling-and-mcp-security/confused-deputy-and-excessive-agency.json";
 import connectingOnPremisesToAzureLesson from "./devops/problems/azure/15-azure-integration-problems/connecting-on-premises-to-azure.json";
 import connectionManagementServerlessLesson from "./frontend/courses/prisma/06-prisma-advanced-features/connection-management-serverless.json";
 import connectionPoolExhaustionLesson from "./backend/courses/aspnet-core/performance-observability/connection-pool-exhaustion.json";
@@ -890,19 +905,20 @@ import controllerActionsAndResultsLesson from "./backend/problems/aspnet-core/01
 import controllersAndActionsLesson from "./backend/courses/aspnet-core/02-mvc-fundamentals/controllers-and-actions.json";
 import conventionsRelationshipsLesson from "./backend/courses/ef-core/03-conventions-relationships/conventions-relationships.json";
 import conversionOperatorsLesson from "./backend/courses/linq/10-conversion-generation-operators/conversion-operators.json";
-import cookieAuthLesson from "./backend/courses/authentication-authorization/01-auth-basics/cookie-auth.json";
+import cookieAuthLesson from "./security/courses/authentication-authorization/01-auth-basics/cookie-auth.json";
 import cookieAuthenticationLesson from "./backend/problems/aspnet-core/07-authentication-authorization-problems/cookie-authentication.json";
 import cookiesSessionsAndBrowserStorageLesson from "./fundamentals/courses/programming-computer-web-foundations/web-networking-fundamentals/cookies-sessions-and-browser-storage.json";
+import cookiesSessionsAndStatelessTokensLesson from "./security/courses/cybersecurity-fundamentals/06-identity-sessions-and-mfa/cookies-sessions-and-stateless-tokens.json";
 import copyBulkLoadLesson from "./database/courses/postgresql/data-modification-dml/copy-bulk-load.json";
 import coreWebVitalsLcpInpAndClsLesson from "./architecture/courses/frontend-performance-engineering/browser-react-performance/core-web-vitals-lcp-inp-and-cls.json";
 import correlatedSubqueriesLesson from "./database/courses/postgresql/grouping-aggregation-subqueries/correlated-subqueries.json";
 import correlationIdsLesson from "./architecture/courses/microservices-architecture/observability/correlation-ids.json";
 import corsAndPreflightRequestsLesson from "./fundamentals/courses/programming-computer-web-foundations/web-networking-fundamentals/cors-and-preflight-requests.json";
-import corsBestPracticesLesson from "./architecture/courses/fullstack-security/01-cors-configuration/cors-best-practices.json";
+import corsBestPracticesLesson from "./security/courses/fullstack-security/01-cors-configuration/cors-best-practices.json";
 import corsConfigurationLesson from "./backend/problems/aspnet-core/04-middleware-pipeline-problems/cors-configuration.json";
 import corsConfigurationLesson1 from "./backend/question-answers/security/cors-configuration.json";
-import corsInAspnetCoreLesson from "./architecture/courses/fullstack-security/01-cors-configuration/cors-in-aspnet-core.json";
-import corsWithReactLesson from "./architecture/courses/fullstack-security/01-cors-configuration/cors-with-react.json";
+import corsInAspnetCoreLesson from "./security/courses/fullstack-security/01-cors-configuration/cors-in-aspnet-core.json";
+import corsWithReactLesson from "./security/courses/fullstack-security/01-cors-configuration/cors-with-react.json";
 import cosmosDbConsistencyAndDistributionLesson from "./devops/courses/azure/06-databases-and-caching/cosmos-db-consistency-and-distribution.json";
 import cosmosDbCsharpLesson from "./backend/courses/azure-for-aspnet/08-service-bus-events/cosmos-db-csharp.json";
 import cosmosDbDataModelingLesson from "./devops/courses/azure/06-databases-and-caching/cosmos-db-data-modeling.json";
@@ -945,10 +961,10 @@ import createTableLesson from "./database/courses/postgresql/database-schema-tab
 import createUpdateDeleteOpsLesson from "./frontend/courses/prisma/03-prisma-queries-mutations/create-update-delete-ops.json";
 import creatingFirstGraphqlServerLesson from "./backend/courses/graphql-dotnet/01-getting-started/creating-first-graphql-server.json";
 import creatingFirstProjectLesson from "./backend/courses/aspnet-core/01-getting-started/creating-first-project.json";
-import creatingJwtLesson from "./backend/courses/authentication-authorization/02-jwt/creating-jwt.json";
+import creatingJwtLesson from "./security/courses/authentication-authorization/02-jwt/creating-jwt.json";
 import creatingPackagesLesson from "./backend/courses/dotnet-nuget-packages/01-nuget-fundamentals/creating-packages.json";
 import creatingProjectLesson from "./backend/courses/aspnet-core-web-api/01-getting-started/creating-project.json";
-import credentialHandlingLesson from "./architecture/courses/fullstack-security/07-environment-secrets/credential-handling.json";
+import credentialHandlingLesson from "./security/courses/fullstack-security/07-environment-secrets/credential-handling.json";
 import criticalEvaluationLesson from "./ai/courses/ai-basics/safety-and-limitations/critical-evaluation.json";
 import cronosLesson from "./backend/courses/dotnet-nuget-packages/06-messaging-events/cronos.json";
 import crossJoinLesson from "./database/courses/postgresql/joins/cross-join.json";
@@ -966,18 +982,19 @@ import csharpI04Lesson from "./backend/question-answers/csharp/csharp-i04.json";
 import csharpI05Lesson from "./backend/question-answers/csharp/csharp-i05.json";
 import csharpI06Lesson from "./backend/question-answers/csharp/csharp-i06.json";
 import csharpPropertiesLesson from "./backend/question-answers/csharp/csharp-properties.json";
-import cspAndBrowserSecurityHeadersLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/csp-and-browser-security-headers.json";
-import csrfAndSameSiteCookiesLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/csrf-and-same-site-cookies.json";
+import cspAndBrowserSecurityHeadersLesson from "./security/courses/fullstack-security/modern-web-security-identity/csp-and-browser-security-headers.json";
+import csrfAndSameSiteCookiesLesson from "./security/courses/fullstack-security/modern-web-security-identity/csrf-and-same-site-cookies.json";
 import csrfAntiforgeryLesson from "./backend/question-answers/security/csrf-antiforgery.json";
-import csrfProtectionAspnetLesson from "./architecture/courses/fullstack-security/03-xss-csrf-protection/csrf-protection-aspnet.json";
-import csrfXssProtectionLesson from "./backend/courses/authentication-authorization/09-security-best-practices/csrf-xss-protection.json";
+import csrfProtectionAspnetLesson from "./security/courses/fullstack-security/03-xss-csrf-protection/csrf-protection-aspnet.json";
+import csrfProtectionWithDoubleSubmitAndAntiforgeryLesson from "./security/courses/dotnet-react-security/05-token-storage-and-bff-pattern/csrf-protection-with-double-submit-and-antiforgery.json";
+import csrfXssProtectionLesson from "./security/courses/authentication-authorization/09-security-best-practices/csrf-xss-protection.json";
 import cssModulesLesson from "./frontend/courses/react-fundamentals/08-styling/css-modules.json";
 import cssModulesLesson1 from "./frontend/courses/yarn-npm-packages/styling/css-modules.json";
 import csvhelperLesson from "./backend/courses/dotnet-nuget-packages/05-serialization-mapping/csvhelper.json";
 import cteLesson from "./database/question-answers/sql-server/cte.json";
 import ctesLesson from "./database/courses/postgresql/grouping-aggregation-subqueries/ctes.json";
 import cursorIdeGuideLesson from "./ai/courses/codex/ai-coding-tools/cursor-ide-guide.json";
-import customAuthorizationHandlersLesson from "./backend/courses/authentication-authorization/06-advanced-authorization/custom-authorization-handlers.json";
+import customAuthorizationHandlersLesson from "./security/courses/authentication-authorization/06-advanced-authorization/custom-authorization-handlers.json";
 import customCacheResolversLesson from "./frontend/courses/apollo/05-client-side-caching-advanced/custom-cache-resolvers.json";
 import customExceptionsLesson from "./backend/courses/graphql-dotnet/07-error-handling/custom-exceptions.json";
 import customHookExamplesLesson from "./devops/courses/git-linux-developer-workflow/git-hooks/custom-hook-examples.json";
@@ -1007,6 +1024,7 @@ import dataProtectionLesson from "./backend/courses/dotnet-nuget-packages/08-sec
 import dataStructureProblemsLesson from "./fundamentals/courses/programming-computer-web-foundations/data-structures-deep-dive/data-structure-problems.json";
 import dataSynchronizationStrategiesLesson from "./architecture/courses/microservices-architecture/data-management/data-synchronization-strategies.json";
 import dataVolumeEstimationLesson from "./architecture/courses/system-design-course/requirement-clarification/data-volume-estimation.json";
+import dataVsInstructionBoundariesLesson from "./security/courses/ai-security/01-owasp-llm-top-10/data-vs-instruction-boundaries.json";
 import dataWarehouseFundamentalsLesson from "./database/courses/sql-server/19-data-warehousing/data-warehouse-fundamentals.json";
 import dataannotationsLesson from "./backend/courses/dotnet-nuget-packages/validation-authorization/dataannotations.json";
 import databaseCachingLesson from "./architecture/courses/system-design-course/caching-strategies/database-caching.json";
@@ -1051,18 +1069,21 @@ import deduplicationLesson from "./architecture/courses/message-queues-event-str
 import deepShallowCopyLesson from "./frontend/question-answers/javascript/deep-shallow-copy.json";
 import defaultInterfaceMethodsLesson from "./fundamentals/courses/oops-concepts/06-interfaces-abstract-classes/default-interface-methods.json";
 import defaultifemptyOperatorLesson from "./backend/courses/linq/10-conversion-generation-operators/defaultifempty-operator.json";
+import defenseInDepthAndLeastPrivilegeLesson from "./security/courses/cybersecurity-fundamentals/01-security-mindset-cia-triad/defense-in-depth-and-least-privilege.json";
 import delegatesEventsLesson from "./backend/courses/csharp-fundamentals/05-advanced-features/delegates-events.json";
 import delegatesEventsLesson1 from "./backend/question-answers/csharp/delegates-events.json";
 import deleteLesson from "./database/courses/postgresql/data-modification-dml/delete.json";
 import deleteDataDisconnectedScenarioLesson from "./backend/courses/ef-core/05-data-operations-disconnected/delete-data-disconnected-scenario.json";
 import deleteTruncateDropLesson from "./database/question-answers/sql-server/delete-truncate-drop.json";
+import denialOfWalletAndTokenQuotasLesson from "./security/courses/ai-security/06-data-privacy-pii-and-guardrails/denial-of-wallet-and-token-quotas.json";
 import denormalizationTradeOffsLesson from "./database/problems/database-design/normalization-exercises/denormalization-trade-offs.json";
 import dependencyInjectionLesson from "./architecture/courses/clean-code-csharp/06-architecture-patterns/dependency-injection.json";
 import dependencyInjectionLesson1 from "./frontend/courses/yarn-npm-packages/advanced-patterns/dependency-injection.json";
 import dependencyInjectionLifetimesAndScopeValidationLesson from "./backend/courses/aspnet-core/asp-net-core-internals-production-hosting/dependency-injection-lifetimes-and-scope-validation.json";
 import dependencyInjectionWhatHappensWhenASingletonDependsOnAScopedServiceLesson from "./backend/question-answers/csharp/dependency-injection-what-happens-when-a-singleton-depends-on-a-scoped-service.json";
 import dependencyInversionLesson from "./architecture/courses/clean-code-csharp/01-solid-principles/dependency-inversion.json";
-import dependencyScanningLesson from "./architecture/courses/fullstack-security/06-dependency-security/dependency-scanning.json";
+import dependencyRisksAndSbomsLesson from "./security/courses/cybersecurity-fundamentals/07-supply-chain-and-secrets/dependency-risks-and-sboms.json";
+import dependencyScanningLesson from "./security/courses/fullstack-security/06-dependency-security/dependency-scanning.json";
 import dependentQueriesLesson from "./frontend/courses/react-query/02-query-hooks/dependent-queries.json";
 import deployAspnetCoreAppServiceLesson from "./backend/courses/azure-for-aspnet/02-azure-app-service-deployment/deploy-aspnet-core-app-service.json";
 import deployAspnetCoreBeanstalkLesson from "./backend/courses/aws-for-aspnet/02-elastic-beanstalk-ecs-deployment/deploy-aspnet-core-beanstalk.json";
@@ -1099,6 +1120,7 @@ import designingEventDrivenServerlessArchitectureLesson from "./devops/problems/
 import designingForTestabilityLesson from "./fundamentals/question-answers/oop/designing-for-testability.json";
 import designingTypeSafeComponentApisLesson from "./frontend/courses/typescript-for-react/advanced-type-modeling-runtime-safety/designing-type-safe-component-apis.json";
 import detectingAndRemediatingDriftLesson from "./devops/problems/azure/11-azure-iac-problems/detecting-and-remediating-drift.json";
+import detectingAnomaliesAndAlertingLesson from "./security/courses/cybersecurity-fundamentals/08-logging-monitoring-and-incident-basics/detecting-anomalies-and-alerting.json";
 import devtoolsLesson from "./frontend/courses/redux/01-redux-fundamentals/devtools.json";
 import diBasicsLesson from "./backend/courses/aspnet-core/06-dependency-injection/di-basics.json";
 import diBasicsLesson1 from "./backend/courses/aspnet-core-web-api/05-dependency-injection/di-basics.json";
@@ -1107,6 +1129,7 @@ import diagnosingAsyncPerformanceProblemsLesson from "./backend/courses/csharp-f
 import diagnosingSlowApiWithAppInsightsLesson from "./devops/problems/azure/09-azure-monitoring-problems/diagnosing-slow-api-with-app-insights.json";
 import digitalRootLesson from "./backend/problems/csharp/07-recursion-problems/digital-root.json";
 import directExchangeLesson from "./architecture/courses/message-queues-event-streaming/publish-subscribe-patterns/direct-exchange.json";
+import directVsIndirectPromptInjectionLesson from "./security/courses/ai-security/02-prompt-injection-and-jailbreaks/direct-vs-indirect-prompt-injection.json";
 import disasterRecoveryLesson from "./database/courses/postgresql/high-availability-dr/disaster-recovery.json";
 import disasterRecoveryLesson1 from "./devops/courses/git-linux-developer-workflow/production-readiness/disaster-recovery.json";
 import disasterRecoveryPlanningLesson from "./devops/courses/azure/production-architecture-reliability-cost/disaster-recovery-planning.json";
@@ -1130,6 +1153,7 @@ import dlqRetryStrategiesLesson from "./architecture/courses/message-queues-even
 import dnsAndNetworkTroubleshootingFromLinuxLesson from "./devops/courses/git-linux-developer-workflow/linux-production-troubleshooting/dns-and-network-troubleshooting-from-linux.json";
 import dnsInDepthLesson from "./fundamentals/courses/programming-computer-web-foundations/networking-protocols/dns-in-depth.json";
 import dnsLoadBalancingLesson from "./architecture/courses/system-design-course/load-balancing/dns-load-balancing.json";
+import dnsPortsAndNetworkExposureLesson from "./security/courses/cybersecurity-fundamentals/03-networking-tls-and-https/dns-ports-and-network-exposure.json";
 import dnsResolutionFromBrowserToServerLesson from "./fundamentals/courses/programming-computer-web-foundations/web-networking-fundamentals/dns-resolution-from-browser-to-server.json";
 import dockerContainerizationLesson from "./backend/courses/aspnet-core/12-deployment-production/docker-containerization.json";
 import dockerEcrLesson from "./devops/courses/aws/09-containers-kubernetes/docker-ecr.json";
@@ -1180,6 +1204,7 @@ import embeddingsSimplyLesson from "./ai/courses/ai-basics/embeddings-and-vector
 import emotionLesson from "./frontend/courses/yarn-npm-packages/styling/emotion.json";
 import encapsulationLesson from "./backend/courses/csharp-fundamentals/04-oop/encapsulation.json";
 import encapsulationBasicsLesson from "./fundamentals/courses/oops-concepts/02-encapsulation-data-hiding/encapsulation-basics.json";
+import encodingHashingAndEncryptionLesson from "./security/courses/cybersecurity-fundamentals/04-cryptography-for-developers/encoding-hashing-and-encryption.json";
 import encryptionAtRestLesson from "./database/courses/postgresql/security-hardening/encryption-at-rest.json";
 import encryptionTdeLesson from "./database/courses/sql-server/17-security-hardening/encryption-tde.json";
 import endpointRoutingInternalsLesson from "./backend/courses/aspnet-core/asp-net-core-internals-production-hosting/endpoint-routing-internals.json";
@@ -1198,7 +1223,7 @@ import entityFrameworkCoreWithExistingDatabaseLesson from "./backend/courses/ef-
 import entityFrameworkExtensionsPerformanceLesson from "./backend/courses/ef-core/12-performance-bulk-operations/entity-framework-extensions-performance.json";
 import enumsAndLiteralTypesLesson from "./frontend/courses/typescript-for-react/01-typescript-basics/enums-and-literal-types.json";
 import enumsAndNativeTypesLesson from "./frontend/courses/prisma/02-prisma-schema-design/enums-and-native-types.json";
-import environmentConfigurationLesson from "./architecture/courses/fullstack-security/07-environment-secrets/environment-configuration.json";
+import environmentConfigurationLesson from "./security/courses/fullstack-security/07-environment-secrets/environment-configuration.json";
 import environmentPromotionLesson from "./devops/courses/devops/ci-cd-safe-delivery/environment-promotion.json";
 import errorBoundariesLesson from "./frontend/courses/react-fundamentals/05-lifecycle-effects/error-boundaries.json";
 import errorBoundariesLesson1 from "./frontend/question-answers/react/error-boundaries.json";
@@ -1266,7 +1291,7 @@ import expressCachingLesson from "./architecture/courses/redis-caching-strategie
 import expressionTreesLesson from "./backend/courses/linq/11-advanced-linq-concepts/expression-trees.json";
 import extensionMethodsLesson from "./backend/courses/csharp-fundamentals/05-advanced-features/extension-methods.json";
 import extensionsLesson from "./database/courses/postgresql/advanced-topics/extensions.json";
-import externalProvidersLesson from "./backend/courses/authentication-authorization/04-oauth/external-providers.json";
+import externalProvidersLesson from "./security/courses/authentication-authorization/04-oauth/external-providers.json";
 import extraReducersLesson from "./frontend/courses/redux/02-redux-toolkit/extra-reducers.json";
 import facadePatternLesson from "./architecture/courses/clean-code-csharp/03-structural-patterns/facade-pattern.json";
 import facadePatternLesson1 from "./architecture/courses/design-patterns/02-structural-patterns/facade-pattern.json";
@@ -1461,6 +1486,7 @@ import howDoYouHandleADatabaseTransactionThatSucceedsButEventPublishingFailsLess
 import howLlmsWorkSimplyLesson from "./ai/courses/ai-basics/what-is-ai/how-llms-work-simply.json";
 import howSourceCodeBecomesARunningProgramLesson from "./fundamentals/courses/programming-computer-web-foundations/programming-computer-fundamentals/how-source-code-becomes-a-running-program.json";
 import howTheQueryOptimizerChoosesAPlanLesson from "./database/courses/sql-server/database-internals-query-optimization/how-the-query-optimizer-chooses-a-plan.json";
+import howTlsAndHttpsWorkLesson from "./security/courses/cybersecurity-fundamentals/03-networking-tls-and-https/how-tls-and-https-work.json";
 import howToTroubleshootAFailingHttpRequestLesson from "./fundamentals/courses/programming-computer-web-foundations/web-networking-fundamentals/how-to-troubleshoot-a-failing-http-request.json";
 import howWouldYouAddACacheWithoutServingStaleDataLesson from "./backend/question-answers/backend-database/how-would-you-add-a-cache-without-serving-stale-data.json";
 import howWouldYouDebugAPageWithPoorInpLesson from "./frontend/question-answers/react/how-would-you-debug-a-page-with-poor-inp.json";
@@ -1494,10 +1520,10 @@ import iasyncdisposableAndAsyncResourceCleanupLesson from "./backend/courses/csh
 import iasyncenumerableAwaitForeachLesson from "./backend/question-answers/csharp/iasyncenumerable-await-foreach.json";
 import idempotencyKeysAndDuplicateRequestHandlingLesson from "./backend/courses/aspnet-core-web-api/production-api-design-reliability/idempotency-keys-and-duplicate-request-handling.json";
 import idempotentProcessingLesson from "./architecture/courses/message-queues-event-streaming/message-ordering-idempotency/idempotent-processing.json";
-import identityFederationLesson from "./backend/courses/authentication-authorization/08-sso-identity-providers/identity-federation.json";
+import identityFederationLesson from "./security/courses/authentication-authorization/08-sso-identity-providers/identity-federation.json";
 import identityIntegrationLesson from "./backend/courses/graphql-dotnet/05-authentication/identity-integration.json";
 import identityModelLesson from "./backend/courses/dotnet-nuget-packages/08-security-cryptography/identity-model.json";
-import identityOverviewLesson from "./backend/courses/authentication-authorization/03-identity/identity-overview.json";
+import identityOverviewLesson from "./security/courses/authentication-authorization/03-identity/identity-overview.json";
 import identityServerSetupLesson from "./backend/problems/aspnet-core/07-authentication-authorization-problems/identity-server-setup.json";
 import identitySetupLesson from "./backend/courses/aspnet-core/09-authentication-authorization/identity-setup.json";
 import identityVsSequenceLesson from "./database/question-answers/sql-server/identity-vs-sequence.json";
@@ -1516,11 +1542,12 @@ import immutabilityLesson from "./frontend/courses/redux/01-redux-fundamentals/i
 import imperativeHandlePatternsLesson from "./frontend/courses/react-advanced-patterns/10-advanced-hook-patterns/imperative-handle-patterns.json";
 import implementStrstrLesson from "./backend/problems/csharp/02-string-problems/implement-strstr.json";
 import implementTrieLesson from "./backend/problems/csharp/10-heap-greedy-trie/implement-trie.json";
-import implementingApiKeysLesson from "./architecture/courses/fullstack-security/04-api-security-rate-limiting/implementing-api-keys.json";
+import implementingApiKeysLesson from "./security/courses/fullstack-security/04-api-security-rate-limiting/implementing-api-keys.json";
 import inMemoryOltpLesson from "./database/courses/sql-server/24-modern-sql-server-features/in-memory-oltp.json";
 import inboxdeduplicationPatternLesson from "./architecture/problems/system-design/distributed-systems-fundamentals/inboxdeduplication-pattern.json";
 import incidentCommandAndCommunicationLesson from "./fundamentals/courses/senior-software-engineering/production-ownership/incident-command-and-communication.json";
 import incidentResponseLesson from "./devops/courses/git-linux-developer-workflow/production-readiness/incident-response.json";
+import incidentResponseAndPostmortemsLesson from "./security/courses/cybersecurity-fundamentals/08-logging-monitoring-and-incident-basics/incident-response-and-postmortems.json";
 import incidentSeverityAndResponseLesson from "./fundamentals/courses/senior-software-engineering/production-ownership/incident-severity-and-response.json";
 import includedColumnsAndCoveringIndexesLesson from "./database/courses/sql-server/database-internals-query-optimization/included-columns-and-covering-indexes.json";
 import incrementalMigrationVsRewriteLesson from "./architecture/courses/clean-code-csharp/senior-engineering-judgment-architecture-decisions/incremental-migration-vs-rewrite.json";
@@ -1545,10 +1572,11 @@ import inheritanceStrategiesLesson from "./backend/courses/ef-core/08-inheritanc
 import inheritanceStrategyInEfCoreLesson from "./backend/courses/ef-core/08-inheritance-strategies/inheritance-strategy-in-ef-core.json";
 import initialDataPlaceholderLesson from "./frontend/courses/react-query/02-query-hooks/initial-data-placeholder.json";
 import injectingServicesLesson from "./backend/courses/aspnet-core-web-api/05-dependency-injection/injecting-services.json";
+import injectionAndUntrustedInputLesson from "./security/courses/cybersecurity-fundamentals/05-owasp-top-10-overview/injection-and-untrusted-input.json";
 import inlineStylesLesson from "./frontend/courses/react-fundamentals/08-styling/inline-styles.json";
 import innerJoinLesson from "./database/courses/postgresql/joins/inner-join.json";
 import inputTypesLesson from "./backend/courses/graphql-dotnet/02-schema-types/input-types.json";
-import inputValidationLesson from "./architecture/courses/fullstack-security/05-secure-api-design/input-validation.json";
+import inputValidationLesson from "./security/courses/fullstack-security/05-secure-api-design/input-validation.json";
 import insertLesson from "./database/courses/postgresql/data-modification-dml/insert.json";
 import insertDataDisconnectedScenarioLesson from "./backend/courses/ef-core/05-data-operations-disconnected/insert-data-disconnected-scenario.json";
 import insertIntervalLesson from "./backend/problems/csharp/01-array-problems/insert-interval.json";
@@ -1623,16 +1651,17 @@ import jsonbArraysLesson from "./database/courses/postgresql/data-types/jsonb-ar
 import jsonpatchLesson from "./backend/courses/dotnet-nuget-packages/09-utilities-helpers/jsonpatch.json";
 import jsxBasicsLesson from "./frontend/courses/react-fundamentals/01-getting-started/jsx-basics.json";
 import jsxBasicsLesson1 from "./frontend/question-answers/react/jsx-basics.json";
+import jsxEscapingAndDangerouslysetinnerhtmlLesson from "./security/courses/dotnet-react-security/04-react-xss-and-dom-security/jsx-escaping-and-dangerouslysetinnerhtml.json";
 import jumpGameLesson from "./backend/problems/csharp/01-array-problems/jump-game.json";
 import jumpGameIiLesson from "./backend/problems/csharp/10-heap-greedy-trie/jump-game-ii.json";
 import jwtLesson from "./backend/courses/dotnet-nuget-packages/08-security-cryptography/jwt.json";
 import jwtAuthenticationLesson from "./backend/problems/aspnet-core/07-authentication-authorization-problems/jwt-authentication.json";
-import jwtBasicsLesson from "./architecture/courses/fullstack-security/02-jwt-authentication/jwt-basics.json";
-import jwtBasicsLesson1 from "./backend/courses/aspnet-core-web-api/07-authentication-basics/jwt-basics.json";
+import jwtBasicsLesson from "./backend/courses/aspnet-core-web-api/07-authentication-basics/jwt-basics.json";
+import jwtBasicsLesson1 from "./security/courses/fullstack-security/02-jwt-authentication/jwt-basics.json";
 import jwtIntegrationLesson from "./backend/courses/graphql-dotnet/05-authentication/jwt-integration.json";
-import jwtOverviewLesson from "./backend/courses/authentication-authorization/02-jwt/jwt-overview.json";
-import jwtPitfallsAndTokenStorageLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/jwt-pitfalls-and-token-storage.json";
-import jwtStorageOptionsLesson from "./architecture/courses/fullstack-security/02-jwt-authentication/jwt-storage-options.json";
+import jwtOverviewLesson from "./security/courses/authentication-authorization/02-jwt/jwt-overview.json";
+import jwtPitfallsAndTokenStorageLesson from "./security/courses/fullstack-security/modern-web-security-identity/jwt-pitfalls-and-token-storage.json";
+import jwtStorageOptionsLesson from "./security/courses/fullstack-security/02-jwt-authentication/jwt-storage-options.json";
 import jwtTokensLesson from "./backend/courses/aspnet-core/09-authentication-authorization/jwt-tokens.json";
 import jwtbearerLesson from "./backend/courses/dotnet-nuget-packages/validation-authorization/jwtbearer.json";
 import kafkaConfigurationLesson from "./architecture/courses/message-queues-event-streaming/event-streaming-kafka/kafka-configuration.json";
@@ -1679,6 +1708,7 @@ import leaderboardsSortedSetsLesson from "./architecture/courses/redis-caching-s
 import leadersInArrayLesson from "./backend/problems/csharp/01-array-problems/leaders-in-array.json";
 import leadershipQuestionsLesson from "./fundamentals/question-answers/behavioral/leadership-questions.json";
 import learnLinqStepByStepLesson from "./backend/courses/linq/01-getting-started-linq/learn-linq-step-by-step.json";
+import leastPrivilegeToolsAndHumanApprovalLesson from "./security/courses/ai-security/04-tool-calling-and-mcp-security/least-privilege-tools-and-human-approval.json";
 import leftRightJoinsLesson from "./database/courses/postgresql/joins/left-right-joins.json";
 import legacyModernizationStrategiesLesson from "./architecture/courses/clean-code-csharp/senior-engineering-judgment-architecture-decisions/legacy-modernization-strategies.json";
 import libraryManagementLesson from "./architecture/problems/lld/library-management/library-management.json";
@@ -1714,8 +1744,8 @@ import lodashLesson from "./frontend/courses/yarn-npm-packages/utilities/lodash.
 import logAnalyticsVsAppInsightsLesson from "./devops/problems/azure/09-azure-monitoring-problems/log-analytics-vs-app-insights.json";
 import logAnalyticsWorkspacesLesson from "./devops/courses/azure/10-observability-and-application-monitoring/log-analytics-workspaces.json";
 import log4netLesson from "./backend/courses/dotnet-nuget-packages/logging-monitoring/log4net.json";
-import loggingAndMonitoringLesson from "./architecture/courses/fullstack-security/04-api-security-rate-limiting/logging-and-monitoring.json";
-import loggingAndMonitoringLesson1 from "./backend/courses/aspnet-core/11-testing-debugging/logging-and-monitoring.json";
+import loggingAndMonitoringLesson from "./backend/courses/aspnet-core/11-testing-debugging/logging-and-monitoring.json";
+import loggingAndMonitoringLesson1 from "./security/courses/fullstack-security/04-api-security-rate-limiting/logging-and-monitoring.json";
 import loggingBasicsLesson from "./backend/courses/aspnet-core-web-api/08-logging-configuration/logging-basics.json";
 import loggingBestPracticesLesson from "./backend/problems/aspnet-core/08-testing-debugging-problems/logging-best-practices.json";
 import loggingInEntityFrameworkCoreLesson from "./backend/courses/ef-core/11-database-first-diagnostics/logging-in-entity-framework-core.json";
@@ -1827,6 +1857,7 @@ import microsoftExtensionsOptionsLesson from "./backend/courses/dotnet-nuget-pac
 import microsoftOpenapiLesson from "./backend/courses/dotnet-nuget-packages/api-documentation-swagger/microsoft-openapi.json";
 import middleOfLinkedListLesson from "./backend/problems/csharp/03-linked-list-problems/middle-of-linked-list.json";
 import middlewareAndExtensionsLesson from "./frontend/courses/prisma/06-prisma-advanced-features/middleware-and-extensions.json";
+import middlewareAuthIsNotEnoughLesson from "./security/courses/dotnet-react-security/06-nextjs-full-stack-security/middleware-auth-is-not-enough.json";
 import middlewareBasicsLesson from "./backend/courses/aspnet-core-web-api/04-middleware/middleware-basics.json";
 import middlewareBasicsLesson1 from "./frontend/courses/redux/04-redux-middleware/middleware-basics.json";
 import middlewareCompositionLesson from "./frontend/courses/redux/04-redux-middleware/middleware-composition.json";
@@ -1865,6 +1896,7 @@ import moduleFederationLesson from "./frontend/courses/yarn-npm-packages/advance
 import mongodbDriverLesson from "./backend/courses/dotnet-nuget-packages/04-database-data-access/mongodb-driver.json";
 import monitoringLesson from "./database/courses/postgresql/performance-tuning/monitoring.json";
 import monitoringAndAlertingLesson from "./backend/courses/aspnet-core/12-deployment-production/monitoring-and-alerting.json";
+import monitoringAndIncidentResponseForAiLesson from "./security/courses/ai-security/07-red-teaming-and-security-evals/monitoring-and-incident-response-for-ai.json";
 import monitoringAppServiceLesson from "./backend/courses/azure-for-aspnet/02-azure-app-service-deployment/monitoring-app-service.json";
 import monitoringContainersAndAksLesson from "./devops/courses/azure/10-observability-and-application-monitoring/monitoring-containers-and-aks.json";
 import monitoringElasticBeanstalkLesson from "./backend/courses/aws-for-aspnet/02-elastic-beanstalk-ecs-deployment/monitoring-elastic-beanstalk.json";
@@ -1880,7 +1912,7 @@ import moveZeroesLesson from "./backend/problems/csharp/01-array-problems/move-z
 import moveZeroesToEndLesson from "./backend/problems/csharp/01-array-problems/move-zeroes-to-end.json";
 import movieTicketBookingLesson from "./architecture/problems/lld/movie-ticket-booking/movie-ticket-booking.json";
 import mstestLesson from "./backend/courses/dotnet-nuget-packages/07-testing-quality/mstest.json";
-import multiFactorAuthenticationLesson from "./backend/courses/authentication-authorization/09-security-best-practices/multi-factor-authentication.json";
+import multiFactorAuthenticationLesson from "./security/courses/authentication-authorization/09-security-best-practices/multi-factor-authentication.json";
 import multiFileWorkflowsLesson from "./ai/courses/codex/agentic-workflows/multi-file-workflows.json";
 import multiRegionCachingLesson from "./architecture/courses/redis-caching-strategies/distributed-caching/multi-region-caching.json";
 import multiStageBuildsLesson from "./devops/courses/devops/production-docker-container-security/multi-stage-builds.json";
@@ -1926,12 +1958,12 @@ import notNullLesson from "./database/courses/postgresql/constraints/not-null.js
 import notificationArchitectureLesson from "./architecture/problems/full-stack-senior-projects/project-2-collaborative-communication-platform/notification-architecture.json";
 import notificationSystemLesson from "./architecture/problems/hld/notification-system/notification-system.json";
 import npgsqlLesson from "./backend/courses/dotnet-nuget-packages/04-database-data-access/npgsql.json";
-import npmSecurityLesson from "./architecture/courses/fullstack-security/06-dependency-security/npm-security.json";
+import npmSecurityLesson from "./security/courses/fullstack-security/06-dependency-security/npm-security.json";
 import npxYarnPnpLesson from "./frontend/courses/yarn-npm-packages/yarn-npm-fundamentals/npx-yarn-pnp.json";
 import nspecLesson from "./backend/courses/dotnet-nuget-packages/07-testing-quality/nspec.json";
 import nsubstituteLesson from "./backend/courses/dotnet-nuget-packages/07-testing-quality/nsubstitute.json";
 import nugetConfigLesson from "./backend/courses/dotnet-nuget-packages/01-nuget-fundamentals/nuget-config.json";
-import nugetSecurityLesson from "./architecture/courses/fullstack-security/06-dependency-security/nuget-security.json";
+import nugetSecurityLesson from "./security/courses/fullstack-security/06-dependency-security/nuget-security.json";
 import nullHandlingLesson from "./database/courses/postgresql/querying-data/null-handling.json";
 import nullableReferenceTypesLesson from "./backend/question-answers/csharp/nullable-reference-types.json";
 import nullableTypesLesson from "./backend/courses/csharp-fundamentals/07-modern-csharp/nullable-types.json";
@@ -1940,10 +1972,10 @@ import numberOfIslandsLesson from "./backend/problems/csharp/04-tree-graph-probl
 import numericTypesLesson from "./database/courses/postgresql/data-types/numeric-types.json";
 import nunitLesson from "./backend/courses/dotnet-nuget-packages/07-testing-quality/nunit.json";
 import nuxtjsLesson from "./frontend/courses/yarn-npm-packages/frontend-frameworks/nuxtjs.json";
-import oauth20RolesAndFlowsLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/oauth-20-roles-and-flows.json";
+import oauth20RolesAndFlowsLesson from "./security/courses/fullstack-security/modern-web-security-identity/oauth-20-roles-and-flows.json";
 import oauthJwtLesson from "./backend/question-answers/security/oauth-jwt.json";
-import oauthOverviewLesson from "./backend/courses/authentication-authorization/04-oauth/oauth-overview.json";
-import oauthSecurityBestPracticesLesson from "./backend/courses/authentication-authorization/04-oauth/oauth-security-best-practices.json";
+import oauthOverviewLesson from "./security/courses/authentication-authorization/04-oauth/oauth-overview.json";
+import oauthSecurityBestPracticesLesson from "./security/courses/authentication-authorization/04-oauth/oauth-security-best-practices.json";
 import oauth2AndJwtLesson from "./architecture/courses/microservices-architecture/security-in-microservices/oauth2-and-jwt.json";
 import objectManagementLesson from "./database/courses/postgresql/database-schema-table-objects/object-management.json";
 import observabilityAndFailureTestingLesson from "./architecture/problems/full-stack-senior-projects/project-2-collaborative-communication-platform/observability-and-failure-testing.json";
@@ -1972,10 +2004,10 @@ import oopB01Lesson from "./fundamentals/question-answers/oop/oop-b01.json";
 import oopI01Lesson from "./fundamentals/question-answers/oop/oop-i01.json";
 import oopI02Lesson from "./fundamentals/question-answers/oop/oop-i02.json";
 import openClosedLesson from "./architecture/courses/clean-code-csharp/01-solid-principles/open-closed.json";
-import openRedirectsAndUrlValidationLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/open-redirects-and-url-validation.json";
+import openRedirectsAndUrlValidationLesson from "./security/courses/fullstack-security/modern-web-security-identity/open-redirects-and-url-validation.json";
 import openapiGeneratorLesson from "./backend/courses/dotnet-nuget-packages/api-documentation-swagger/openapi-generator.json";
-import openidConnectLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/openid-connect.json";
-import openidConnectLesson1 from "./backend/courses/authentication-authorization/04-oauth/openid-connect.json";
+import openidConnectLesson from "./security/courses/authentication-authorization/04-oauth/openid-connect.json";
+import openidConnectLesson1 from "./security/courses/fullstack-security/modern-web-security-identity/openid-connect.json";
 import openiddictLesson from "./backend/courses/dotnet-nuget-packages/validation-authorization/openiddict.json";
 import opensearchQuicksightLesson from "./devops/courses/aws/13-analytics-big-data/opensearch-quicksight.json";
 import opentelemetryLesson from "./backend/courses/dotnet-nuget-packages/logging-monitoring/opentelemetry.json";
@@ -2001,7 +2033,9 @@ import outboxPatternLesson from "./architecture/courses/microservices-architectu
 import outboxPatternLesson1 from "./architecture/problems/system-design/distributed-systems-fundamentals/outbox-pattern.json";
 import outputCachingLesson from "./architecture/courses/redis-caching-strategies/caching-in-aspnet-core/output-caching.json";
 import outputCachingLesson1 from "./backend/question-answers/aspnet-core/output-caching.json";
-import outputEncodingLesson from "./architecture/courses/fullstack-security/05-secure-api-design/output-encoding.json";
+import outputEncodingLesson from "./security/courses/fullstack-security/05-secure-api-design/output-encoding.json";
+import overPostingAndDtoBoundariesLesson from "./security/courses/dotnet-react-security/02-ef-core-and-sql-injection-safety/over-posting-and-dto-boundaries.json";
+import owaspLlmTop10OverviewLesson from "./security/courses/ai-security/01-owasp-llm-top-10/owasp-llm-top-10-overview.json";
 import pacelcLesson from "./architecture/courses/system-design-course/consistency-availability/pacelc.json";
 import pacelcAndLatencyTradeOffsLesson from "./architecture/problems/system-design/distributed-systems-fundamentals/pacelc-and-latency-trade-offs.json";
 import pacificAtlanticWaterFlowLesson from "./backend/problems/csharp/04-tree-graph-problems/pacific-atlantic-water-flow.json";
@@ -2018,6 +2052,7 @@ import palindromePartitioningLesson from "./backend/problems/csharp/05-dynamic-p
 import palindromicSubstringsLesson from "./backend/problems/csharp/02-string-problems/palindromic-substrings.json";
 import parallelDataLoadingLesson from "./frontend/courses/next-js-full-stack-react/data-fetching-patterns/parallel-data-loading.json";
 import parameterSniffingAndPlanInstabilityLesson from "./database/courses/sql-server/database-internals-query-optimization/parameter-sniffing-and-plan-instability.json";
+import parameterizedQueriesAndFromsqlPitfallsLesson from "./security/courses/dotnet-react-security/02-ef-core-and-sql-injection-safety/parameterized-queries-and-fromsql-pitfalls.json";
 import parkingLotSystemLesson from "./architecture/problems/lld/parking-lot-system/parking-lot-system.json";
 import partialClonesLesson from "./devops/courses/git-linux-developer-workflow/git-performance/partial-clones.json";
 import partialDataErrorHandlingLesson from "./frontend/courses/apollo/06-error-handling-optimistic/partial-data-error-handling.json";
@@ -2026,18 +2061,20 @@ import partialViewsLesson from "./backend/courses/aspnet-core/05-razor-views/par
 import partitionToleranceLesson from "./architecture/courses/system-design-course/consistency-availability/partition-tolerance.json";
 import partitioningLesson from "./database/courses/postgresql/advanced-topics/partitioning.json";
 import passwordHashingLesson from "./backend/question-answers/security/password-hashing.json";
-import passwordManagementLesson from "./backend/courses/authentication-authorization/03-identity/password-management.json";
+import passwordHashingAndSaltsLesson from "./security/courses/cybersecurity-fundamentals/04-cryptography-for-developers/password-hashing-and-salts.json";
+import passwordManagementLesson from "./security/courses/authentication-authorization/03-identity/password-management.json";
 import passwordValidatorLesson from "./backend/courses/dotnet-nuget-packages/08-security-cryptography/password-validator.json";
-import passwordlessAuthenticationLesson from "./backend/courses/authentication-authorization/09-security-best-practices/passwordless-authentication.json";
+import passwordlessAuthenticationLesson from "./security/courses/authentication-authorization/09-security-best-practices/passwordless-authentication.json";
+import passwordsMfaAndPasskeysLesson from "./security/courses/cybersecurity-fundamentals/06-identity-sessions-and-mfa/passwords-mfa-and-passkeys.json";
 import pathSumLesson from "./backend/problems/csharp/04-tree-graph-problems/path-sum.json";
 import pathSumIiLesson from "./backend/problems/csharp/04-tree-graph-problems/path-sum-ii.json";
 import pathSumIiiLesson from "./backend/problems/csharp/04-tree-graph-problems/path-sum-iii.json";
-import pathTraversalAndFileUploadSecurityLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/path-traversal-and-file-upload-security.json";
+import pathTraversalAndFileUploadSecurityLesson from "./security/courses/fullstack-security/modern-web-security-identity/path-traversal-and-file-upload-security.json";
 import patroniRepmgrLesson from "./database/courses/postgresql/high-availability-dr/patroni-repmgr.json";
 import patternMatchingSwitchExpressionsLesson from "./backend/question-answers/csharp/pattern-matching-switch-expressions.json";
 import paymentGatewayLesson from "./architecture/problems/lld/payment-gateway/payment-gateway.json";
 import paymentGatewayHldLesson from "./architecture/problems/hld/payment-gateway-hld/payment-gateway-hld.json";
-import penetrationTestingBasicsLesson from "./architecture/courses/fullstack-security/08-security-testing/penetration-testing-basics.json";
+import penetrationTestingBasicsLesson from "./security/courses/fullstack-security/08-security-testing/penetration-testing-basics.json";
 import perfQ1Lesson from "./architecture/question-answers/performance-optimization/perf-q1.json";
 import perfQ2Lesson from "./architecture/question-answers/performance-optimization/perf-q2.json";
 import perfQ3Lesson from "./architecture/question-answers/performance-optimization/perf-q3.json";
@@ -2077,7 +2114,8 @@ import phase6AutomatedUnitAndIntegrationTestsLesson from "./architecture/problem
 import phase7RedisCachingAndCacheInvalidationLesson from "./architecture/problems/full-stack-senior-projects/project-1-enterprise-expense-platform/phase-7-redis-caching-and-cache-invalidation.json";
 import phase8BackgroundJobsAndMessageProcessingLesson from "./architecture/problems/full-stack-senior-projects/project-1-enterprise-expense-platform/phase-8-background-jobs-and-message-processing.json";
 import phase9ObservabilityWithLogsMetricsAndTracesLesson from "./architecture/problems/full-stack-senior-projects/project-1-enterprise-expense-platform/phase-9-observability-with-logs-metrics-and-traces.json";
-import pkceFlowLesson from "./backend/courses/authentication-authorization/05-oauth2-flows-deep-dive/pkce-flow.json";
+import piiRedactionAndPromptLoggingLesson from "./security/courses/ai-security/06-data-privacy-pii-and-guardrails/pii-redaction-and-prompt-logging.json";
+import pkceFlowLesson from "./security/courses/authentication-authorization/05-oauth2-flows-deep-dive/pkce-flow.json";
 import playwrightLesson from "./frontend/courses/yarn-npm-packages/testing/playwright.json";
 import playwrightBasedE2eTestingLesson from "./frontend/courses/react-testing/testing-strategy-for-senior-frontend-engineers/playwright-based-e2e-testing.json";
 import plpgsqlBasicsLesson from "./database/courses/postgresql/stored-procedures-functions/plpgsql-basics.json";
@@ -2087,8 +2125,8 @@ import podsAndWorkloadControllersLesson from "./devops/courses/devops/production
 import pointInTimeRecoveryLesson from "./database/courses/postgresql/transactions-error-handling-backup/point-in-time-recovery.json";
 import pointToPointVsPubsubLesson from "./architecture/courses/message-queues-event-streaming/message-queue-fundamentals/point-to-point-vs-pubsub.json";
 import policyBasedAuthorizationLesson from "./backend/courses/aspnet-core/09-authentication-authorization/policy-based-authorization.json";
-import policyBasedAuthorizationLesson1 from "./backend/courses/authentication-authorization/06-advanced-authorization/policy-based-authorization.json";
-import policyBasedAuthorizationLesson2 from "./backend/problems/aspnet-core/07-authentication-authorization-problems/policy-based-authorization.json";
+import policyBasedAuthorizationLesson1 from "./backend/problems/aspnet-core/07-authentication-authorization-problems/policy-based-authorization.json";
+import policyBasedAuthorizationLesson2 from "./security/courses/authentication-authorization/06-advanced-authorization/policy-based-authorization.json";
 import policyServerLesson from "./backend/courses/dotnet-nuget-packages/validation-authorization/policy-server.json";
 import pollingLesson from "./frontend/courses/apollo/02-queries-mutations/polling.json";
 import pollingRealTimeDataLesson from "./frontend/courses/react-query/09-real-world-patterns/polling-real-time-data.json";
@@ -2110,6 +2148,8 @@ import prefetchingStrategiesLesson from "./frontend/courses/react-query/07-prefe
 import presenceAndTypingIndicatorsLesson from "./architecture/problems/full-stack-senior-projects/project-2-collaborative-communication-platform/presence-and-typing-indicators.json";
 import preventSqlInjectionLesson from "./backend/question-answers/security/prevent-sql-injection.json";
 import preventXssLesson from "./backend/question-answers/security/prevent-xss.json";
+import preventingCrossTenantContextLeaksLesson from "./security/courses/ai-security/03-rag-security-and-tenant-isolation/preventing-cross-tenant-context-leaks.json";
+import preventingXssSqliAndSsrfFromAiOutputLesson from "./security/courses/ai-security/05-insecure-output-handling/preventing-xss-sqli-and-ssrf-from-ai-output.json";
 import primaryKeyLesson from "./database/courses/postgresql/constraints/primary-key.json";
 import principalsUsersRolesLesson from "./database/courses/sql-server/17-security-hardening/principals-users-roles.json";
 import prismaApiRoutesLesson from "./frontend/courses/prisma/07-prisma-nextjs-integration/prisma-api-routes.json";
@@ -2202,6 +2242,7 @@ import rabbitmqVsKafkaVsSqsLesson from "./architecture/courses/message-queues-ev
 import raceConditionsAndThreadSafetyLesson from "./backend/courses/csharp-fundamentals/advanced-async-concurrency-threading/race-conditions-and-thread-safety.json";
 import ragArchitectureOverviewLesson from "./ai/courses/dotnet-ai-backend/02-rag-implementation/rag-architecture-overview.json";
 import ragConceptsAndBenefitsLesson from "./ai/courses/dotnet-ai-backend/01-ai-backend-terminology/rag-concepts-and-benefits.json";
+import ragDataPoisoningAndUntrustedDocsLesson from "./security/courses/ai-security/03-rag-security-and-tenant-isolation/rag-data-poisoning-and-untrusted-docs.json";
 import ragExplainedLesson from "./ai/courses/ai-basics/rag-and-memory/rag-explained.json";
 import ragWithLlamaindexDotnetLesson from "./ai/courses/dotnet-ai-backend/02-rag-implementation/rag-with-llamaindex-dotnet.json";
 import ragWithMicrosoftExtensionsAiLesson from "./ai/courses/dotnet-ai-backend/02-rag-implementation/rag-with-microsoft-extensions-ai.json";
@@ -2225,8 +2266,8 @@ import rateLimitingLesson2 from "./frontend/courses/next-js-full-stack-react/ful
 import rateLimitingAlgorithmsLesson from "./backend/problems/api-design/rate-limiting-design/rate-limiting-algorithms.json";
 import rateLimitingAndLoadSheddingLesson from "./backend/courses/aspnet-core-web-api/production-api-design-reliability/rate-limiting-and-load-shedding.json";
 import rateLimitingEdgeCasesLesson from "./backend/problems/api-design/rate-limiting-design/rate-limiting-edge-cases.json";
-import rateLimitingInAspnetLesson from "./architecture/courses/fullstack-security/04-api-security-rate-limiting/rate-limiting-in-aspnet.json";
-import rateLimitingSecurityLesson from "./backend/courses/authentication-authorization/09-security-best-practices/rate-limiting-security.json";
+import rateLimitingInAspnetLesson from "./security/courses/fullstack-security/04-api-security-rate-limiting/rate-limiting-in-aspnet.json";
+import rateLimitingSecurityLesson from "./security/courses/authentication-authorization/09-security-best-practices/rate-limiting-security.json";
 import rateLimitingStrategiesLesson from "./architecture/courses/microservices-architecture/api-gateway-patterns/rate-limiting-strategies.json";
 import razorSyntaxLesson from "./backend/courses/aspnet-core/05-razor-views/razor-syntax.json";
 import razorSyntaxBasicsLesson from "./backend/problems/aspnet-core/02-razor-views-problems/razor-syntax-basics.json";
@@ -2246,7 +2287,7 @@ import reactHookFormUsageLesson from "./frontend/courses/yarn-npm-packages/react
 import reactI01Lesson from "./frontend/question-answers/react/react-i01.json";
 import reactI02Lesson from "./frontend/question-answers/react/react-i02.json";
 import reactI03Lesson from "./frontend/question-answers/react/react-i03.json";
-import reactIntegrationLesson from "./backend/courses/authentication-authorization/02-jwt/react-integration.json";
+import reactIntegrationLesson from "./security/courses/authentication-authorization/02-jwt/react-integration.json";
 import reactKeysLesson from "./frontend/question-answers/react/react-keys.json";
 import reactMemoizationLesson from "./frontend/courses/yarn-npm-packages/react-performance/react-memoization.json";
 import reactMicroFrontendsLesson from "./architecture/problems/system-design/react-system-design/react-micro-frontends.json";
@@ -2307,9 +2348,9 @@ import refitLesson from "./backend/courses/dotnet-nuget-packages/http-clients-re
 import reflectionAndItsTradeOffsLesson from "./backend/courses/csharp-fundamentals/advanced-c-runtime-memory-concurrency/reflection-and-its-trade-offs.json";
 import reflogAndRecoveringLostCommitsLesson from "./devops/courses/git-linux-developer-workflow/git-for-senior-engineers/reflog-and-recovering-lost-commits.json";
 import refreshAheadPatternLesson from "./architecture/courses/redis-caching-strategies/caching-patterns/refresh-ahead-pattern.json";
-import refreshTokenBasicsLesson from "./backend/courses/authentication-authorization/07-refresh-token-strategies/refresh-token-basics.json";
-import refreshTokenRotationLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/refresh-token-rotation.json";
-import refreshTokenRotationLesson1 from "./backend/question-answers/security/refresh-token-rotation.json";
+import refreshTokenBasicsLesson from "./security/courses/authentication-authorization/07-refresh-token-strategies/refresh-token-basics.json";
+import refreshTokenRotationLesson from "./backend/question-answers/security/refresh-token-rotation.json";
+import refreshTokenRotationLesson1 from "./security/courses/fullstack-security/modern-web-security-identity/refresh-token-rotation.json";
 import registeringAndDescribingToolsLesson from "./ai/courses/dotnet-ai-backend/04-mcp-servers-tools/registering-and-describing-tools.json";
 import regularExpressionMatchingLesson from "./backend/problems/csharp/05-dynamic-programming-problems/regular-expression-matching.json";
 import relationQueriesAndPaginationLesson from "./frontend/courses/prisma/04-prisma-relations/relation-queries-and-pagination.json";
@@ -2339,6 +2380,7 @@ import repositoryPatternLesson1 from "./architecture/courses/design-patterns/04-
 import repositoryPatternLesson2 from "./architecture/question-answers/architecture/repository-pattern.json";
 import requestCancellationAndGracefulShutdownLesson from "./backend/courses/aspnet-core/asp-net-core-internals-production-hosting/request-cancellation-and-graceful-shutdown.json";
 import requestLatencyDecompositionLesson from "./backend/courses/aspnet-core/performance-observability/request-latency-decomposition.json";
+import requestLimitsValidationAndErrorHandlingLesson from "./security/courses/dotnet-react-security/01-aspnet-core-hardening/request-limits-validation-and-error-handling.json";
 import requestLoggingLesson from "./backend/problems/aspnet-core/04-middleware-pipeline-problems/request-logging.json";
 import requestPipelineAndMiddlewareExecutionLesson from "./backend/courses/aspnet-core/asp-net-core-internals-production-hosting/request-pipeline-and-middleware-execution.json";
 import requestResponsePatternsLesson from "./architecture/courses/microservices-architecture/service-to-service-communication/request-response-patterns.json";
@@ -2352,7 +2394,7 @@ import resilienceFundamentalsLesson from "./architecture/courses/microservices-a
 import resilienceLibrariesPollyHystrixLesson from "./architecture/courses/microservices-architecture/resilience-patterns/resilience-libraries-polly-hystrix.json";
 import resolversLesson from "./backend/courses/graphql-dotnet/03-queries-mutations/resolvers.json";
 import resolvingDifficultMergeConflictsLesson from "./devops/courses/git-linux-developer-workflow/git-for-senior-engineers/resolving-difficult-merge-conflicts.json";
-import resourceBasedAuthorizationLesson from "./backend/courses/authentication-authorization/06-advanced-authorization/resource-based-authorization.json";
+import resourceBasedAuthorizationLesson from "./security/courses/authentication-authorization/06-advanced-authorization/resource-based-authorization.json";
 import resourceGroupsVsManagementGroupsLesson from "./devops/problems/azure/01-azure-foundations-problems/resource-groups-vs-management-groups.json";
 import resourceLimitsLesson from "./devops/courses/devops/production-docker-container-security/resource-limits.json";
 import resourceNamingLesson from "./architecture/courses/system-design-course/api-design/resource-naming.json";
@@ -2381,9 +2423,9 @@ import rightSizingAndReservedCapacityLesson from "./devops/problems/azure/14-azu
 import riskAssessmentLesson from "./fundamentals/courses/senior-software-engineering/technical-decision-making/risk-assessment.json";
 import roleBasedAccessLesson from "./backend/courses/aspnet-core/09-authentication-authorization/role-based-access.json";
 import roleBasedAccessLesson1 from "./backend/problems/aspnet-core/07-authentication-authorization-problems/role-based-access.json";
-import roleBasedAuthorizationLesson from "./backend/courses/authentication-authorization/06-advanced-authorization/role-based-authorization.json";
+import roleBasedAuthorizationLesson from "./security/courses/authentication-authorization/06-advanced-authorization/role-based-authorization.json";
 import roleVsPolicyAuthorizationLesson from "./backend/question-answers/security/role-vs-policy-authorization.json";
-import rolesAuthorizationLesson from "./backend/courses/authentication-authorization/03-identity/roles-authorization.json";
+import rolesAuthorizationLesson from "./security/courses/authentication-authorization/03-identity/roles-authorization.json";
 import rolesPrivilegesLesson from "./database/courses/postgresql/security-hardening/roles-privileges.json";
 import rollbackStrategiesAndHealthProbesLesson from "./devops/problems/azure/13-azure-deployment-problems/rollback-strategies-and-health-probes.json";
 import rollbackStrategyLesson from "./devops/courses/devops/ci-cd-safe-delivery/rollback-strategy.json";
@@ -2429,12 +2471,14 @@ import s3IntroLesson from "./backend/courses/aws-for-aspnet/03-s3-storage-csharp
 import s3LifecycleCorsLesson from "./backend/courses/aws-for-aspnet/03-s3-storage-csharp/s3-lifecycle-cors.json";
 import s3PresignedUrlsLesson from "./backend/courses/aws-for-aspnet/03-s3-storage-csharp/s3-presigned-urls.json";
 import safeDatabaseMigrationsInCicdLesson from "./devops/problems/azure/10-azure-devops-cicd-problems/safe-database-migrations-in-cicd.json";
+import safeSerializationAndXxePreventionLesson from "./security/courses/dotnet-react-security/03-ssrf-uploads-and-serialization/safe-serialization-and-xxe-prevention.json";
 import sagaPatternLesson from "./architecture/courses/microservices-architecture/distributed-transactions/saga-pattern.json";
 import sagaPatternLesson1 from "./architecture/problems/system-design/distributed-systems-fundamentals/saga-pattern.json";
 import sagasDistributedTransactionsLesson from "./architecture/question-answers/architecture/sagas-distributed-transactions.json";
 import sameTreeLesson from "./backend/problems/csharp/04-tree-graph-problems/same-tree.json";
-import saml2BasicsLesson from "./backend/courses/authentication-authorization/08-sso-identity-providers/saml2-basics.json";
+import saml2BasicsLesson from "./security/courses/authentication-authorization/08-sso-identity-providers/saml2-basics.json";
 import sampleLinqQueriesLesson from "./backend/courses/linq/11-advanced-linq-concepts/sample-linq-queries.json";
+import sanitizingHtmlMarkdownAndUrlsLesson from "./security/courses/dotnet-react-security/04-react-xss-and-dom-security/sanitizing-html-markdown-and-urls.json";
 import sassLesson from "./frontend/courses/yarn-npm-packages/styling/sass.json";
 import scalableAspnetApiDesignLesson from "./architecture/problems/system-design/aspnet-system-design/scalable-aspnet-api-design.json";
 import scalableReactStateArchitectureLesson from "./architecture/problems/system-design/react-system-design/scalable-react-state-architecture.json";
@@ -2462,27 +2506,34 @@ import schemaPrismaStructureLesson from "./frontend/courses/prisma/02-prisma-sch
 import schemaValidationForApiBoundariesLesson from "./frontend/courses/typescript-for-react/advanced-type-modeling-runtime-safety/schema-validation-for-api-boundaries.json";
 import scopeConstraintsLesson from "./architecture/courses/system-design-course/requirement-clarification/scope-constraints.json";
 import scopedVsTransientVsSingletonLesson from "./backend/problems/aspnet-core/05-dependency-injection-problems/scoped-vs-transient-vs-singleton.json";
-import scopesClaimsRolesAndPoliciesLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/scopes-claims-roles-and-policies.json";
+import scopesClaimsRolesAndPoliciesLesson from "./security/courses/fullstack-security/modern-web-security-identity/scopes-claims-roles-and-policies.json";
 import sdB01Lesson from "./architecture/question-answers/system-design/sd-b01.json";
 import sealedClassesLesson from "./fundamentals/courses/oops-concepts/03-inheritance/sealed-classes.json";
 import search2dMatrixLesson from "./backend/problems/csharp/06-sorting-searching-problems/search-2d-matrix.json";
 import searchApiLesson from "./backend/problems/api-design/rest-api-design-scenarios/search-api.json";
 import searchAutocompleteLesson from "./architecture/problems/hld/search-autocomplete/search-autocomplete.json";
 import searchInRotatedSortedArrayLesson from "./backend/problems/csharp/01-array-problems/search-in-rotated-sorted-array.json";
-import secretStorageAndRotationLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/secret-storage-and-rotation.json";
+import secretStorageAndRotationLesson from "./security/courses/fullstack-security/modern-web-security-identity/secret-storage-and-rotation.json";
 import secretlessDeploymentWithWorkloadIdentityLesson from "./devops/problems/azure/10-azure-devops-cicd-problems/secretless-deployment-with-workload-identity.json";
-import secretsManagementLesson from "./architecture/courses/fullstack-security/07-environment-secrets/secrets-management.json";
-import secretsManagementLesson1 from "./architecture/courses/microservices-architecture/security-in-microservices/secrets-management.json";
-import secretsManagementLesson2 from "./backend/question-answers/security/secrets-management.json";
+import secretsManagementLesson from "./architecture/courses/microservices-architecture/security-in-microservices/secrets-management.json";
+import secretsManagementLesson1 from "./backend/question-answers/security/secrets-management.json";
+import secretsManagementLesson2 from "./security/courses/fullstack-security/07-environment-secrets/secrets-management.json";
+import secretsManagementAndRotationLesson from "./security/courses/cybersecurity-fundamentals/07-supply-chain-and-secrets/secrets-management-and-rotation.json";
 import secretsManagerCsharpLesson from "./backend/courses/aws-for-aspnet/04-aws-secrets-manager/secrets-manager-csharp.json";
 import secretsManagerIntroLesson from "./backend/courses/aws-for-aspnet/04-aws-secrets-manager/secrets-manager-intro.json";
-import secureStorageStrategiesLesson from "./backend/courses/authentication-authorization/07-refresh-token-strategies/secure-storage-strategies.json";
+import secureFileUploadsAndDownloadsLesson from "./security/courses/dotnet-react-security/03-ssrf-uploads-and-serialization/secure-file-uploads-and-downloads.json";
+import secureStorageStrategiesLesson from "./security/courses/authentication-authorization/07-refresh-token-strategies/secure-storage-strategies.json";
 import securingAiServicesWithManagedIdentityLesson from "./devops/courses/azure/13-ai-services-for-azure-developers/securing-ai-services-with-managed-identity.json";
-import securingReactAppsLesson from "./architecture/courses/fullstack-security/03-xss-csrf-protection/securing-react-apps.json";
+import securingMcpServersAndSandboxesLesson from "./security/courses/ai-security/04-tool-calling-and-mcp-security/securing-mcp-servers-and-sandboxes.json";
+import securingReactAppsLesson from "./security/courses/fullstack-security/03-xss-csrf-protection/securing-react-apps.json";
+import securingServerActionsAndRouteHandlersLesson from "./security/courses/dotnet-react-security/06-nextjs-full-stack-security/securing-server-actions-and-route-handlers.json";
 import securityFundamentalsLesson from "./devops/courses/git-linux-developer-workflow/git-security/security-fundamentals.json";
 import securityHardeningLesson from "./devops/courses/git-linux-developer-workflow/production-readiness/security-hardening.json";
+import securityHeadersCspAndHstsLesson from "./security/courses/dotnet-react-security/01-aspnet-core-hardening/security-headers-csp-and-hsts.json";
+import securityLoggingWithoutLeakingSecretsLesson from "./security/courses/cybersecurity-fundamentals/08-logging-monitoring-and-incident-basics/security-logging-without-leaking-secrets.json";
+import securityMisconfigurationAndSsrfLesson from "./security/courses/cybersecurity-fundamentals/05-owasp-top-10-overview/security-misconfiguration-and-ssrf.json";
 import securityTestingLesson from "./architecture/courses/microservices-architecture/security-in-microservices/security-testing.json";
-import securityTestingFundamentalsLesson from "./architecture/courses/fullstack-security/08-security-testing/security-testing-fundamentals.json";
+import securityTestingFundamentalsLesson from "./security/courses/fullstack-security/08-security-testing/security-testing-fundamentals.json";
 import seedScriptsLesson from "./frontend/courses/prisma/05-prisma-migrations/seed-scripts.json";
 import seekVsScanLesson from "./database/courses/sql-server/database-internals-query-optimization/seek-vs-scan.json";
 import selectAndIncludeLesson from "./frontend/courses/prisma/03-prisma-queries-mutations/select-and-include.json";
@@ -2499,6 +2550,7 @@ import serverActionsAndMutationBoundariesLesson from "./frontend/courses/next-js
 import serverComponentsAndClientComponentsLesson from "./frontend/courses/next-js-full-stack-react/app-router-rendering/server-components-and-client-components.json";
 import serverComponentsDataFetchingLesson from "./frontend/courses/next-js-full-stack-react/data-fetching-patterns/server-components-data-fetching.json";
 import serverComponentsVsClientComponentsLesson from "./frontend/courses/react-fundamentals/react-internals-modern-rendering/server-components-vs-client-components.json";
+import serverComponentsVsClientSerializationLeaksLesson from "./security/courses/dotnet-react-security/06-nextjs-full-stack-security/server-components-vs-client-serialization-leaks.json";
 import serverGcVsWorkstationGcLesson from "./backend/courses/csharp-fundamentals/advanced-c-runtime-memory-concurrency/server-gc-vs-workstation-gc.json";
 import serverSideDiscoveryLesson from "./architecture/courses/microservices-architecture/service-discovery/server-side-discovery.json";
 import serverlessApiBestPracticesLesson from "./devops/problems/azure/03-azure-serverless-problems/serverless-api-best-practices.json";
@@ -2519,10 +2571,10 @@ import serviceLifetimesLesson1 from "./backend/courses/aspnet-core-web-api/05-de
 import serviceLifetimesLesson2 from "./backend/problems/aspnet-core/05-dependency-injection-problems/service-lifetimes.json";
 import serviceToServiceAuthenticationLesson from "./architecture/courses/microservices-architecture/security-in-microservices/service-to-service-authentication.json";
 import servicesAndServiceDiscoveryLesson from "./devops/courses/devops/production-kubernetes-day-2-operations/services-and-service-discovery.json";
-import sessionManagementLesson from "./backend/courses/authentication-authorization/09-security-best-practices/session-management.json";
+import sessionManagementLesson from "./security/courses/authentication-authorization/09-security-best-practices/session-management.json";
 import sessionPersistenceLesson from "./architecture/courses/system-design-course/load-balancing/session-persistence.json";
 import sessionStoreLesson from "./architecture/courses/redis-caching-strategies/redis-use-cases/session-store.json";
-import sessionVsTokenLesson from "./backend/courses/authentication-authorization/01-auth-basics/session-vs-token.json";
+import sessionVsTokenLesson from "./security/courses/authentication-authorization/01-auth-basics/session-vs-token.json";
 import setMatrixZeroesLesson from "./backend/problems/csharp/01-array-problems/set-matrix-zeroes.json";
 import setReturningFunctionsLesson from "./database/courses/postgresql/stored-procedures-functions/set-returning-functions.json";
 import settingUpLesson from "./backend/courses/csharp-fundamentals/01-getting-started/setting-up.json";
@@ -2533,7 +2585,7 @@ import settingUpEnvironmentLesson1 from "./frontend/courses/react-fundamentals/0
 import settingUpPrismaClientLesson from "./frontend/courses/prisma/01-prisma-basics/setting-up-prisma-client.json";
 import setupLesson from "./frontend/courses/react-query/01-query-basics/setup.json";
 import setupClientLesson from "./frontend/courses/apollo/01-apollo-basics/setup-client.json";
-import setupIdentityLesson from "./backend/courses/authentication-authorization/03-identity/setup-identity.json";
+import setupIdentityLesson from "./security/courses/authentication-authorization/03-identity/setup-identity.json";
 import shadowPropertyInEntityFrameworkCoreLesson from "./backend/courses/ef-core/10-advanced-features/shadow-property-in-entity-framework-core.json";
 import shallowClonesLesson from "./devops/courses/git-linux-developer-workflow/git-performance/shallow-clones.json";
 import shardingStrategiesLesson from "./architecture/problems/system-design/distributed-systems-fundamentals/sharding-strategies.json";
@@ -2550,7 +2602,7 @@ import slackMessagingLesson from "./architecture/problems/lld/slack-messaging/sl
 import slackMessagingHldLesson from "./architecture/problems/hld/slack-messaging-hld/slack-messaging-hld.json";
 import sliSloAndSlaLesson from "./fundamentals/courses/senior-software-engineering/production-ownership/sli-slo-and-sla.json";
 import sliSloAndSlaInAzureWorkloadsLesson from "./devops/courses/azure/production-architecture-reliability-cost/sli-slo-and-sla-in-azure-workloads.json";
-import slidingExpirationLesson from "./backend/courses/authentication-authorization/07-refresh-token-strategies/sliding-expiration.json";
+import slidingExpirationLesson from "./security/courses/authentication-authorization/07-refresh-token-strategies/sliding-expiration.json";
 import slidingWindowImplementationLesson from "./backend/problems/api-design/rate-limiting-design/sliding-window-implementation.json";
 import slidingWindowMaximumLesson from "./backend/problems/csharp/09-sliding-window-two-pointer/sliding-window-maximum.json";
 import slotPatternLesson from "./frontend/courses/react-advanced-patterns/09-component-composition-strategies/slot-pattern.json";
@@ -2584,7 +2636,7 @@ import sqlFunctionsLesson from "./database/courses/postgresql/stored-procedures-
 import sqlI01Lesson from "./database/question-answers/sql-server/sql-i01.json";
 import sqlI02Lesson from "./database/question-answers/sql-server/sql-i02.json";
 import sqlI03Lesson from "./database/question-answers/sql-server/sql-i03.json";
-import sqlInjectionAndParameterizationLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/sql-injection-and-parameterization.json";
+import sqlInjectionAndParameterizationLesson from "./security/courses/fullstack-security/modern-web-security-identity/sql-injection-and-parameterization.json";
 import sqlServerAgentJobsLesson from "./database/courses/sql-server/24-modern-sql-server-features/sql-server-agent-jobs.json";
 import sqlServerIntegrationServicesLesson from "./database/courses/sql-server/21-modern-data-tools/sql-server-integration-services.json";
 import sqlVsNosqlLesson from "./architecture/courses/system-design-course/database-design/sql-vs-nosql.json";
@@ -2598,12 +2650,13 @@ import ssgHydrationLesson from "./frontend/courses/apollo/09-ssr-nextjs-performa
 import sshAndSecureRemoteAccessLesson from "./devops/courses/git-linux-developer-workflow/linux-production-troubleshooting/ssh-and-secure-remote-access.json";
 import sshKeyManagementLesson from "./devops/courses/git-linux-developer-workflow/git-security/ssh-key-management.json";
 import sslTlsLesson from "./database/courses/postgresql/security-hardening/ssl-tls.json";
-import ssoAndIdentityProviderIntegrationLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/sso-and-identity-provider-integration.json";
-import ssoFundamentalsLesson from "./backend/courses/authentication-authorization/08-sso-identity-providers/sso-fundamentals.json";
+import ssoAndIdentityProviderIntegrationLesson from "./security/courses/fullstack-security/modern-web-security-identity/sso-and-identity-provider-integration.json";
+import ssoFundamentalsLesson from "./security/courses/authentication-authorization/08-sso-identity-providers/sso-fundamentals.json";
 import ssrIntegrationNextjsLesson from "./frontend/courses/react-query/07-prefetching-ssr/ssr-integration-nextjs.json";
 import ssrSsgIsrAndDynamicRenderingLesson from "./frontend/courses/next-js-full-stack-react/app-router-rendering/ssr-ssg-isr-and-dynamic-rendering.json";
 import ssrWithApolloLesson from "./frontend/courses/apollo/09-ssr-nextjs-performance/ssr-with-apollo.json";
-import ssrfAndServerSideRequestValidationLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/ssrf-and-server-side-request-validation.json";
+import ssrfAndServerSideRequestValidationLesson from "./security/courses/fullstack-security/modern-web-security-identity/ssrf-and-server-side-request-validation.json";
+import ssrfPreventionInDotnetHttpclientLesson from "./security/courses/dotnet-react-security/03-ssrf-uploads-and-serialization/ssrf-prevention-in-dotnet-httpclient.json";
 import stackVsHeapLesson from "./fundamentals/courses/programming-computer-web-foundations/programming-computer-fundamentals/stack-vs-heap.json";
 import stackexchangeRedisLesson from "./backend/courses/dotnet-nuget-packages/04-database-data-access/stackexchange-redis.json";
 import stacksAndQueuesLesson from "./fundamentals/courses/programming-computer-web-foundations/data-structures-deep-dive/stacks-and-queues.json";
@@ -2651,11 +2704,13 @@ import streamingAndSuspenseLesson1 from "./frontend/courses/next-js-full-stack-r
 import streamingApisAndLargePayloadsLesson from "./backend/courses/aspnet-core-web-api/production-api-design-reliability/streaming-apis-and-large-payloads.json";
 import streamingReplicationLesson from "./database/courses/postgresql/high-availability-dr/streaming-replication.json";
 import strictModeLesson from "./frontend/question-answers/react/strict-mode.json";
+import strideThreatModelingLesson from "./security/courses/cybersecurity-fundamentals/02-threat-modeling-basics/stride-threat-modeling.json";
 import stringCompressionLesson from "./backend/problems/csharp/02-string-problems/string-compression.json";
 import strongVsEventualConsistencyLesson from "./architecture/problems/system-design/distributed-systems-fundamentals/strong-vs-eventual-consistency.json";
 import structuredLoggingLesson from "./architecture/courses/microservices-architecture/observability/structured-logging.json";
 import structuredLoggingLesson1 from "./backend/courses/aspnet-core-web-api/08-logging-configuration/structured-logging.json";
 import structuredLoggingAndCorrelationIdsLesson from "./backend/courses/aspnet-core/performance-observability/structured-logging-and-correlation-ids.json";
+import structuredOutputsAndSchemaValidationLesson from "./security/courses/ai-security/05-insecure-output-handling/structured-outputs-and-schema-validation.json";
 import stubsFakesLesson from "./backend/courses/unit-testing-dotnet/03-mocking-fakes/stubs-fakes.json";
 import styledComponentsLesson from "./frontend/courses/react-fundamentals/08-styling/styled-components.json";
 import styledComponentsLesson1 from "./frontend/courses/yarn-npm-packages/styling/styled-components.json";
@@ -2664,6 +2719,7 @@ import submoduleCommonPitfallsLesson from "./devops/courses/git-linux-developer-
 import submoduleFundamentalsLesson from "./devops/courses/git-linux-developer-workflow/submodules-subtrees/submodule-fundamentals.json";
 import submoduleWorkflowsLesson from "./devops/courses/git-linux-developer-workflow/submodules-subtrees/submodule-workflows.json";
 import subqueryVsJoinLesson from "./database/problems/database-design/query-optimization/subquery-vs-join.json";
+import subresourceIntegrityAndThirdPartyScriptsLesson from "./security/courses/dotnet-react-security/04-react-xss-and-dom-security/subresource-integrity-and-third-party-scripts.json";
 import subscriptionLifecycleLesson from "./frontend/courses/apollo/07-subscriptions-realtime/subscription-lifecycle.json";
 import subscriptionPatternsLesson from "./architecture/courses/message-queues-event-streaming/publish-subscribe-patterns/subscription-patterns.json";
 import subscriptionsLesson from "./backend/courses/graphql-dotnet/03-queries-mutations/subscriptions.json";
@@ -2687,11 +2743,13 @@ import swashbuckleLesson from "./backend/courses/dotnet-nuget-packages/api-docum
 import swashbuckleAspnetcoreLesson from "./backend/courses/dotnet-nuget-packages/api-documentation-swagger/swashbuckle-aspnetcore.json";
 import switchStatementsLesson from "./backend/courses/csharp-fundamentals/03-control-flow/switch-statements.json";
 import swrLesson from "./frontend/courses/yarn-npm-packages/react-data-fetching/swr.json";
+import symmetricAsymmetricAndSignaturesLesson from "./security/courses/cybersecurity-fundamentals/04-cryptography-for-developers/symmetric-asymmetric-and-signatures.json";
 import symmetricTreeLesson from "./backend/problems/csharp/04-tree-graph-problems/symmetric-tree.json";
 import synchronousVsAsynchronousCommunicationLesson from "./architecture/courses/microservices-architecture/service-to-service-communication/synchronous-vs-asynchronous-communication.json";
 import synchronousVsAsynchronousWorkLesson from "./fundamentals/courses/programming-computer-web-foundations/programming-computer-fundamentals/synchronous-vs-asynchronous-work.json";
 import synchronousVsAsynchronousWorkflowsLesson from "./architecture/courses/clean-code-csharp/senior-engineering-judgment-architecture-decisions/synchronous-vs-asynchronous-workflows.json";
 import systemIoPipelinesLesson from "./backend/courses/dotnet-nuget-packages/advanced-patterns/system-io-pipelines.json";
+import systemPromptLeakageAndSecretsLesson from "./security/courses/ai-security/02-prompt-injection-and-jailbreaks/system-prompt-leakage-and-secrets.json";
 import systemPromptsAndCustomInstructionsLesson from "./ai/courses/ai-basics/prompting-basics/system-prompts-and-custom-instructions.json";
 import systemQ1Lesson from "./architecture/question-answers/system-design/system-q1.json";
 import systemQ11Lesson from "./architecture/question-answers/system-design/system-q11.json";
@@ -2737,6 +2795,7 @@ import tellMeAboutTechnicalDebtYouInheritedAndHowYouHandledItLesson from "./fund
 import tellMeAboutTheMostDifficultMigrationYouLedLesson from "./fundamentals/question-answers/general/tell-me-about-the-most-difficult-migration-you-led.json";
 import templateLiteralTypesLesson from "./frontend/courses/typescript-for-react/04-advanced-types/template-literal-types.json";
 import temporalTablesLesson from "./database/courses/sql-server/24-modern-sql-server-features/temporal-tables.json";
+import tenantIsolationWithGlobalQueryFiltersLesson from "./security/courses/dotnet-react-security/02-ef-core-and-sql-injection-safety/tenant-isolation-with-global-query-filters.json";
 import terraformStateAndRemoteBackendLesson from "./devops/problems/azure/11-azure-iac-problems/terraform-state-and-remote-backend.json";
 import testDataBuildersLesson from "./backend/courses/unit-testing-dotnet/06-testing-patterns/test-data-builders.json";
 import testDoublesMocksStubsAndFakesLesson from "./frontend/courses/react-testing/testing-strategy-for-senior-frontend-engineers/test-doubles-mocks-stubs-and-fakes.json";
@@ -2772,6 +2831,8 @@ import threadPoolPatternLesson from "./architecture/courses/design-patterns/05-c
 import threadPoolStarvationLesson from "./backend/courses/aspnet-core/performance-observability/thread-pool-starvation.json";
 import threadpoolInternalsAndThreadStarvationLesson from "./backend/courses/csharp-fundamentals/advanced-async-concurrency-threading/threadpool-internals-and-thread-starvation.json";
 import threatDetectionComplianceLesson from "./devops/courses/aws/12-security-services/threat-detection-compliance.json";
+import threatModelingInCodeReviewsLesson from "./security/courses/cybersecurity-fundamentals/02-threat-modeling-basics/threat-modeling-in-code-reviews.json";
+import threatsVulnerabilitiesAndRiskLesson from "./security/courses/cybersecurity-fundamentals/01-security-mindset-cia-triad/threats-vulnerabilities-and-risk.json";
 import threePrinciplesLesson from "./frontend/courses/redux/01-redux-fundamentals/three-principles.json";
 import threeSumClosestLesson from "./backend/problems/csharp/09-sliding-window-two-pointer/three-sum-closest.json";
 import ticTacToeGameLesson from "./architecture/problems/lld/tic-tac-toe-game/tic-tac-toe-game.json";
@@ -2787,8 +2848,8 @@ import toastMvccLesson from "./database/courses/postgresql/advanced-topics/toast
 import tokenBasedAuthLesson from "./devops/courses/git-linux-developer-workflow/git-security/token-based-auth.json";
 import tokenBucketImplementationLesson from "./backend/problems/api-design/rate-limiting-design/token-bucket-implementation.json";
 import tokenCountingAndUsageLesson from "./ai/courses/dotnet-ai-backend/06-production-patterns/token-counting-and-usage.json";
-import tokenRevocationLesson from "./backend/courses/authentication-authorization/07-refresh-token-strategies/token-revocation.json";
-import tokenRotationLesson from "./backend/courses/authentication-authorization/07-refresh-token-strategies/token-rotation.json";
+import tokenRevocationLesson from "./security/courses/authentication-authorization/07-refresh-token-strategies/token-revocation.json";
+import tokenRotationLesson from "./security/courses/authentication-authorization/07-refresh-token-strategies/token-rotation.json";
 import tokensExplainedLesson from "./ai/courses/ai-basics/understanding-llms/tokens-explained.json";
 import toneAndStyleLesson from "./ai/courses/claude/claude-for-writing/tone-and-style.json";
 import toolUseAndFunctionCallingLesson from "./ai/courses/dotnet-ai-backend/05-ai-agents-dotnet/tool-use-and-function-calling.json";
@@ -2806,6 +2867,7 @@ import transactionsAndInteractiveTransactionsLesson from "./frontend/courses/pri
 import trapQ1Lesson from "./fundamentals/question-answers/oop/trap-q1.json";
 import trapQ2Lesson from "./backend/question-answers/csharp/trap-q2.json";
 import trappingRainWaterLesson from "./backend/problems/csharp/01-array-problems/trapping-rain-water.json";
+import treatingLlmOutputAsUntrustedInputLesson from "./security/courses/ai-security/05-insecure-output-handling/treating-llm-output-as-untrusted-input.json";
 import treeShakingLesson from "./architecture/courses/frontend-performance-engineering/build-optimization/tree-shaking.json";
 import treeShakingAndDependencyCostLesson from "./architecture/courses/frontend-performance-engineering/browser-react-performance/tree-shaking-and-dependency-cost.json";
 import treesAndGraphsLesson from "./fundamentals/courses/programming-computer-web-foundations/data-structures-deep-dive/trees-and-graphs.json";
@@ -2850,10 +2912,10 @@ import typingUserefLesson from "./frontend/courses/typescript-for-react/03-typin
 import uberRideMatchingLesson from "./architecture/courses/system-design-course/real-world-case-studies/uber-ride-matching.json";
 import uberRideSharingLesson from "./architecture/problems/lld/uber-ride-sharing/uber-ride-sharing.json";
 import uberRideSharingHldLesson from "./architecture/problems/hld/uber-ride-sharing-hld/uber-ride-sharing-hld.json";
-import understandingCorsLesson from "./architecture/courses/fullstack-security/01-cors-configuration/understanding-cors.json";
+import understandingCorsLesson from "./security/courses/fullstack-security/01-cors-configuration/understanding-cors.json";
 import understandingProjectStructureLesson from "./backend/courses/aspnet-core/01-getting-started/understanding-project-structure.json";
 import understandingStructureLesson from "./backend/courses/csharp-fundamentals/01-getting-started/understanding-structure.json";
-import understandingXssCsrfLesson from "./architecture/courses/fullstack-security/03-xss-csrf-protection/understanding-xss-csrf.json";
+import understandingXssCsrfLesson from "./security/courses/fullstack-security/03-xss-csrf-protection/understanding-xss-csrf.json";
 import unionLesson from "./database/courses/postgresql/set-operations/union.json";
 import unionSetOperatorLesson from "./backend/courses/linq/06-set-operations/union-set-operator.json";
 import unionVsUnionAllLesson from "./database/question-answers/sql-server/union-vs-union-all.json";
@@ -2897,7 +2959,7 @@ import validAnagramLesson from "./backend/problems/csharp/02-string-problems/val
 import validPalindromeLesson from "./backend/problems/csharp/02-string-problems/valid-palindrome.json";
 import validParenthesesLesson from "./backend/problems/csharp/10-heap-greedy-trie/valid-parentheses.json";
 import validateBinarySearchTreeLesson from "./backend/problems/csharp/04-tree-graph-problems/validate-binary-search-tree.json";
-import validatingJwtLesson from "./backend/courses/authentication-authorization/02-jwt/validating-jwt.json";
+import validatingJwtLesson from "./security/courses/authentication-authorization/02-jwt/validating-jwt.json";
 import validationAttributesLesson from "./backend/courses/aspnet-core/04-model-binding-validation/validation-attributes.json";
 import validationAttributesLesson1 from "./backend/problems/aspnet-core/01-mvc-fundamentals-problems/validation-attributes.json";
 import validationBasicsLesson from "./backend/courses/aspnet-core-web-api/06-error-handling-validation/validation-basics.json";
@@ -2908,6 +2970,7 @@ import valuetaskAndWhenItIsAppropriateLesson from "./backend/courses/csharp-fund
 import valuetaskWhatProblemDoesItSolveAndWhenCanItMakeCodeWorseLesson from "./backend/question-answers/csharp/valuetask-what-problem-does-it-solve-and-when-can-it-make-code-worse.json";
 import variablesLesson from "./backend/courses/csharp-fundamentals/02-variables-types/variables.json";
 import vectorDatabasesInPracticeLesson from "./ai/courses/ai-basics/embeddings-and-vectors/vector-databases-in-practice.json";
+import vectorDbAccessControlAndAclsLesson from "./security/courses/ai-security/03-rag-security-and-tenant-isolation/vector-db-access-control-and-acls.json";
 import vectorStoresInDotnetLesson from "./ai/courses/dotnet-ai-backend/02-rag-implementation/vector-stores-in-dotnet.json";
 import vendingMachineLesson from "./architecture/problems/lld/vending-machine/vending-machine.json";
 import verificationLesson from "./backend/courses/unit-testing-dotnet/03-mocking-fakes/verification.json";
@@ -2998,10 +3061,12 @@ import whenToUseReduxLesson from "./frontend/courses/next-js-full-stack-react/st
 import whenWouldYouChooseEfCoreDapperOrRawSqlLesson from "./backend/question-answers/backend-database/when-would-you-choose-ef-core-dapper-or-raw-sql.json";
 import whereClauseLesson from "./database/courses/postgresql/querying-data/where-clause.json";
 import whereWouldYouUseCachingAndHowWouldYouInvalidateItLesson from "./architecture/question-answers/architecture/where-would-you-use-caching-and-how-would-you-invalidate-it.json";
+import whyAiAppsHaveANewAttackSurfaceLesson from "./security/courses/ai-security/01-owasp-llm-top-10/why-ai-apps-have-a-new-attack-surface.json";
 import whyDidYouChooseMicroservicesInsteadOfAModularMonolithLesson from "./architecture/question-answers/architecture/why-did-you-choose-microservices-instead-of-a-modular-monolith.json";
 import whyExactlyOnceIsDifficultLesson from "./architecture/problems/system-design/distributed-systems-fundamentals/why-exactly-once-is-difficult.json";
 import whyIsThisReactComponentReRenderingAndHowWouldYouProveTheCauseLesson from "./frontend/question-answers/react/why-is-this-react-component-re-rendering-and-how-would-you-prove-the-cause.json";
 import whyLinqLesson from "./backend/courses/linq/01-getting-started-linq/why-linq.json";
+import whyPromptFiltersAloneFailLesson from "./security/courses/ai-security/02-prompt-injection-and-jailbreaks/why-prompt-filters-alone-fail.json";
 import whyTestReactLesson from "./frontend/courses/react-testing/01-testing-fundamentals/why-test-react.json";
 import whyUnitTestingLesson from "./backend/courses/unit-testing-dotnet/01-testing-fundamentals/why-unit-testing.json";
 import windowFunctionsLesson from "./database/courses/postgresql/grouping-aggregation-subqueries/window-functions.json";
@@ -3023,13 +3088,14 @@ import workspacesMonoreposLesson from "./frontend/courses/yarn-npm-packages/yarn
 import writeARootCauseAnalysisAndRemediationPlanLesson from "./architecture/problems/full-stack-senior-projects/project-3-production-incident-simulator/write-a-root-cause-analysis-and-remediation-plan.json";
 import writeBackPatternLesson from "./architecture/courses/redis-caching-strategies/caching-patterns/write-back-pattern.json";
 import writeThroughPatternLesson from "./architecture/courses/redis-caching-strategies/caching-patterns/write-through-pattern.json";
+import writingAuthorizationIntegrationTestsInXunitLesson from "./security/courses/dotnet-react-security/07-security-testing-and-cicd-for-dotnet-react/writing-authorization-integration-tests-in-xunit.json";
 import writingE2eTestsLesson from "./frontend/courses/react-testing/05-e2e-testing/writing-e2e-tests.json";
 import writingRfcsLesson from "./fundamentals/courses/senior-software-engineering/technical-decision-making/writing-rfcs.json";
 import writingTechnicalProposalsLesson from "./fundamentals/courses/senior-software-engineering/technical-leadership/writing-technical-proposals.json";
 import writingTestsWithAiLesson from "./ai/courses/codex/practical-ai-workflows/writing-tests-with-ai.json";
 import writingWithClaudeLesson from "./ai/courses/claude/claude-for-writing/writing-with-claude.json";
-import xssAndOutputEncodingLesson from "./architecture/courses/fullstack-security/modern-web-security-identity/xss-and-output-encoding.json";
-import xssPreventionTechniquesLesson from "./architecture/courses/fullstack-security/03-xss-csrf-protection/xss-prevention-techniques.json";
+import xssAndOutputEncodingLesson from "./security/courses/fullstack-security/modern-web-security-identity/xss-and-output-encoding.json";
+import xssPreventionTechniquesLesson from "./security/courses/fullstack-security/03-xss-csrf-protection/xss-prevention-techniques.json";
 import xstateLesson from "./frontend/courses/yarn-npm-packages/state-management/xstate.json";
 import xstateFundamentalsLesson from "./frontend/courses/react-advanced-patterns/08-state-machines-xstate/xstate-fundamentals.json";
 import xunitLesson from "./backend/courses/dotnet-nuget-packages/07-testing-quality/xunit.json";
@@ -3297,6 +3363,7 @@ const rawLessonsPart1 = [
 	abstractVsInterfaceLesson,
 	abstractionBasicsLesson,
 	accessModifiersLesson,
+	accountRecoveryAndBruteForceDefenseLesson,
 	acrAuthenticationAndManagedIdentityLesson,
 	acrImagesTagsAndRepositoriesLesson,
 	actionFiltersLesson,
@@ -3313,6 +3380,7 @@ const rawLessonsPart1 = [
 	advancedQ3Lesson,
 	advancedQ4Lesson,
 	advancedQ5Lesson,
+	adversarialTestingForLlmAppsLesson,
 	agentArchitecturePatternsLesson,
 	agentGuardrailsAndApprovalsLesson,
 	agenticCodingIntroLesson,
@@ -3448,6 +3516,7 @@ const rawLessonsPart1 = [
 	aspnetB01Lesson,
 	aspnetB02Lesson,
 	aspnetBackgroundJobsProcessingLesson,
+	aspnetCoreDataProtectionApiLesson,
 	aspnetDatabaseScalingLesson,
 	aspnetDistributedCachingLesson,
 	aspnetFiltersLesson,
@@ -3460,6 +3529,7 @@ const rawLessonsPart1 = [
 	assertionFrameworksLesson,
 	assertionsLesson,
 	assetOptimizationLesson,
+	assetsEntryPointsAndTrustBoundariesLesson,
 	asyncAwaitLesson,
 	asyncAwaitLesson1,
 	asyncAwaitPatternsLesson,
@@ -3474,6 +3544,7 @@ const rawLessonsPart1 = [
 	attributeRoutingLesson2,
 	attributingAndControllingCostLesson,
 	auditingLesson,
+	auditingNugetAndNpmDependenciesLesson,
 	authAndAuthorizationInMcpLesson,
 	authBasicsLesson,
 	authBasicsLesson1,
@@ -3498,6 +3569,7 @@ const rawLessonsPart1 = [
 	automapperLesson,
 	automatedBisectLesson,
 	automatedDlqProcessingLesson,
+	automatedSecurityChecksInPrPipelinesLesson,
 	availabilityPatternsLesson,
 	avoidingUnsafeTypeAssertionsLesson,
 	awsAccountSetupLesson,
@@ -3541,15 +3613,15 @@ const rawLessonsPart1 = [
 	azureDevopsOverviewLesson,
 	azureEventGridOverviewLesson,
 	azureEventHubsLesson,
+];
+
+const rawLessonsPart2 = [
 	azureEventHubsOverviewLesson,
 	azureFilesLesson,
 	azureFilesVsBlobStorageLesson,
 	azureFrontDoorOverviewLesson,
 	azureFunctionsOverviewLesson,
 	azureFunctionsVsAppServiceLesson,
-];
-
-const rawLessonsPart2 = [
 	azureIdentityLesson,
 	azureKeyVaultOverviewLesson,
 	azureKeyvaultLesson,
@@ -3590,6 +3662,7 @@ const rawLessonsPart2 = [
 	bTreeIndexesAndPageStructureLesson,
 	babelLesson,
 	backendForFrontendBffLesson,
+	backendForFrontendBffWithDotnetAndReactLesson,
 	backgroundRefetchingLesson,
 	backgroundServiceLesson,
 	backgroundSyncLesson,
@@ -3679,12 +3752,14 @@ const rawLessonsPart2 = [
 	branchingStrategiesAndTrunkBasedDevelopmentLesson,
 	breakingChangesLesson,
 	breakingDownLargeTechnicalInitiativesLesson,
+	brokenAccessControlAndIdorLesson,
 	brokenAccessControlAndIdorbolaLesson,
 	brokerDecisionFrameworkLesson,
 	brokerMigrationLesson,
 	brokerOperationalComplexityLesson,
 	brokerPerformanceLesson,
 	brokerUseCaseAnalysisLesson,
+	browserTokenStorageTradeoffsLesson,
 	btreeIndexesLesson,
 	btreeVsHashIndexLesson,
 	buildCachingLesson,
@@ -3697,6 +3772,7 @@ const rawLessonsPart2 = [
 	buildingAiAgentsLesson,
 	buildingAiPoweredAppsOnAzureLesson,
 	buildingHookLibrariesLesson,
+	buildingInjectionRegressionEvalsLesson,
 	buildingWithArtifactsLesson,
 	buildingYourAiStackLesson,
 	buildingYourClaudeToolkitLesson,
@@ -3750,6 +3826,7 @@ const rawLessonsPart2 = [
 	cdnArchitectureLesson,
 	cdnCachingLesson,
 	cdnReverseProxyAndLoadBalancerLesson,
+	certificatesHstsAndMixedContentLesson,
 	chainOfResponsibilityLesson,
 	chainOfThoughtPromptingLesson,
 	changeDataCaptureLesson,
@@ -3792,6 +3869,8 @@ const rawLessonsPart2 = [
 	ciCdForAppServiceLesson,
 	ciCdForContainersAndAcrLesson,
 	ciCdForFunctionsLesson,
+	ciaTriadAndSecurityGoalsLesson,
+	cicdPipelineSecurityBasicsLesson,
 	cicdQ1Lesson,
 	cicdQ2Lesson,
 	cicdQ3Lesson,
@@ -3825,6 +3904,7 @@ const rawLessonsPart2 = [
 	clientSideValidationLesson,
 	climbingStairsLesson,
 	cloneGraphLesson,
+	cloudApiVsLocalModelBoundariesLesson,
 	cloudDeploymentLesson,
 	cloudformationIacLesson,
 	cloudfrontCdnLesson,
@@ -3895,6 +3975,7 @@ const rawLessonsPart2 = [
 	configureOneToOneRelationshipsFluentApiLesson,
 	configureStoreLesson,
 	configuringServicesLesson,
+	confusedDeputyAndExcessiveAgencyLesson,
 	connectingOnPremisesToAzureLesson,
 	connectionManagementServerlessLesson,
 	connectionPoolExhaustionLesson,
@@ -3943,6 +4024,7 @@ const rawLessonsPart2 = [
 	cookieAuthLesson,
 	cookieAuthenticationLesson,
 	cookiesSessionsAndBrowserStorageLesson,
+	cookiesSessionsAndStatelessTokensLesson,
 	copyBulkLoadLesson,
 	coreWebVitalsLcpInpAndClsLesson,
 	correlatedSubqueriesLesson,
@@ -4020,6 +4102,7 @@ const rawLessonsPart2 = [
 	csrfAndSameSiteCookiesLesson,
 	csrfAntiforgeryLesson,
 	csrfProtectionAspnetLesson,
+	csrfProtectionWithDoubleSubmitAndAntiforgeryLesson,
 	csrfXssProtectionLesson,
 	cssModulesLesson,
 	cssModulesLesson1,
@@ -4033,6 +4116,9 @@ const rawLessonsPart2 = [
 	customHookExamplesLesson,
 	customHookTestingLesson,
 	customHooksLesson,
+];
+
+const rawLessonsPart3 = [
 	customHooksLesson1,
 	customHooksLesson2,
 	customHooksLesson3,
@@ -4050,9 +4136,6 @@ const rawLessonsPart2 = [
 	dapperLesson,
 	dataConsistencyModelsLesson,
 	dataDrivenTestsLesson,
-];
-
-const rawLessonsPart3 = [
 	dataModelingLesson,
 	dataOperationsConnectedLesson,
 	dataOperationsDisconnectedLesson,
@@ -4060,6 +4143,7 @@ const rawLessonsPart3 = [
 	dataStructureProblemsLesson,
 	dataSynchronizationStrategiesLesson,
 	dataVolumeEstimationLesson,
+	dataVsInstructionBoundariesLesson,
 	dataWarehouseFundamentalsLesson,
 	dataannotationsLesson,
 	databaseCachingLesson,
@@ -4104,17 +4188,20 @@ const rawLessonsPart3 = [
 	deepShallowCopyLesson,
 	defaultInterfaceMethodsLesson,
 	defaultifemptyOperatorLesson,
+	defenseInDepthAndLeastPrivilegeLesson,
 	delegatesEventsLesson,
 	delegatesEventsLesson1,
 	deleteLesson,
 	deleteDataDisconnectedScenarioLesson,
 	deleteTruncateDropLesson,
+	denialOfWalletAndTokenQuotasLesson,
 	denormalizationTradeOffsLesson,
 	dependencyInjectionLesson,
 	dependencyInjectionLesson1,
 	dependencyInjectionLifetimesAndScopeValidationLesson,
 	dependencyInjectionWhatHappensWhenASingletonDependsOnAScopedServiceLesson,
 	dependencyInversionLesson,
+	dependencyRisksAndSbomsLesson,
 	dependencyScanningLesson,
 	dependentQueriesLesson,
 	deployAspnetCoreAppServiceLesson,
@@ -4152,6 +4239,7 @@ const rawLessonsPart3 = [
 	designingForTestabilityLesson,
 	designingTypeSafeComponentApisLesson,
 	detectingAndRemediatingDriftLesson,
+	detectingAnomaliesAndAlertingLesson,
 	devtoolsLesson,
 	diBasicsLesson,
 	diBasicsLesson1,
@@ -4160,6 +4248,7 @@ const rawLessonsPart3 = [
 	diagnosingSlowApiWithAppInsightsLesson,
 	digitalRootLesson,
 	directExchangeLesson,
+	directVsIndirectPromptInjectionLesson,
 	disasterRecoveryLesson,
 	disasterRecoveryLesson1,
 	disasterRecoveryPlanningLesson,
@@ -4183,6 +4272,7 @@ const rawLessonsPart3 = [
 	dnsAndNetworkTroubleshootingFromLinuxLesson,
 	dnsInDepthLesson,
 	dnsLoadBalancingLesson,
+	dnsPortsAndNetworkExposureLesson,
 	dnsResolutionFromBrowserToServerLesson,
 	dockerContainerizationLesson,
 	dockerEcrLesson,
@@ -4233,6 +4323,7 @@ const rawLessonsPart3 = [
 	emotionLesson,
 	encapsulationLesson,
 	encapsulationBasicsLesson,
+	encodingHashingAndEncryptionLesson,
 	encryptionAtRestLesson,
 	encryptionTdeLesson,
 	endpointRoutingInternalsLesson,
@@ -4514,6 +4605,7 @@ const rawLessonsPart3 = [
 	howLlmsWorkSimplyLesson,
 	howSourceCodeBecomesARunningProgramLesson,
 	howTheQueryOptimizerChoosesAPlanLesson,
+	howTlsAndHttpsWorkLesson,
 	howToTroubleshootAFailingHttpRequestLesson,
 	howWouldYouAddACacheWithoutServingStaleDataLesson,
 	howWouldYouDebugAPageWithPoorInpLesson,
@@ -4527,6 +4619,9 @@ const rawLessonsPart3 = [
 	howWouldYouPartitionADatabaseThatHasOutgrownOneNodeLesson,
 	howWouldYouReduceAJavascriptBundleThatHasGrownTooLargeLesson,
 	howWouldYourArchitectureBehaveIfOneDependencyBecameUnavailableLesson,
+];
+
+const rawLessonsPart4 = [
 	http11Http2Http3Lesson,
 	httpMethodsAndStatusCodesLesson,
 	httpMethodsStatusCodesLesson,
@@ -4553,9 +4648,6 @@ const rawLessonsPart3 = [
 	identityOverviewLesson,
 	identityServerSetupLesson,
 	identitySetupLesson,
-];
-
-const rawLessonsPart4 = [
 	identityVsSequenceLesson,
 	identityserverLesson,
 	idisposableFinalizationAndDeterministicCleanupLesson,
@@ -4577,6 +4669,7 @@ const rawLessonsPart4 = [
 	inboxdeduplicationPatternLesson,
 	incidentCommandAndCommunicationLesson,
 	incidentResponseLesson,
+	incidentResponseAndPostmortemsLesson,
 	incidentSeverityAndResponseLesson,
 	includedColumnsAndCoveringIndexesLesson,
 	incrementalMigrationVsRewriteLesson,
@@ -4601,6 +4694,7 @@ const rawLessonsPart4 = [
 	inheritanceStrategyInEfCoreLesson,
 	initialDataPlaceholderLesson,
 	injectingServicesLesson,
+	injectionAndUntrustedInputLesson,
 	inlineStylesLesson,
 	innerJoinLesson,
 	inputTypesLesson,
@@ -4679,6 +4773,7 @@ const rawLessonsPart4 = [
 	jsonpatchLesson,
 	jsxBasicsLesson,
 	jsxBasicsLesson1,
+	jsxEscapingAndDangerouslysetinnerhtmlLesson,
 	jumpGameLesson,
 	jumpGameIiLesson,
 	jwtLesson,
@@ -4735,6 +4830,7 @@ const rawLessonsPart4 = [
 	leadersInArrayLesson,
 	leadershipQuestionsLesson,
 	learnLinqStepByStepLesson,
+	leastPrivilegeToolsAndHumanApprovalLesson,
 	leftRightJoinsLesson,
 	legacyModernizationStrategiesLesson,
 	libraryManagementLesson,
@@ -4883,6 +4979,7 @@ const rawLessonsPart4 = [
 	microsoftOpenapiLesson,
 	middleOfLinkedListLesson,
 	middlewareAndExtensionsLesson,
+	middlewareAuthIsNotEnoughLesson,
 	middlewareBasicsLesson,
 	middlewareBasicsLesson1,
 	middlewareCompositionLesson,
@@ -4921,6 +5018,7 @@ const rawLessonsPart4 = [
 	mongodbDriverLesson,
 	monitoringLesson,
 	monitoringAndAlertingLesson,
+	monitoringAndIncidentResponseForAiLesson,
 	monitoringAppServiceLesson,
 	monitoringContainersAndAksLesson,
 	monitoringElasticBeanstalkLesson,
@@ -5024,6 +5122,9 @@ const rawLessonsPart4 = [
 	oneToOneRelationshipsConventionsLesson,
 	onionArchitectureLesson,
 	oopA01Lesson,
+];
+
+const rawLessonsPart5 = [
 	oopB01Lesson,
 	oopI01Lesson,
 	oopI02Lesson,
@@ -5056,11 +5157,10 @@ const rawLessonsPart4 = [
 	outboxPatternLesson,
 	outboxPatternLesson1,
 	outputCachingLesson,
-];
-
-const rawLessonsPart5 = [
 	outputCachingLesson1,
 	outputEncodingLesson,
+	overPostingAndDtoBoundariesLesson,
+	owaspLlmTop10OverviewLesson,
 	pacelcLesson,
 	pacelcAndLatencyTradeOffsLesson,
 	pacificAtlanticWaterFlowLesson,
@@ -5077,6 +5177,7 @@ const rawLessonsPart5 = [
 	palindromicSubstringsLesson,
 	parallelDataLoadingLesson,
 	parameterSniffingAndPlanInstabilityLesson,
+	parameterizedQueriesAndFromsqlPitfallsLesson,
 	parkingLotSystemLesson,
 	partialClonesLesson,
 	partialDataErrorHandlingLesson,
@@ -5085,9 +5186,11 @@ const rawLessonsPart5 = [
 	partitionToleranceLesson,
 	partitioningLesson,
 	passwordHashingLesson,
+	passwordHashingAndSaltsLesson,
 	passwordManagementLesson,
 	passwordValidatorLesson,
 	passwordlessAuthenticationLesson,
+	passwordsMfaAndPasskeysLesson,
 	pathSumLesson,
 	pathSumIiLesson,
 	pathSumIiiLesson,
@@ -5136,6 +5239,7 @@ const rawLessonsPart5 = [
 	phase7RedisCachingAndCacheInvalidationLesson,
 	phase8BackgroundJobsAndMessageProcessingLesson,
 	phase9ObservabilityWithLogsMetricsAndTracesLesson,
+	piiRedactionAndPromptLoggingLesson,
 	pkceFlowLesson,
 	playwrightLesson,
 	playwrightBasedE2eTestingLesson,
@@ -5169,6 +5273,8 @@ const rawLessonsPart5 = [
 	presenceAndTypingIndicatorsLesson,
 	preventSqlInjectionLesson,
 	preventXssLesson,
+	preventingCrossTenantContextLeaksLesson,
+	preventingXssSqliAndSsrfFromAiOutputLesson,
 	primaryKeyLesson,
 	principalsUsersRolesLesson,
 	prismaApiRoutesLesson,
@@ -5261,6 +5367,7 @@ const rawLessonsPart5 = [
 	raceConditionsAndThreadSafetyLesson,
 	ragArchitectureOverviewLesson,
 	ragConceptsAndBenefitsLesson,
+	ragDataPoisoningAndUntrustedDocsLesson,
 	ragExplainedLesson,
 	ragWithLlamaindexDotnetLesson,
 	ragWithMicrosoftExtensionsAiLesson,
@@ -5398,6 +5505,7 @@ const rawLessonsPart5 = [
 	repositoryPatternLesson2,
 	requestCancellationAndGracefulShutdownLesson,
 	requestLatencyDecompositionLesson,
+	requestLimitsValidationAndErrorHandlingLesson,
 	requestLoggingLesson,
 	requestPipelineAndMiddlewareExecutionLesson,
 	requestResponsePatternsLesson,
@@ -5488,12 +5596,14 @@ const rawLessonsPart5 = [
 	s3LifecycleCorsLesson,
 	s3PresignedUrlsLesson,
 	safeDatabaseMigrationsInCicdLesson,
+	safeSerializationAndXxePreventionLesson,
 	sagaPatternLesson,
 	sagaPatternLesson1,
 	sagasDistributedTransactionsLesson,
 	sameTreeLesson,
 	saml2BasicsLesson,
 	sampleLinqQueriesLesson,
+	sanitizingHtmlMarkdownAndUrlsLesson,
 	sassLesson,
 	scalableAspnetApiDesignLesson,
 	scalableReactStateArchitectureLesson,
@@ -5515,6 +5625,9 @@ const rawLessonsPart5 = [
 	scenarioQ4Lesson,
 	scenarioQ5Lesson,
 	scenarioQ6Lesson,
+];
+
+const rawLessonsPart6 = [
 	schemaBasicsLesson,
 	schemaBestPracticesLesson,
 	schemaPrismaStructureLesson,
@@ -5533,13 +5646,20 @@ const rawLessonsPart5 = [
 	secretsManagementLesson,
 	secretsManagementLesson1,
 	secretsManagementLesson2,
+	secretsManagementAndRotationLesson,
 	secretsManagerCsharpLesson,
 	secretsManagerIntroLesson,
+	secureFileUploadsAndDownloadsLesson,
 	secureStorageStrategiesLesson,
 	securingAiServicesWithManagedIdentityLesson,
+	securingMcpServersAndSandboxesLesson,
 	securingReactAppsLesson,
+	securingServerActionsAndRouteHandlersLesson,
 	securityFundamentalsLesson,
 	securityHardeningLesson,
+	securityHeadersCspAndHstsLesson,
+	securityLoggingWithoutLeakingSecretsLesson,
+	securityMisconfigurationAndSsrfLesson,
 	securityTestingLesson,
 	securityTestingFundamentalsLesson,
 	seedScriptsLesson,
@@ -5558,10 +5678,8 @@ const rawLessonsPart5 = [
 	serverComponentsAndClientComponentsLesson,
 	serverComponentsDataFetchingLesson,
 	serverComponentsVsClientComponentsLesson,
+	serverComponentsVsClientSerializationLeaksLesson,
 	serverGcVsWorkstationGcLesson,
-];
-
-const rawLessonsPart6 = [
 	serverSideDiscoveryLesson,
 	serverlessApiBestPracticesLesson,
 	serverlessArchitecturePatternsLesson,
@@ -5666,6 +5784,7 @@ const rawLessonsPart6 = [
 	ssrSsgIsrAndDynamicRenderingLesson,
 	ssrWithApolloLesson,
 	ssrfAndServerSideRequestValidationLesson,
+	ssrfPreventionInDotnetHttpclientLesson,
 	stackVsHeapLesson,
 	stackexchangeRedisLesson,
 	stacksAndQueuesLesson,
@@ -5713,11 +5832,13 @@ const rawLessonsPart6 = [
 	streamingApisAndLargePayloadsLesson,
 	streamingReplicationLesson,
 	strictModeLesson,
+	strideThreatModelingLesson,
 	stringCompressionLesson,
 	strongVsEventualConsistencyLesson,
 	structuredLoggingLesson,
 	structuredLoggingLesson1,
 	structuredLoggingAndCorrelationIdsLesson,
+	structuredOutputsAndSchemaValidationLesson,
 	stubsFakesLesson,
 	styledComponentsLesson,
 	styledComponentsLesson1,
@@ -5726,6 +5847,7 @@ const rawLessonsPart6 = [
 	submoduleFundamentalsLesson,
 	submoduleWorkflowsLesson,
 	subqueryVsJoinLesson,
+	subresourceIntegrityAndThirdPartyScriptsLesson,
 	subscriptionLifecycleLesson,
 	subscriptionPatternsLesson,
 	subscriptionsLesson,
@@ -5749,11 +5871,13 @@ const rawLessonsPart6 = [
 	swashbuckleAspnetcoreLesson,
 	switchStatementsLesson,
 	swrLesson,
+	symmetricAsymmetricAndSignaturesLesson,
 	symmetricTreeLesson,
 	synchronousVsAsynchronousCommunicationLesson,
 	synchronousVsAsynchronousWorkLesson,
 	synchronousVsAsynchronousWorkflowsLesson,
 	systemIoPipelinesLesson,
+	systemPromptLeakageAndSecretsLesson,
 	systemPromptsAndCustomInstructionsLesson,
 	systemQ1Lesson,
 	systemQ11Lesson,
@@ -5799,6 +5923,7 @@ const rawLessonsPart6 = [
 	tellMeAboutTheMostDifficultMigrationYouLedLesson,
 	templateLiteralTypesLesson,
 	temporalTablesLesson,
+	tenantIsolationWithGlobalQueryFiltersLesson,
 	terraformStateAndRemoteBackendLesson,
 	testDataBuildersLesson,
 	testDoublesMocksStubsAndFakesLesson,
@@ -5834,6 +5959,8 @@ const rawLessonsPart6 = [
 	threadPoolStarvationLesson,
 	threadpoolInternalsAndThreadStarvationLesson,
 	threatDetectionComplianceLesson,
+	threatModelingInCodeReviewsLesson,
+	threatsVulnerabilitiesAndRiskLesson,
 	threePrinciplesLesson,
 	threeSumClosestLesson,
 	ticTacToeGameLesson,
@@ -5868,6 +5995,7 @@ const rawLessonsPart6 = [
 	trapQ1Lesson,
 	trapQ2Lesson,
 	trappingRainWaterLesson,
+	treatingLlmOutputAsUntrustedInputLesson,
 	treeShakingLesson,
 	treeShakingAndDependencyCostLesson,
 	treesAndGraphsLesson,
@@ -5970,6 +6098,7 @@ const rawLessonsPart6 = [
 	valuetaskWhatProblemDoesItSolveAndWhenCanItMakeCodeWorseLesson,
 	variablesLesson,
 	vectorDatabasesInPracticeLesson,
+	vectorDbAccessControlAndAclsLesson,
 	vectorStoresInDotnetLesson,
 	vendingMachineLesson,
 	verificationLesson,
@@ -5999,6 +6128,9 @@ const rawLessonsPart6 = [
 	voiceAndVideoAiLesson,
 	volumesAndPersistentDataLesson,
 	vpcConnectivityLesson,
+];
+
+const rawLessonsPart7 = [
 	vpnAndHybridConnectivityForDevelopersLesson,
 	vueEssentialsLesson,
 	vueRouterLesson,
@@ -6060,13 +6192,12 @@ const rawLessonsPart6 = [
 	whenWouldYouChooseEfCoreDapperOrRawSqlLesson,
 	whereClauseLesson,
 	whereWouldYouUseCachingAndHowWouldYouInvalidateItLesson,
+	whyAiAppsHaveANewAttackSurfaceLesson,
 	whyDidYouChooseMicroservicesInsteadOfAModularMonolithLesson,
 	whyExactlyOnceIsDifficultLesson,
-];
-
-const rawLessonsPart7 = [
 	whyIsThisReactComponentReRenderingAndHowWouldYouProveTheCauseLesson,
 	whyLinqLesson,
+	whyPromptFiltersAloneFailLesson,
 	whyTestReactLesson,
 	whyUnitTestingLesson,
 	windowFunctionsLesson,
@@ -6088,6 +6219,7 @@ const rawLessonsPart7 = [
 	writeARootCauseAnalysisAndRemediationPlanLesson,
 	writeBackPatternLesson,
 	writeThroughPatternLesson,
+	writingAuthorizationIntegrationTestsInXunitLesson,
 	writingE2eTestsLesson,
 	writingRfcsLesson,
 	writingTechnicalProposalsLesson,

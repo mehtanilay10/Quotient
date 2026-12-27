@@ -1,0 +1,23 @@
+{
+  "id": "module-dnr-sec-04",
+  "slug": "04-react-xss-and-dom-security",
+  "courseSlug": "dotnet-react-security",
+  "title": "React XSS and DOM Security",
+  "description": "Close the subtle XSS gaps React JSX escaping does not automatically cover.",
+  "longDescription": "React escapes text nodes by default, which prevents many classic XSS bugs—but dangerous sinks like `dangerouslySetInnerHTML`, user-supplied `href` URLs (`javascript:`), Markdown renderers, and third-party scripts still introduce real vulnerabilities.",
+  "order": 4,
+  "difficulty": "intermediate",
+  "estimatedHours": 2,
+  "icon": "⚛️",
+  "tags": ["react", "xss", "dompurify", "sri"],
+  "lessonSlugs": [
+    "jsx-escaping-and-dangerouslysetinnerhtml",
+    "sanitizing-html-markdown-and-urls",
+    "subresource-integrity-and-third-party-scripts"
+  ],
+  "whatYouLearn": [
+    "Know what React JSX escapes automatically and where raw DOM sinks bypass it",
+    "Sanitize user-authored HTML/Markdown and validate link protocols (`http:`/`https:`)",
+    "Protect browser apps from compromised CDNs and third-party scripts with SRI and CSP"
+  ]
+}

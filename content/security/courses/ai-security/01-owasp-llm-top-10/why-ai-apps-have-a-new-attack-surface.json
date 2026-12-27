@@ -1,0 +1,75 @@
+{
+  "id": "lesson-ai-sec-01-attack-surface",
+  "slug": "why-ai-apps-have-a-new-attack-surface",
+  "moduleSlug": "01-owasp-llm-top-10",
+  "courseSlug": "ai-security",
+  "title": "Why AI Apps Have a New Attack Surface",
+  "description": "See how connecting probabilistic language models to private RAG stores, tools, and MCP servers expands risk.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["ai-security", "llm", "attack-surface", "agents"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "When an LLM only answered general knowledge questions in a standalone chat box, the worst failure was a wrong or awkward sentence. Production AI systems are very different: they read **private corporate documents**, query **multi-tenant vector databases**, invoke **backend APIs and MCP servers**, and render **rich Markdown or generated SQL** back into your app."
+      }
+    },
+    {
+      "type": "mermaid",
+      "data": {
+        "id": "ai-sec-attack-surface",
+        "caption": "Untrusted inputs enter from both the user prompt and external documents, reaching privileged tools and UI sinks.",
+        "definition": "flowchart LR\n  User[\"User Prompt\"] --> LLM[\"LLM Context Window\"]\n  Docs[\"Emails / Web / PDFs / RAG\"] --> LLM\n  LLM --> Tools[\"Backend Tools & MCP Servers\"]\n  LLM --> UI[\"Browser UI / SQL / Outbound HTTP\"]"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "The Core Shift: Non-Determinism Meets Privilege"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "items": [
+          "**Traditional code is deterministic:** An `if` statement checks a token or role the exact same way every time. An LLM samples probable next tokens and can be persuaded by clever phrasing.",
+          "**Unintended side effects scale with connectivity:** Giving a model read/write email, CRM, or database tools turns text manipulation into real-world actions.",
+          "**Traditional AppSec still applies:** Auth, IDOR, SSRF, XSS, and rate limiting around the AI endpoint remain just as critical as ever."
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "important",
+        "title": "Enforce security outside the model",
+        "text": "Never treat a system prompt as a security boundary. Enforce authentication, tenant filtering, tool authorization, output escaping, and token budgets in deterministic C# or TypeScript code."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Risk escalates whenever an LLM connects to private data, untrusted external text, or state-changing tools.",
+          "Both user messages and retrieved content can steer model behavior.",
+          "Deterministic code around the model—not prompt instructions—must enforce every security invariant."
+        ],
+        "takeaway": "Design AI systems assuming the model can be socially engineered, and keep hard permissions in backend code."
+      }
+    }
+  ],
+  "relatedLessons": ["owasp-llm-top-10-overview", "data-vs-instruction-boundaries"],
+  "furtherReading": [
+    {
+      "title": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Community standards and guidance for securing LLM and agentic applications."
+    }
+  ]
+}

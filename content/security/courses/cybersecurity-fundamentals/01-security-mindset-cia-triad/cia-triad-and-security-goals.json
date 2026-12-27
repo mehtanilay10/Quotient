@@ -1,0 +1,154 @@
+{
+  "id": "lesson-sec-fund-01-cia-triad",
+  "slug": "cia-triad-and-security-goals",
+  "moduleSlug": "01-security-mindset-cia-triad",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "The CIA Triad and Security Goals",
+  "description": "Learn how confidentiality, integrity, and availability—plus non-repudiation—frame every engineering security decision.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedMinutes": 20,
+  "tags": ["cia-triad", "confidentiality", "integrity", "availability", "non-repudiation"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "When engineers say a system is \"secure,\" they usually mean three distinct properties hold under both normal use and active attack: **Confidentiality**, **Integrity**, and **Availability**—collectively known as the **CIA triad**. Every security control—from TLS and password hashing to rate limiting and audit logs—exists to protect at least one of these properties."
+      }
+    },
+    {
+      "type": "comparison-cards",
+      "data": {
+        "title": "The Three Pillars of the CIA Triad",
+        "cards": [
+          {
+            "title": "Confidentiality",
+            "description": "Only authorized parties can read or observe sensitive data.",
+            "pros": [
+              "Protects user PII, credentials, health/payment data, and private business records",
+              "Enforced via authentication, authorization, TLS in transit, and encryption at rest"
+            ],
+            "cons": [
+              "Often undermined by verbose error pages, unredacted logs, or overly broad API DTOs"
+            ],
+            "tags": ["privacy", "encryption", "access-control"]
+          },
+          {
+            "title": "Integrity",
+            "description": "Data, configuration, and code cannot be modified or forged without detection.",
+            "pros": [
+              "Ensures account balances, order totals, audit trails, and software packages remain trustworthy",
+              "Enforced via server-side validation, database constraints, HMACs, and digital signatures"
+            ],
+            "cons": [
+              "Silent tampering (such as changing a payout destination) can go unnoticed longer than a crash"
+            ],
+            "tags": ["signatures", "validation", "checksums"]
+          },
+          {
+            "title": "Availability",
+            "description": "Systems stay responsive and usable for legitimate users when needed.",
+            "pros": [
+              "Protects uptime against traffic spikes, resource exhaustion, and denial-of-service attacks",
+              "Enforced via rate limiting, timeouts, bounded queries, and backups"
+            ],
+            "cons": ["Aggressive lockouts or WAF rules can accidentally lock out real customers"],
+            "tags": ["rate-limiting", "resilience", "ddos"]
+          }
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Walkthrough: Applying CIA to a Password-Reset Flow"
+      }
+    },
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Abstract definitions become clear when applied to a single real feature. Consider `POST /api/auth/forgot-password` and `POST /api/auth/reset-password`:"
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Goal", "Failure Mode", "Engineering Control"],
+        "rows": [
+          [
+            "**Confidentiality**",
+            "Reset token returned in API response or leaked via logs / `Referer` headers",
+            "Send token only to verified email; store only a SHA-256 hash in DB; never log tokens"
+          ],
+          [
+            "**Integrity**",
+            "Attacker submits someone else's `userId` alongside their own valid token",
+            "Bind the reset token strictly to one `userId` on the server; never trust client-supplied `userId`"
+          ],
+          [
+            "**Availability**",
+            "Attacker floods the endpoint to exhaust email provider quota or lock out a victim's account",
+            "Rate-limit per IP and per target email; avoid permanent hard lockouts that require support intervention"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "A Fourth Supporting Property: Non-Repudiation"
+      }
+    },
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "In multi-user and financial systems, you also care about **non-repudiation** (sometimes called accountability): ensuring a user or service cannot plausibly deny having performed a sensitive action such as approving a wire transfer or rotating an API key. Structured, tamper-resistant audit logs recording *who, what, when, and from where* provide that evidence."
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "Security controls trade off against each other",
+        "text": "Locking an account permanently after 3 failed logins maximizes confidentiality against guessing, but destroys availability if an attacker intentionally triggers lockouts for your CEO's email. Prefer progressive backoff, rate limiting, and MFA over permanent lockouts."
+      }
+    },
+    {
+      "type": "exercise",
+      "data": {
+        "title": "Evaluate a Feature Against the CIA Triad",
+        "description": "Pick an endpoint in a project you know—such as `POST /api/invoices/{id}/export` or `PUT /api/profile`—and identify one risk per pillar.",
+        "steps": [
+          "Write down one way an attacker could break Confidentiality (read data they should not see).",
+          "Write down one way an attacker could break Integrity (alter state or parameters they should not control).",
+          "Write down one way an attacker could break Availability (exhaust CPU, memory, or downstream quotas)."
+        ],
+        "expectedOutcome": "Three concrete attack scenarios and the specific server-side check or limit needed to stop each one."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Confidentiality prevents unauthorized reading; Integrity prevents unauthorized tampering; Availability preserves reliable access.",
+          "Auditability (non-repudiation) complements the triad by tracking sensitive actions.",
+          "Good controls balance protection against usability and availability trade-offs."
+        ],
+        "takeaway": "Before shipping any feature, ask: who could read this, who could tamper with it, and who could exhaust it?"
+      }
+    }
+  ],
+  "relatedLessons": ["threats-vulnerabilities-and-risk", "defense-in-depth-and-least-privilege"],
+  "furtherReading": [
+    {
+      "title": "NIST Glossary: CIA Triad",
+      "url": "https://csrc.nist.gov/glossary",
+      "type": "article",
+      "author": "NIST",
+      "description": "Standard definitions of confidentiality, integrity, and availability."
+    }
+  ]
+}

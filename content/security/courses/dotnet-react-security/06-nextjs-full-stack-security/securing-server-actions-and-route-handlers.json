@@ -1,0 +1,62 @@
+{
+  "id": "lesson-dnr-sec-06-server-actions",
+  "slug": "securing-server-actions-and-route-handlers",
+  "moduleSlug": "06-nextjs-full-stack-security",
+  "courseSlug": "dotnet-react-security",
+  "title": "Securing Server Actions and Route Handlers",
+  "description": "Every `'use server'` function is a public HTTP POST endpoint—enforce auth, ownership, CSRF, and Zod validation inside each one.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "tags": ["nextjs", "server-actions", "zod", "authorization", "api-routes"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Because Next.js **Server Actions** (`'use server'`) are invoked like normal async TypeScript functions from client components, it is easy to forget they compile into public HTTP `POST` endpoints. Any attacker can invoke an action directly with crafted JSON arguments—even if your React form never rendered that button for their role."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Hardened Server Action with session auth, Zod validation, and ownership scoping",
+        "content": "Never accept `userId` as an argument; resolve the caller from `auth()` inside the action and scope the database mutation to `session.user.id`.",
+        "language": "typescript",
+        "code": "\"use server\";\n\nimport { z } from \"zod\";\nimport { auth } from \"@/auth\";\nimport { prisma } from \"@/lib/prisma\";\n\nconst UpdateNoteSchema = z.object({\n  noteId: z.string().uuid(),\n  content: z.string().trim().min(1).max(10_000),\n});\n\nexport async function updateNote(rawInput: unknown) {\n  const session = await auth();\n  if (!session?.user?.id) {\n    return { ok: false, error: \"Sign in required.\" } as const;\n  }\n\n  const parsed = UpdateNoteSchema.safeParse(rawInput);\n  if (!parsed.success) {\n    return { ok: false, error: \"Invalid note payload.\" } as const;\n  }\n\n  const result = await prisma.note.updateMany({\n    where: { id: parsed.data.noteId, userId: session.user.id },\n    data: { content: parsed.data.content },\n  });\n\n  if (result.count === 0) {\n    return { ok: false, error: \"Note not found.\" } as const;\n  }\n  return { ok: true } as const;\n}"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "note",
+        "title": "Use a shared auth + CSRF wrapper for Route Handlers too",
+        "text": "For `/api/*` Route Handlers, wrap handlers in a single helper (like `createApiAuthHandler`) that enforces session resolution, user upsert, CSRF checks, and standardized error responses so new endpoints cannot accidentally omit security checks."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Treat every `'use server'` function as an untrusted public `POST` API endpoint.",
+          "Check authentication, ownership, and Zod schemas inside the action itself.",
+          "Return user-friendly failure objects rather than throwing raw internal DB errors."
+        ],
+        "takeaway": "Server Actions need the exact same authentication, authorization, and input validation as REST endpoints."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "server-components-vs-client-serialization-leaks",
+    "middleware-auth-is-not-enough"
+  ],
+  "furtherReading": [
+    {
+      "title": "Next.js Forms and Mutations Security",
+      "url": "https://nextjs.org/docs/app/getting-started/updating-data",
+      "type": "article",
+      "author": "Vercel / Next.js",
+      "description": "Server Actions lifecycle, Origin checks, and validation guidance."
+    }
+  ]
+}

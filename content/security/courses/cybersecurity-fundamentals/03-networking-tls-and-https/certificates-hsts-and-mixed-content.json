@@ -1,0 +1,77 @@
+{
+  "id": "lesson-sec-fund-03-certs-hsts",
+  "slug": "certificates-hsts-and-mixed-content",
+  "moduleSlug": "03-networking-tls-and-https",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Certificates, HSTS, and Mixed Content",
+  "description": "Prevent certificate-validation bypasses, HTTP downgrade attacks, and insecure mixed subresources.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedMinutes": 18,
+  "tags": ["certificates", "hsts", "tls", "mixed-content", "mitm"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Strong TLS cipher suites are useless if a client skips certificate verification or connects over plain HTTP on the very first request. Real-world transport incidents almost always trace back to certificate validation workarounds, missing HSTS headers, or expired certs."
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Four Transport Pitfalls to Eliminate"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "items": [
+          "**Disabling certificate validation:** Setting `DangerousAcceptAnyServerCertificateValidator` in .NET or `NODE_TLS_REJECT_UNAUTHORIZED=0` in Node accepts *any* attacker certificate, enabling trivial man-in-the-middle interception.",
+          "**Missing HSTS (`Strict-Transport-Security`):** Without HSTS, typing `example.com` starts with plain `http://example.com`, allowing an active attacker on local Wi-Fi to intercept the redirect before HTTPS starts.",
+          "**Mixed content:** Loading `http://` scripts, iframes, or stylesheets from an `https://` page leaks session context or lets attackers tamper with scripts (modern browsers block active mixed content).",
+          "**Manual certificate renewals:** Humans forget. Automate renewal via ACME / Let's Encrypt or cloud-managed certificates (ACM, Azure Managed Certs) and monitor expiry 30 days out."
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Safe HSTS header and safe local-dev trust in .NET",
+        "content": "Configure HSTS in production HTTP responses, and trust local dev certificates properly instead of disabling validation in code.",
+        "language": "csharp",
+        "code": "// Production HSTS header\n// Strict-Transport-Security: max-age=63072000; includeSubDomains; preload\n\nif (!app.Environment.IsDevelopment())\n{\n    app.UseHsts();\n}\napp.UseHttpsRedirection();\n\n// NEVER ship this in production or shared libraries:\n// handler.ServerCertificateCustomValidationCallback =\n//     HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "note",
+        "title": "Stage your HSTS rollout",
+        "text": "Start with `max-age=300` (5 minutes) while verifying every route works over HTTPS. Only raise `max-age` to 1–2 years and add `includeSubDomains` or `preload` once you are certain no subdomain requires plain HTTP."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Never disable TLS certificate validation in application code or production env vars.",
+          "Enable HSTS so browsers upgrade future requests to HTTPS automatically before hitting the wire.",
+          "Automate certificate issuance/renewal and fix every `http://` subresource URL."
+        ],
+        "takeaway": "Strict certificate verification plus HSTS closes both interception and downgrade attacks."
+      }
+    }
+  ],
+  "relatedLessons": ["dns-ports-and-network-exposure", "how-tls-and-https-work"],
+  "furtherReading": [
+    {
+      "title": "MDN: Strict-Transport-Security (HSTS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+      "type": "article",
+      "author": "MDN Web Docs",
+      "description": "Syntax, directives, and preload guidance for HSTS."
+    }
+  ]
+}

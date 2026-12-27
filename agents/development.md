@@ -7,13 +7,14 @@ database migrations, PWA testing, and deployment.
 
 ## 1. Prerequisites
 
-| Requirement      | Version / notes                     |
-| ---------------- | ----------------------------------- |
-| Node.js          | `>=20.9.0` (required by Next.js 16) |
-| Package manager  | Yarn 1.22+                          |
-| Database         | PostgreSQL, normally Neon           |
-| Resend account   | Only needed to send magic links     |
-| Google OAuth app | Only needed for Google sign-in      |
+| Requirement      | Version / notes                                       |
+| ---------------- | ----------------------------------------------------- |
+| Node.js          | `>=20.9.0` (required by Next.js 16)                   |
+| Package manager  | Yarn 1.22+                                            |
+| Database         | PostgreSQL, normally Neon                             |
+| Redis (optional) | Upstash Redis for distributed rate limiting & caching |
+| Resend account   | Only needed to send magic links                       |
+| Google OAuth app | Only needed for Google sign-in                        |
 
 No Python, Java, or .NET SDK is required to run the site. Lesson code samples
 are displayed, not executed.
@@ -65,6 +66,9 @@ Next.js starts.
 | `yarn build`            | Regenerates content indexes, then builds for production with Webpack                          |
 | `yarn start`            | Serves the production build                                                                   |
 | `yarn lint`             | Runs ESLint over `.ts` and `.tsx` files                                                       |
+| `yarn lint:fix`         | Runs ESLint with `--fix` over `.ts` and `.tsx` files                                          |
+| `yarn format`           | Formats repository files with Prettier                                                        |
+| `yarn format:check`     | Checks Prettier formatting without modifying files                                            |
 | `yarn typecheck`        | Runs `tsc --noEmit`; the enforced type gate                                                   |
 | `yarn test:content`     | Validates content structure and references                                                    |
 | `yarn generate:content` | Rebuilds `content/courses.ts`, `modules.ts`, `lessons.ts`, `categories.ts`, and `roadmaps.ts` |
@@ -84,7 +88,11 @@ Before calling a change complete:
 ```bash
 yarn typecheck
 yarn lint
+yarn format:check
 ```
+
+Husky hooks automate local checks: `.husky/pre-commit` runs `yarn format` and
+`yarn lint:fix`, and `.husky/pre-push` runs `yarn typecheck`.
 
 Run `yarn test:content` when changing `content/`. Run `yarn build` for changes
 that affect routing, generated content, PWA output, or deployment.
@@ -99,18 +107,22 @@ that affect routing, generated content, PWA output, or deployment.
 `.env.example` is the committed template. `.env` is ignored and must never be
 committed.
 
-| Variable                    | Required               | Default                            | Purpose                                |
-| --------------------------- | ---------------------- | ---------------------------------- | -------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`      | Recommended            | `https://quotient.dev`             | Canonical URL for metadata and sitemap |
-| `AUTH_SECRET`               | Yes for auth           | none                               | Auth.js JWT signing secret             |
-| `AUTH_URL`                  | Production             | none                               | Canonical app URL                      |
-| `AUTH_TRUST_HOST`           | Behind a proxy         | inferred                           | Trust the request host                 |
-| `AUTH_GOOGLE_ID`            | Google sign-in         | none                               | Google OAuth client ID                 |
-| `AUTH_GOOGLE_SECRET`        | Google sign-in         | none                               | Google OAuth client secret             |
-| `RESEND_API_KEY`            | Magic links            | none                               | Resend API key                         |
-| `EMAIL_FROM`                | Production magic links | `Quotient <onboarding@resend.dev>` | Verified Resend sender                 |
-| `MAGIC_LINK_EXPIRY_MINUTES` | No                     | `15`                               | Link lifetime, capped at 60            |
-| `DATABASE_URL`              | Yes for accounts       | none                               | PostgreSQL connection string           |
+| Variable                    | Required               | Default                                                                    | Purpose                                                         |
+| --------------------------- | ---------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`      | Recommended            | `http://localhost:3000` (`.env.example`) / `https://quotient.dev` fallback | Canonical URL for metadata and sitemap                          |
+| `SITE_REQUIRE_AUTH`         | Optional               | unset (public)                                                             | Set `"true"` to require sign-in at the edge for pages           |
+| `AUTH_SECRET`               | Yes for auth           | none                                                                       | Auth.js JWT signing secret                                      |
+| `AUTH_URL`                  | Production             | none                                                                       | Canonical app URL                                               |
+| `AUTH_TRUST_HOST`           | Behind a proxy         | inferred                                                                   | Trust the request host                                          |
+| `AUTH_GOOGLE_ID`            | Google sign-in         | none                                                                       | Google OAuth client ID                                          |
+| `AUTH_GOOGLE_SECRET`        | Google sign-in         | none                                                                       | Google OAuth client secret                                      |
+| `RESEND_API_KEY`            | Magic links            | none                                                                       | Resend API key                                                  |
+| `EMAIL_FROM`                | Production magic links | `Quotient <onboarding@resend.dev>`                                         | Verified Resend sender                                          |
+| `MAGIC_LINK_EXPIRY_MINUTES` | No                     | `15`                                                                       | Link lifetime, capped at 60                                     |
+| `DATABASE_URL`              | Yes for accounts       | none                                                                       | PostgreSQL connection string                                    |
+| `UPSTASH_REDIS_REST_URL`    | Production serverless  | none                                                                       | Upstash Redis REST URL for rate limiting & caching              |
+| `UPSTASH_REDIS_REST_TOKEN`  | Production serverless  | none                                                                       | Upstash Redis REST token                                        |
+| `REDIS_URL`                 | Optional               | none                                                                       | Alternative Redis URL read alongside `UPSTASH_REDIS_REST_TOKEN` |
 
 Generate a secret with:
 
@@ -260,7 +272,8 @@ Auth is configured in `auth.ts` with NextAuth v5:
 - JWT sessions.
 
 The API route is `app/api/auth/[...nextauth]/route.ts`. The magic-link POST is
-throttled per IP (5 per 5 minutes) and per email (3 per 5 minutes).
+throttled globally (100 per 5 minutes), per IP (5 per 5 minutes), and per email
+(3 per 5 minutes).
 
 Without `RESEND_API_KEY` in development, `lib/magicLink.ts` logs the sign-in link
 to the server console instead of sending it. The UI still shows the same
@@ -342,11 +355,15 @@ Production checklist:
 
 1. Set `DATABASE_URL`, `AUTH_SECRET`, `AUTH_URL`, and
    `AUTH_TRUST_HOST=true` (if behind a trusted proxy).
-2. Set Google OAuth credentials and the production callback URL.
-3. Set `RESEND_API_KEY` and a verified `EMAIL_FROM`.
-4. Set `NEXT_PUBLIC_SITE_URL` to the canonical https URL.
-5. Run migrations through the build.
-6. Verify `/robots.txt`, `/sitemap.xml`, and one authenticated action.
+2. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for distributed
+   rate limiting and caching across serverless instances (and `SITE_REQUIRE_AUTH=true`
+   if keeping the deployment private).
+3. Set Google OAuth credentials and the production callback URL.
+4. Set `RESEND_API_KEY` and a verified `EMAIL_FROM`.
+5. Set `NEXT_PUBLIC_SITE_URL` to the canonical https URL.
+6. Run migrations through the build.
+7. Verify `/robots.txt` (currently `disallow: /` while private), `/sitemap.xml`,
+   and one authenticated action.
 
 Legacy `/dotnet/*` and `/cloud/*` URLs permanently redirect to `/backend/*` and
 `/devops/*` from `next.config.ts`.
@@ -355,15 +372,15 @@ Legacy `/dotnet/*` and `/cloud/*` URLs permanently redirect to `/backend/*` and
 
 ## 11. Troubleshooting
 
-| Symptom                             | Check                                                                             |
-| ----------------------------------- | --------------------------------------------------------------------------------- |
-| New lesson or module is missing     | Run `yarn generate:content`; verify slug registration arrays                      |
-| Content test passes but a page 404s | Category directory, `urlCategory`, and the slug parents                           |
-| Type errors in content JSON         | Block `data` shape and required lesson/module fields                              |
-| Prisma client missing               | `yarn db:generate`                                                                |
-| Auth fails locally                  | `AUTH_SECRET`, `AUTH_URL`, Google callback URL, `DATABASE_URL`                    |
-| Magic link not delivered            | `RESEND_API_KEY`, verified `EMAIL_FROM`; check server logs in development         |
-| Every API mutation returns 400      | Missing `quotient_csrf` cookie/header; use `apiFetch`                             |
-| Rate limits behave oddly            | Limits are in-memory per instance and reset on restart                            |
-| PWA does not register               | `NEXT_PUBLIC_ENABLE_PWA_DEV=true`, secure context, production build               |
-| Build is slow                       | Expected: the content graph is large; `serverMinification` is disabled on purpose |
+| Symptom                             | Check                                                                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| New lesson or module is missing     | Run `yarn generate:content`; verify slug registration arrays                                                                   |
+| Content test passes but a page 404s | Category directory, `urlCategory`, and the slug parents                                                                        |
+| Type errors in content JSON         | Block `data` shape and required lesson/module fields                                                                           |
+| Prisma client missing               | `yarn db:generate`                                                                                                             |
+| Auth fails locally                  | `AUTH_SECRET`, `AUTH_URL`, Google callback URL, `DATABASE_URL`                                                                 |
+| Magic link not delivered            | `RESEND_API_KEY`, verified `EMAIL_FROM`; check server logs in development                                                      |
+| Every API mutation returns 400      | Missing `quotient_csrf` cookie/header; use `apiFetch`                                                                          |
+| Rate limits behave oddly            | Without `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`, limits fall back to in-memory per instance and reset on restart |
+| PWA does not register               | `NEXT_PUBLIC_ENABLE_PWA_DEV=true`, secure context, production build                                                            |
+| Build is slow                       | Expected: the content graph is large; `serverMinification` is disabled on purpose                                              |

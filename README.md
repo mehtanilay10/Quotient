@@ -2,13 +2,31 @@
 
 Quotient is an open learning workspace for software engineers. It combines
 structured courses, worked coding problems, interview questions, cheat sheets,
-roadmaps, an AI glossary, and a prompt library in one installable web app.
+curated roadmaps, an AI glossary, and a prompt template library in one
+installable web app.
 
-Public content is readable without an account. Signing in adds progress,
-bookmarks, notes, offline reading, and appearance preferences across devices.
+Public content is readable without an account. Signing in adds progress
+tracking, bookmarks, lesson notes, an offline reading queue, and appearance
+preferences across devices.
 
-Built with Next.js 16, React 19, TypeScript, Tailwind CSS, NextAuth v5, and
-PostgreSQL through Prisma.
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS,
+NextAuth v5, PostgreSQL through Prisma, and optional Upstash Redis for
+distributed rate limiting and caching.
+
+---
+
+## Content categories
+
+Content is organized category-first under `content/`:
+
+- **Backend** (`/backend/*`) — C#, LINQ, EF Core, ASP.NET Core, testing, GraphQL, cloud SDKs
+- **Frontend** (`/frontend/*`) — JavaScript, TypeScript, React, Redux, React Query, Apollo, Next.js, Prisma
+- **Database** (`/database/*`) — SQL Server, PostgreSQL, database design & SQL problems
+- **AI** (`/ai/*`) — AI Basics, Claude, Codex, .NET AI Backends, plus `/ai/glossary` and `/ai/prompts`
+- **DevOps** (`/devops/*`) — AWS, Azure, Docker Compose, Git & Linux workflows, CI/CD
+- **Architecture** (`/architecture/*`) — Design patterns, clean code, Redis caching, queues, microservices, HLD/LLD & system design
+- **Security** (`/security/*`) — Cybersecurity fundamentals, authentication & authorization, full-stack security, .NET & React hardening, AI & LLM security
+- **Fundamentals** (`/fundamentals/*`) — Programming foundations, OOP, senior engineering, behavioral Q&As (accessible by URL, omitted from top nav)
 
 ---
 
@@ -26,8 +44,25 @@ yarn dev
 ```
 
 Open <http://localhost:3000>. Public content works without an account. Google
-sign-in and email magic links need the auth variables; saved account data needs
-a database connection.
+sign-in and email magic links need the auth variables in `.env`; saved account
+data needs `DATABASE_URL`. For serverless deployments, configure Upstash Redis
+(`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`); local development
+falls back to in-memory rate limiting and caching when Redis is not configured.
+
+---
+
+## Common commands
+
+| Command                  | Purpose                                                 |
+| ------------------------ | ------------------------------------------------------- |
+| `yarn dev`               | Regenerate content indexes and start Next.js dev server |
+| `yarn build`             | Regenerate content indexes and build for production     |
+| `yarn typecheck`         | Run `tsc --noEmit` (the enforced TypeScript gate)       |
+| `yarn lint` / `lint:fix` | Run ESLint over `.ts` and `.tsx` files                  |
+| `yarn format`            | Format repository files with Prettier                   |
+| `yarn format:check`      | Check Prettier formatting without modifying files       |
+| `yarn test:content`      | Validate content schemas, slugs, and references         |
+| `yarn generate:content`  | Rebuild generated `content/*.ts` index files            |
 
 ---
 

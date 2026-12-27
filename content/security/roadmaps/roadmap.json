@@ -1,0 +1,83 @@
+{
+  "id": "roadmap-security",
+  "slug": "roadmap",
+  "category": "security",
+  "title": "Cybersecurity Engineering Roadmap",
+  "description": "A structured path from security fundamentals and authentication through .NET/React hardening and AI/LLM security.",
+  "icon": "🛡️",
+  "audience": "Software engineers who want practical, production-ready security skills across fundamentals, full-stack .NET/React apps, and AI-enabled systems.",
+  "estimatedTotal": "3–4 months at 4–8 hours per week",
+  "intro": "Security works best when fundamentals come first. Start with threat modeling, TLS, cryptography, and OWASP risks, then master authentication and .NET/React application hardening before securing RAG pipelines, tool-calling agents, and MCP servers.",
+  "stages": [
+    {
+      "id": "stage-security-foundations",
+      "title": "Cybersecurity Foundations",
+      "description": "Build the core mental models—CIA triad, STRIDE threat modeling, TLS/HTTPS, applied cryptography, OWASP Top 10, MFA, and supply-chain hygiene.",
+      "level": "beginner",
+      "duration": "3–4 weeks",
+      "milestone": "You can threat-model a new feature with STRIDE, choose the right cryptographic primitive, and spot common OWASP risks in code reviews.",
+      "steps": [
+        {
+          "kind": "course",
+          "ref": "cybersecurity-fundamentals",
+          "note": "Start here before diving into framework-specific security."
+        }
+      ]
+    },
+    {
+      "id": "stage-identity-and-fullstack",
+      "title": "Identity & Full-Stack Web Security",
+      "description": "Master authentication, OAuth 2.0 / OIDC, JWTs, CORS, XSS/CSRF defense, and API security patterns for .NET and React.",
+      "level": "intermediate",
+      "duration": "4–5 weeks",
+      "milestone": "You can implement OAuth 2.0 / OIDC flows safely, configure strict CORS and CSRF protections, and defend APIs against abuse.",
+      "steps": [
+        {
+          "kind": "course",
+          "ref": "authentication-authorization",
+          "note": "Focus on OAuth 2.0 flows, refresh token rotation, and policy-based authorization."
+        },
+        {
+          "kind": "course",
+          "ref": "fullstack-security",
+          "note": "Connect browser security controls directly to ASP.NET Core APIs."
+        }
+      ]
+    },
+    {
+      "id": "stage-dotnet-react-hardening",
+      "title": "Deep .NET & React Hardening",
+      "description": "Close the subtle production gaps: security headers/CSP, EF Core tenant isolation, SSRF and upload safety, React DOM sinks, the BFF pattern, Next.js Server Actions, and automated authz testing.",
+      "level": "advanced",
+      "duration": "3–4 weeks",
+      "milestone": "You can architect a BFF-backed React/.NET app, harden Next.js RSC/Server Action boundaries, and verify authorization rules in CI.",
+      "steps": [
+        {
+          "kind": "course",
+          "ref": "dotnet-react-security",
+          "note": "Apply the checklists directly to an active .NET or React/Next.js codebase."
+        },
+        {
+          "kind": "questionAnswer",
+          "ref": "security",
+          "note": "Test your understanding against realistic security interview scenarios."
+        }
+      ]
+    },
+    {
+      "id": "stage-ai-security",
+      "title": "AI & LLM Security",
+      "description": "Secure modern AI features—defending against prompt injection, cross-tenant RAG leaks, confused-deputy tool/MCP abuse, untrusted outputs, and denial of wallet.",
+      "level": "advanced",
+      "duration": "3–4 weeks",
+      "milestone": "You can design pre-retrieval RAG ACLs, least-privilege human-approved AI tools, and automated security regression evals.",
+      "steps": [
+        {
+          "kind": "course",
+          "ref": "ai-security",
+          "note": "Pair with the AI Backend with C# and .NET course if you are building AI services."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "lesson-dnr-sec-05-csrf",
+  "slug": "csrf-protection-with-double-submit-and-antiforgery",
+  "moduleSlug": "05-token-storage-and-bff-pattern",
+  "courseSlug": "dotnet-react-security",
+  "title": "CSRF Protection with Double-Submit and Antiforgery",
+  "description": "Combine `SameSite` cookies with double-submit CSRF headers and ASP.NET Core `IAntiforgery` for defense in depth.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "tags": ["csrf", "antiforgery", "samesite", "cookies", "react"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "When browsers send cookies automatically on cross-site requests, an attacker page (`evil.com`) can submit a hidden form or `fetch` to `api.yourapp.com/transfer`. `SameSite=Lax` blocks cross-site `POST` requests in modern browsers, **but** relying solely on `SameSite` fails across sibling subdomains (`evil.yourapp.com` is considered same-site!) or if an endpoint mutates state on `GET`."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Double-submit CSRF protection across .NET and React apiFetch",
+        "content": "The backend sets a readable CSRF cookie (`app_csrf`, `HttpOnly=false`) and the React `apiFetch` helper reads it and attaches `X-CSRF-Token`. Because cross-origin sites cannot read your cookies or send custom headers without CORS preflight approval, forged requests fail.",
+        "language": "typescript",
+        "code": "// React client helper: automatically attaches CSRF header on mutations\nexport async function apiFetch(input: RequestInfo | URL, init: RequestInit = {}) {\n  const method = (init.method ?? \"GET\").toUpperCase();\n  const headers = new Headers(init.headers);\n\n  if (![\"GET\", \"HEAD\", \"OPTIONS\"].includes(method)) {\n    const match = document.cookie.match(/(?:^|; )app_csrf=([^;]+)/);\n    if (match) headers.set(\"X-CSRF-Token\", decodeURIComponent(match[1]));\n  }\n\n  return fetch(input, { ...init, headers, credentials: \"same-origin\" });\n}"
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Server-side verification in C#",
+        "content": "Always reject missing tokens, verify non-GET/HEAD requests, and compare in constant time.",
+        "language": "csharp",
+        "code": "public static bool HasValidCsrfToken(HttpRequest request)\n{\n    if (HttpMethods.IsGet(request.Method) || HttpMethods.IsHead(request.Method) || HttpMethods.IsOptions(request.Method))\n        return true;\n\n    var cookieToken = request.Cookies[\"app_csrf\"];\n    var headerToken = request.Headers[\"X-CSRF-Token\"].FirstOrDefault();\n\n    if (string.IsNullOrEmpty(cookieToken) || string.IsNullOrEmpty(headerToken))\n        return false;\n\n    return CryptographicOperations.FixedTimeEquals(\n        Encoding.UTF8.GetBytes(cookieToken),\n        Encoding.UTF8.GetBytes(headerToken));\n}"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "warning",
+        "title": "Also check Fetch Metadata & Origin headers",
+        "text": "On cookie-authenticated JSON APIs, requiring `Content-Type: application/json` (never accepting form-encoded bodies without CSRF) plus verifying `Origin` / `Sec-Fetch-Site: same-origin` adds a strong extra layer."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Never allow `GET` requests to trigger side effects.",
+          "Combine `SameSite=Lax` cookies with an explicit CSRF token header (`X-CSRF-Token`) or ASP.NET Core `IAntiforgery`.",
+          "Wrap `fetch` in one shared `apiFetch` helper so no developer forgets the CSRF header."
+        ],
+        "takeaway": "Defense-in-depth CSRF protection pairs `SameSite` cookies with constant-time header token checks."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "browser-token-storage-tradeoffs",
+    "backend-for-frontend-bff-with-dotnet-and-react"
+  ],
+  "furtherReading": [
+    {
+      "title": "OWASP Cross-Site Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Synchronizer tokens, double-submit cookies, SameSite, and Fetch Metadata."
+    }
+  ]
+}

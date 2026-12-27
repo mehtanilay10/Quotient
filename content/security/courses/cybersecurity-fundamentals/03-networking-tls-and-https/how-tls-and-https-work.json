@@ -1,0 +1,102 @@
+{
+  "id": "lesson-sec-fund-03-tls-https",
+  "slug": "how-tls-and-https-work",
+  "moduleSlug": "03-networking-tls-and-https",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "How TLS and HTTPS Work",
+  "description": "Trace the TLS 1.3 handshake, understand symmetric vs. asymmetric keys in HTTPS, and see what TLS cannot protect.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedMinutes": 20,
+  "tags": ["tls", "https", "handshake", "encryption", "tls-1.3"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Any request traveling across home Wi-Fi, coffee-shop routers, or ISP networks passes through dozens of intermediate devices. **HTTPS** wraps HTTP inside **TLS (Transport Layer Security)** so intermediate networks see encrypted bytes rather than passwords, cookies, or API responses."
+      }
+    },
+    {
+      "type": "mermaid",
+      "data": {
+        "id": "sec-fund-tls-handshake",
+        "caption": "TLS 1.3 completes key exchange and server verification in one round trip before encrypted HTTP traffic begins.",
+        "definition": "sequenceDiagram\n  participant C as Client (Browser)\n  participant S as Server (API)\n  C->>S: ClientHello (TLS 1.3, ciphers, client key share)\n  S-->>C: ServerHello + server key share + Certificate + Signature\n  Note over C: Verify cert chain, expiry, and hostname match\n  C->>S: Encrypted HTTP Request (AEAD session key)\n  S-->>C: Encrypted HTTP Response (AEAD session key)"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "What TLS Guarantees—and How"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "items": [
+          "**Confidentiality:** Traffic is encrypted with ephemeral symmetric keys (AES-GCM or ChaCha20-Poly1305) providing **Forward Secrecy**—stealing the server's private key later cannot decrypt past recorded sessions.",
+          "**Integrity:** Authenticated encryption tags catch any bit-flip or packet injection in transit.",
+          "**Server Authentication:** The server proves with its private key that it owns a certificate trusted by your OS/browser root store and matching the hostname you requested."
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "What HTTPS Does NOT Protect"
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Misconception", "Reality"],
+        "rows": [
+          [
+            "\"HTTPS hides the destination\"",
+            "DNS queries and TLS SNI hostnames are visible unless DoH/ECH is used; IP addresses and packet sizes remain visible"
+          ],
+          [
+            "\"Query parameters are completely private\"",
+            "Full URLs (including `?token=...`) land in browser history, server access logs, proxy logs, and `Referer` headers"
+          ],
+          [
+            "\"HTTPS stops XSS or SQLi\"",
+            "TLS only secures the wire; malicious payloads inside encrypted requests still reach your application"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "warning",
+        "title": "Retire TLS 1.0 and 1.1",
+        "text": "Configure servers and load balancers to accept only **TLS 1.2** and **TLS 1.3** with strong AEAD cipher suites. TLS 1.0 and 1.1 have known cryptographic weaknesses and are rejected by modern browsers."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "TLS combines asymmetric certificates (for identity) with ephemeral symmetric keys (for fast, forward-secret encryption).",
+          "Enforce TLS 1.2+ (prefer TLS 1.3) across all public and internal endpoints.",
+          "Never put tokens or secrets in URL query strings, even over HTTPS."
+        ],
+        "takeaway": "HTTPS protects data on the wire, leaving endpoint validation and authorization squarely in your app's hands."
+      }
+    }
+  ],
+  "relatedLessons": ["dns-ports-and-network-exposure", "certificates-hsts-and-mixed-content"],
+  "furtherReading": [
+    {
+      "title": "OWASP Transport Layer Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Recommended TLS protocol versions, cipher suites, and certificate practices."
+    }
+  ]
+}

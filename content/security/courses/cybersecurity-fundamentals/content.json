@@ -1,0 +1,21 @@
+{
+  "id": "course-cybersecurity-fundamentals",
+  "slug": "cybersecurity-fundamentals",
+  "title": "Cybersecurity Fundamentals",
+  "subtitle": "Core security principles, threat modeling, cryptography, and OWASP risks for every engineer",
+  "description": "Build a durable security foundation before diving into stack-specific hardening. Covers the CIA triad, STRIDE threat modeling, TLS/HTTPS, applied cryptography, the OWASP Top 10, identity and MFA, supply-chain and secrets hygiene, and security logging.",
+  "icon": "🛡️",
+  "color": "accent",
+  "order": 106,
+  "category": "security",
+  "moduleSlugs": [
+    "01-security-mindset-cia-triad",
+    "02-threat-modeling-basics",
+    "03-networking-tls-and-https",
+    "04-cryptography-for-developers",
+    "05-owasp-top-10-overview",
+    "06-identity-sessions-and-mfa",
+    "07-supply-chain-and-secrets",
+    "08-logging-monitoring-and-incident-basics"
+  ]
+}

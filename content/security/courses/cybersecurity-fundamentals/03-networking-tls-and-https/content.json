@@ -1,0 +1,23 @@
+{
+  "id": "module-sec-fund-03",
+  "slug": "03-networking-tls-and-https",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Networking, TLS, and HTTPS",
+  "description": "Understand network exposure, TLS encryption, certificates, and HSTS.",
+  "longDescription": "Every web application relies on network protocols to protect traffic in transit. This module explains ports and network exposure, how TLS handshakes establish confidentiality and server identity, and common HTTPS pitfalls.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedHours": 2,
+  "icon": "🌐",
+  "tags": ["tls", "https", "networking", "certificates"],
+  "lessonSlugs": [
+    "dns-ports-and-network-exposure",
+    "how-tls-and-https-work",
+    "certificates-hsts-and-mixed-content"
+  ],
+  "whatYouLearn": [
+    "Identify unnecessary public network exposure across ports and internal services",
+    "Explain how TLS provides confidentiality, integrity, and server authenticity",
+    "Configure HSTS and avoid mixed-content or certificate validation mistakes"
+  ]
+}

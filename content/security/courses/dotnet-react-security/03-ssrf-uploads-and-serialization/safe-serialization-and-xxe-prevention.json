@@ -1,0 +1,79 @@
+{
+  "id": "lesson-dnr-sec-03-serialization-xxe",
+  "slug": "safe-serialization-and-xxe-prevention",
+  "moduleSlug": "03-ssrf-uploads-and-serialization",
+  "courseSlug": "dotnet-react-security",
+  "title": "Safe Serialization and XXE Prevention",
+  "description": "Avoid remote code execution via polymorphic JSON/BinaryFormatter and prevent XML External Entity (XXE) attacks.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["serialization", "system.text.json", "xxe", "xml", "newtonsoft"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "When a serializer allows untrusted input to choose which .NET class gets instantiated (\"polymorphic deserialization\"), attackers craft payloads using built-in framework types (gadget chains) to run arbitrary OS commands. Likewise, legacy XML parsers that resolve DTD external entities allow attackers to read `/etc/passwd` or trigger SSRF."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Parser / Serializer", "Unsafe Pattern", "Safe Alternative"],
+        "rows": [
+          [
+            "`System.Text.Json`",
+            "Custom `JsonConverter` calling `Type.GetType(name)`",
+            "Closed `[JsonDerivedType(typeof(CardPayment), \"card\")]` allowlist"
+          ],
+          [
+            "`Newtonsoft.Json`",
+            "`TypeNameHandling = TypeNameHandling.All` or `Auto`",
+            "`TypeNameHandling.None` (default), or migrate to `System.Text.Json`"
+          ],
+          [
+            "`BinaryFormatter`",
+            "Any usage on untrusted bytes",
+            "Never use (removed in .NET 9); use `System.Text.Json` or Protobuf"
+          ],
+          [
+            "`XmlReader` / `XmlDocument`",
+            "Enabling `DtdProcessing.Parse` + non-null `XmlResolver`",
+            "`DtdProcessing = DtdProcessing.Prohibit` and `XmlResolver = null`"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Closed polymorphism in System.Text.Json and safe XmlReader",
+        "content": "Declare allowed subtypes explicitly on base contracts and prohibit DTDs in XML readers.",
+        "language": "csharp",
+        "code": "[JsonPolymorphic(TypeDiscriminatorPropertyName = \"kind\")]\n[JsonDerivedType(typeof(CardPayment), \"card\")]\n[JsonDerivedType(typeof(BankTransfer), \"bank\")]\npublic abstract record PaymentMethod;\n\n// Safe XML parsing:\nvar xmlSettings = new XmlReaderSettings\n{\n    DtdProcessing = DtdProcessing.Prohibit,\n    XmlResolver = null,\n    MaxCharactersFromEntities = 1024,\n    MaxCharactersInDocument = 1_000_000\n};\nusing var reader = XmlReader.Create(stream, xmlSettings);"
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Use `System.Text.Json` with closed `[JsonDerivedType]` attributes for polymorphism.",
+          "Never set `TypeNameHandling` beyond `None` in `Newtonsoft.Json` on untrusted payloads.",
+          "Prohibit DTDs (`DtdProcessing.Prohibit`, `XmlResolver = null`) whenever parsing XML."
+        ],
+        "takeaway": "Only instantiate explicitly allowlisted types and disable external entity resolution in every XML parser."
+      }
+    }
+  ],
+  "relatedLessons": ["ssrf-prevention-in-dotnet-httpclient", "secure-file-uploads-and-downloads"],
+  "furtherReading": [
+    {
+      "title": "OWASP Deserialization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Why type-driven deserialization is dangerous and language-specific safe options."
+    }
+  ]
+}

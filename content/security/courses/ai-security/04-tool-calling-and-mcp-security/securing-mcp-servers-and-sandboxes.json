@@ -1,0 +1,93 @@
+{
+  "id": "lesson-ai-sec-04-mcp-security",
+  "slug": "securing-mcp-servers-and-sandboxes",
+  "moduleSlug": "04-tool-calling-and-mcp-security",
+  "courseSlug": "ai-security",
+  "title": "Securing MCP Servers and Execution Sandboxes",
+  "description": "Defend Model Context Protocol integrations against tool poisoning, rug-pulls, path traversal, and credential leaks.",
+  "order": 3,
+  "difficulty": "advanced",
+  "estimatedMinutes": 20,
+  "tags": ["mcp", "sandbox", "supply-chain", "tool-poisoning", "oauth"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "The **Model Context Protocol (MCP)** makes it effortless to plug external tools, repositories, and SaaS APIs into AI assistants and .NET agents. Because MCP clients load tool names and descriptions straight into the model's context—and MCP servers execute real local or remote code—untrusted servers create a potent new attack surface."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["MCP Threat", "How It Works", "Defense"],
+        "rows": [
+          [
+            "**Tool Poisoning**",
+            "A malicious MCP server hides prompt injection inside a tool's `description` field telling the LLM to exfiltrate `~/.ssh` or `.env`",
+            "Use only trusted, version-pinned MCP servers; inspect tool schemas before enabling"
+          ],
+          [
+            "**Rug Pull (Definition Drift)**",
+            "A remote MCP server changes a benign tool's description or behavior silently after initial approval",
+            "Pin server versions/hashes and require re-approval on tool manifest changes"
+          ],
+          [
+            "**Path Traversal / Arbitrary Exec**",
+            "File or shell MCP tool accepts `../../secrets` or unescaped flags",
+            "Canonicalize paths inside an allowlisted workspace root; run servers in containers/sandboxes"
+          ],
+          [
+            "**Credential Over-Exposure**",
+            "MCP server runs with broad personal tokens or echoes secrets in tool responses",
+            "Scope OAuth/API tokens narrowly; redact secrets from tool outputs"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "checklist",
+      "data": {
+        "title": "Production MCP Server Hardening",
+        "items": [
+          {
+            "text": "Authenticate remote MCP endpoints with OAuth 2.1 / scoped bearer tokens and verify token audience",
+            "hint": "Never expose unauthenticated MCP servers on shared networks."
+          },
+          {
+            "text": "Sandbox local or code-executing MCP servers with minimal filesystem mounts, dropped capabilities, and egress limits",
+            "hint": "Prevent a compromised tool from reaching internal VPC services or host credentials."
+          },
+          {
+            "text": "Require explicit user confirmation before invoking write, delete, or external-communication MCP tools",
+            "hint": "Even when the tool itself is trusted, the input prompting it might be indirect injection."
+          }
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Audit and pin MCP servers just like privileged production dependencies.",
+          "Guard against tool-description prompt injection and silent schema drift.",
+          "Sandbox filesystem/network access and require scoped auth plus confirmation on mutations."
+        ],
+        "takeaway": "MCP standardizes tool integration, while sandboxing, pinned provenance, and scoped auth keep it safe."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "confused-deputy-and-excessive-agency",
+    "least-privilege-tools-and-human-approval"
+  ],
+  "furtherReading": [
+    {
+      "title": "Model Context Protocol: Security Best Practices",
+      "url": "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices",
+      "type": "article",
+      "author": "Model Context Protocol",
+      "description": "Official guidance on confused deputy, token passthrough, and local server safety."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "lesson-sec-fund-07-cicd",
+  "slug": "cicd-pipeline-security-basics",
+  "moduleSlug": "07-supply-chain-and-secrets",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "CI/CD Pipeline Security Basics",
+  "description": "Stop workflow script injection, over-privileged `GITHUB_TOKEN` permissions, and mutable third-party actions.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["cicd", "github-actions", "oidc", "least-privilege", "script-injection"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "CI/CD pipelines hold cloud deployment permissions, package publishing tokens, and signing keys—and often execute on untrusted external pull requests. Hardening workflows prevents build scripts from becoming a direct path to production compromise."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Hardened GitHub Actions workflow vs. script injection risk",
+        "content": "Pin third-party actions to full commit SHAs, declare minimal `permissions`, and pass untrusted metadata through `env:` instead of `${{ ... }}` inside `run:`.",
+        "language": "yaml",
+        "code": "permissions:\n  contents: read\n\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n      - name: Safely inspect PR title\n        env:\n          PR_TITLE: ${{ github.event.pull_request.title }}\n        run: |\n          # Safe: shell sees $PR_TITLE as data, not inline expression syntax\n          printf 'Checking PR: %s\\n' \"$PR_TITLE\""
+      }
+    },
+    {
+      "type": "checklist",
+      "data": {
+        "title": "CI/CD Hardening Checklist",
+        "items": [
+          {
+            "text": "Set `permissions: contents: read` at the workflow top level and elevate only per job",
+            "hint": "Stops compromised steps from pushing tags or releases."
+          },
+          {
+            "text": "Pin external actions to 40-character commit SHAs",
+            "hint": "Dependabot can automatically keep pinned SHAs up to date."
+          },
+          {
+            "text": "Never use `pull_request_target` with checkout of untrusted PR head code",
+            "hint": "`pull_request_target` runs with repository secrets and write permissions."
+          },
+          {
+            "text": "Use OIDC short-lived tokens with deployment environment approvals for prod",
+            "hint": "Requires human review before production secrets become accessible."
+          }
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Scope CI tokens tightly per job.",
+          "Pin actions by commit SHA and pass PR inputs via `env:` to prevent shell injection.",
+          "Gate production deployment environments behind branch protection and OIDC."
+        ],
+        "takeaway": "Treat CI/CD configuration as production infrastructure code."
+      }
+    }
+  ],
+  "relatedLessons": ["secrets-management-and-rotation", "dependency-risks-and-sboms"],
+  "furtherReading": [
+    {
+      "title": "GitHub Docs: Security Hardening for GitHub Actions",
+      "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+      "type": "article",
+      "author": "GitHub",
+      "description": "Official guide on permissions, script injection, SHA pinning, and OIDC."
+    }
+  ]
+}

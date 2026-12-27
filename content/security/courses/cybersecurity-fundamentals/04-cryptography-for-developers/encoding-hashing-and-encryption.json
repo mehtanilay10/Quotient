@@ -1,0 +1,101 @@
+{
+  "id": "lesson-sec-fund-04-encoding-hashing-encryption",
+  "slug": "encoding-hashing-and-encryption",
+  "moduleSlug": "04-cryptography-for-developers",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Encoding, Hashing, and Encryption",
+  "description": "Stop confusing reversible data formatting, one-way fingerprints, and secret-key confidentiality.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedMinutes": 18,
+  "tags": ["encoding", "hashing", "encryption", "base64", "jwt"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "One of the most frequent security misconceptions in software engineering is treating **encoding** (like Base64) as secrecy, or using a **fast hash** (like SHA-256) where slow password hashing or encryption is required. Each primitive solves a completely different problem."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": [
+          "Technique",
+          "Reversible?",
+          "Uses a Secret Key?",
+          "Primary Goal",
+          "Common Examples"
+        ],
+        "rows": [
+          [
+            "**Encoding**",
+            "Yes (by anyone)",
+            "No",
+            "Represent bytes safely across text protocols",
+            "Base64, Base64Url, URL encoding, Hex"
+          ],
+          [
+            "**Fast Hashing**",
+            "No (one-way)",
+            "No",
+            "Fixed-length digest for checksums & content integrity",
+            "SHA-256, SHA-512, BLAKE3 (never for passwords)"
+          ],
+          [
+            "**Password Hashing**",
+            "No (one-way)",
+            "Salt (unique per user)",
+            "Deliberately slow offline brute-force resistance",
+            "Argon2id, bcrypt, PBKDF2"
+          ],
+          [
+            "**Encryption**",
+            "Yes (only with key)",
+            "Yes",
+            "Protect confidentiality (and integrity with AEAD)",
+            "AES-256-GCM, ChaCha20-Poly1305"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Demonstrating why Base64 provides zero secrecy",
+        "content": "Anyone can decode a Base64 string or a standard JWT payload in one line—only the signature at the end of a JWT prevents tampering.",
+        "language": "javascript",
+        "code": "// Encoding != Encryption\nconst tokenPayload = btoa(JSON.stringify({ userId: 42, role: \"admin\" }));\n// \"eyJ1c2VySWQiOjQyLCJyb2xlIjoiYWRtaW4ifQ==\"\n\n// Any client or proxy can decode it without any key:\nconsole.log(JSON.parse(atob(tokenPayload)));\n// { userId: 42, role: \"admin\" }"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "warning",
+        "title": "When SHA-256 IS appropriate vs. when it is dangerous",
+        "text": "Using SHA-256 to hash a high-entropy 256-bit API key or magic-link token in your database is great (guessing 256 random bits is infeasible). Using SHA-256 to hash a human password like `Summer2026!` is dangerous because GPUs test billions of passwords per second."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Encoding ensures transport compatibility and offers zero confidentiality.",
+          "Fast cryptographic hashes verify data integrity or store hashes of high-entropy random tokens.",
+          "Use authenticated encryption (AEAD) whenever authorized callers need to recover the original plaintext."
+        ],
+        "takeaway": "Choose your primitive by asking: format safety, tamper detection, password storage, or secret recovery?"
+      }
+    }
+  ],
+  "relatedLessons": ["password-hashing-and-salts", "symmetric-asymmetric-and-signatures"],
+  "furtherReading": [
+    {
+      "title": "OWASP Cryptographic Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Guidance on selecting algorithms, modes, and key management practices."
+    }
+  ]
+}

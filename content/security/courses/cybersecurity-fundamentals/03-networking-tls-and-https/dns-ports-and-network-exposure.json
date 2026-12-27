@@ -1,0 +1,107 @@
+{
+  "id": "lesson-sec-fund-03-network-exposure",
+  "slug": "dns-ports-and-network-exposure",
+  "moduleSlug": "03-networking-tls-and-https",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "DNS, Ports, and Network Exposure",
+  "description": "Shrink your external attack surface by securing DNS, closing unneeded ports, and isolating internal services.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedMinutes": 18,
+  "tags": ["dns", "ports", "firewalls", "networking", "vpc"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Automated scanners sweep the entire public IPv4 space in minutes looking for open database ports, unauthenticated Redis caches, exposed Prometheus metrics, and default admin panels. Understanding how DNS, ports, and private networks fit together keeps internal infrastructure unreachable from the internet."
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Layered Network Exposure"
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Layer / Service", "Public Internet?", "Recommended Control"],
+        "rows": [
+          [
+            "Reverse proxy / Load balancer",
+            "Yes (`443`, `80` redirect)",
+            "TLS termination, WAF/rate limits, strict host routing"
+          ],
+          [
+            "Application servers (API / Next.js)",
+            "Behind proxy or private subnet",
+            "Accept traffic only from load balancer security group"
+          ],
+          [
+            "Databases (PostgreSQL `5432`, SQL Server `1433`)",
+            "Never public",
+            "Private VPC subnet + TLS + IP/security-group allowlist"
+          ],
+          [
+            "Caches & Queues (Redis `6379`, RabbitMQ)",
+            "Never public",
+            "Private subnet + auth enabled + TLS"
+          ],
+          [
+            "Admin / SSH / Metrics endpoints",
+            "Never public",
+            "VPN, bastion host, or identity-aware proxy (IAP)"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "DNS Security Basics"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "items": [
+          "**Protect your DNS registrar with hardware MFA:** If an attacker hijacks DNS, they can redirect `api.yourdomain.com` and obtain valid TLS certificates.",
+          "**Set CAA (Certification Authority Authorization) records:** Restrict which Certificate Authorities are allowed to issue certificates for your domain.",
+          "**Clean up dangling CNAMEs (subdomain takeover):** If `docs.yourdomain.com` points to a deleted cloud app or storage bucket, someone else may claim that cloud resource and serve content under your domain."
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "danger",
+        "title": "Security by obscurity does not work",
+        "text": "Moving SSH from port `22` to `22222` or hiding an admin tool at `/secret-admin-9482` only slows casual curiosity—automated port scanners and path fuzzers probe all ports and common prefixes continuously."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Publicly expose only HTTPS (`443`) and an HTTP-to-HTTPS redirect (`80`).",
+          "Keep databases, Redis, internal metrics, and admin consoles inside private subnets.",
+          "Lock down DNS registrar accounts, add CAA records, and delete unused DNS records."
+        ],
+        "takeaway": "Every service blocked at the network layer is one less service that can suffer an unauthenticated exploit."
+      }
+    }
+  ],
+  "relatedLessons": ["how-tls-and-https-work", "certificates-hsts-and-mixed-content"],
+  "furtherReading": [
+    {
+      "title": "OWASP Infrastructure & Network Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/",
+      "type": "article",
+      "author": "OWASP",
+      "description": "OWASP Cheat Sheet Series covering transport and network hardening."
+    }
+  ]
+}

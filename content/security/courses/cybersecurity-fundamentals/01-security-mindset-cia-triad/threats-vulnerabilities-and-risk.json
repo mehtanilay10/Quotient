@@ -1,0 +1,126 @@
+{
+  "id": "lesson-sec-fund-01-threats-risk",
+  "slug": "threats-vulnerabilities-and-risk",
+  "moduleSlug": "01-security-mindset-cia-triad",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Threats, Vulnerabilities, and Risk",
+  "description": "Learn the vocabulary security teams use to separate theoretical scanner warnings from urgent production risks.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedMinutes": 20,
+  "tags": ["risk", "threat", "vulnerability", "triage", "cvss"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Every modern codebase accumulates security alerts—CVE warnings from dependency scanners, linting hints, and pentest findings. Because engineering time is finite and \"zero risk\" does not exist, security teams use four precise terms—**asset**, **vulnerability**, **threat**, and **risk**—to separate emergencies from background noise."
+      }
+    },
+    {
+      "type": "key-terms",
+      "data": {
+        "terms": [
+          {
+            "term": "Asset",
+            "definition": "Anything of value you need to protect: customer PII, credentials, payment endpoints, compute budgets, source code, or brand reputation."
+          },
+          {
+            "term": "Vulnerability",
+            "definition": "A weakness in design, code, or configuration that could be abused—such as a missing ownership check or an unvalidated redirect."
+          },
+          {
+            "term": "Threat",
+            "definition": "Any actor or event capable of exploiting a vulnerability, whether deliberate (credential stuffing, ransomware) or accidental (misconfigured storage)."
+          },
+          {
+            "term": "Risk",
+            "definition": "The likelihood that a threat exploits a vulnerability combined with the business impact if it succeeds."
+          }
+        ]
+      }
+    },
+    {
+      "type": "mermaid",
+      "data": {
+        "id": "sec-fund-risk-relationship",
+        "caption": "Risk emerges only where a credible threat meets an exposed vulnerability protecting a valuable asset.",
+        "definition": "flowchart LR\n  Threat[\"Threat Actor / Abuse\"] --> Vuln[\"Exposed Vulnerability\"]\n  Vuln --> Asset[\"Valuable Asset\"]\n  Asset --> Impact[\"Likelihood x Impact = Risk\"]"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Why Severity Scores (CVSS) Are Not Priority"
+      }
+    },
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "A library CVE might carry a **CVSS 9.8 Critical** score because it allows remote code execution in a PDF parser. Yet if your app only uses that package to generate static invoices from trusted templates in a local build script, the **likelihood** in production may be near zero. Conversely, a \"medium\" missing authorization check on a public API endpoint can be an immediate P0 breach risk."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Scenario", "Exposure / Reachability", "Impact", "Triage Action"],
+        "rows": [
+          [
+            "Missing ownership check on public `/api/invoices/{id}`",
+            "Public internet, trivial to automate",
+            "Critical (PII & financial leak)",
+            "Fix immediately (hotfix)"
+          ],
+          [
+            "Critical RCE CVE in a `devDependency` test runner",
+            "Never deployed to production; local tests only",
+            "Low in prod",
+            "Upgrade in routine dependency PR"
+          ],
+          [
+            "Admin login without MFA exposed publicly",
+            "Continuous automated password spraying",
+            "High (full system takeover)",
+            "Urgent mitigation (enable MFA / IP restrict)"
+          ],
+          [
+            "Verbose stack trace on internal-only diagnostics route",
+            "Private VPC only",
+            "Low–Medium",
+            "Clean up in current sprint"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "note",
+        "title": "Four ways to respond to a risk",
+        "text": "Once you assess a risk, you can **mitigate** it (patch the code or add a control), **eliminate** it (remove the unused feature), **transfer** it (use a managed payment processor like Stripe instead of storing cards), or **accept** it explicitly with documented sign-off when the cost of mitigation exceeds the impact."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Vulnerabilities are weaknesses; threats are forces that exploit them against assets.",
+          "Risk depends on real exposure and reachability, not just generic CVSS numbers.",
+          "Always document why low-priority findings are deferred or accepted."
+        ],
+        "takeaway": "Triage security issues by combining reachability, exploitability, and asset impact."
+      }
+    }
+  ],
+  "relatedLessons": ["cia-triad-and-security-goals", "defense-in-depth-and-least-privilege"],
+  "furtherReading": [
+    {
+      "title": "FIRST Common Vulnerability Scoring System (CVSS)",
+      "url": "https://www.first.org/cvss/",
+      "type": "article",
+      "author": "FIRST",
+      "description": "Specification explaining base, threat, and environmental vulnerability scoring."
+    }
+  ]
+}

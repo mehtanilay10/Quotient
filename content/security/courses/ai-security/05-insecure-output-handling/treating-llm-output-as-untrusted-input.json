@@ -1,0 +1,61 @@
+{
+  "id": "lesson-ai-sec-05-untrusted-output",
+  "slug": "treating-llm-output-as-untrusted-input",
+  "moduleSlug": "05-insecure-output-handling",
+  "courseSlug": "ai-security",
+  "title": "Treating LLM Output as Untrusted Input",
+  "description": "Why AI-generated responses belong in the exact same trust tier as raw user input across UI, DB, and backend code.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["output-handling", "trust-boundaries", "ai-security", "owasp-llm"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Engineers carefully sanitize text typed by users into web forms—yet routinely pipe responses from their LLM client straight into Markdown renderers, HTML email templates, SQL databases, or CLI commands. Because indirect prompt injection or model quirks can make an LLM emit arbitrary strings, **LLM output is untrusted input** (OWASP LLM05)."
+      }
+    },
+    {
+      "type": "mermaid",
+      "data": {
+        "id": "ai-sec-output-boundary",
+        "caption": "Every path leaving the LLM crosses a trust boundary and must be validated or escaped for its specific sink.",
+        "definition": "flowchart LR\n  LLM[\"Untrusted LLM Output\"] --> DOM[\"React UI: Auto-escape / Sanitize Markdown & URLs\"]\n  LLM --> SQL[\"Text-to-SQL: Read-only Role + AST Allowlist\"]\n  LLM --> JSON[\"Workflow Routing: Zod / Schema Validation\"]\n  LLM --> HTTP[\"Agent Fetch: SSRF IP & Redirect Guard\"]"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "warning",
+        "title": "Do not ask the LLM to \"sanitize itself\"",
+        "text": "Adding \"Do not output any JavaScript or SQL injection\" to a system prompt is ineffective. Perform escaping, sanitization, and schema validation deterministically in application code right at the consumption sink."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Every string returned by an LLM crosses an untrusted boundary.",
+          "Apply sink-specific defenses: DOM escaping/sanitization, parameterized/read-only DB access, and JSON schema parsing.",
+          "Never substitute prompt wording for deterministic output validation."
+        ],
+        "takeaway": "Treat LLM completions with the exact same suspicion as an unauthenticated HTTP request body."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "preventing-xss-sqli-and-ssrf-from-ai-output",
+    "structured-outputs-and-schema-validation"
+  ],
+  "furtherReading": [
+    {
+      "title": "OWASP LLM05: Improper Output Handling",
+      "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+      "type": "article",
+      "author": "OWASP",
+      "description": "How LLM outputs trigger downstream XSS, CSRF, SSRF, and injection."
+    }
+  ]
+}

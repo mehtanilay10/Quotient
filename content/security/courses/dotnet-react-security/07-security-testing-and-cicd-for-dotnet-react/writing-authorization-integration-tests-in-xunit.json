@@ -1,0 +1,62 @@
+{
+  "id": "lesson-dnr-sec-07-xunit-authz",
+  "slug": "writing-authorization-integration-tests-in-xunit",
+  "moduleSlug": "07-security-testing-and-cicd-for-dotnet-react",
+  "courseSlug": "dotnet-react-security",
+  "title": "Writing Authorization Integration Tests in xUnit",
+  "description": "Prove with `WebApplicationFactory` that every endpoint enforces 401, 403, CSRF, and cross-tenant isolation.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 22,
+  "tags": ["xunit", "integration-testing", "authorization", "asp.net core"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Unit testing a C# service class verifies business math, not whether someone accidentally deleted `.RequireAuthorization()` in `Program.cs` or forgot a tenant predicate. Using `WebApplicationFactory<Program>` in xUnit runs real HTTP routing, model binding, auth middleware, and EF Core queries in-memory—making security tests fast and realistic."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Negative authorization & cross-tenant IDOR tests in xUnit",
+        "content": "Every protected route should have automated tests covering unauthenticated (`401`), unauthorized role (`403`), and cross-tenant access (`404`/`403`).",
+        "language": "csharp",
+        "code": "public sealed class InvoiceAuthorizationTests(ApiWebAppFactory factory)\n    : IClassFixture<ApiWebAppFactory>\n{\n    [Fact]\n    public async Task GetInvoice_Unauthenticated_Returns401()\n    {\n        using var client = factory.CreateClient();\n        var res = await client.GetAsync(\"/api/invoices/11111111-1111-1111-1111-111111111111\");\n        Assert.Equal(HttpStatusCode.Unauthorized, res.StatusCode);\n    }\n\n    [Fact]\n    public async Task GetInvoice_OtherTenant_Returns404()\n    {\n        using var tenantAClient = factory.CreateClientWithUser(userId: \"user-a\", tenantId: \"tenant-a\", role: \"Member\");\n        var res = await tenantAClient.GetAsync($\"/api/invoices/{factory.TenantBInvoiceId}\");\n        Assert.Equal(HttpStatusCode.NotFound, res.StatusCode);\n    }\n\n    [Fact]\n    public async Task DeleteInvoice_NonAdminMember_Returns403()\n    {\n        using var memberClient = factory.CreateClientWithUser(userId: \"user-a\", tenantId: \"tenant-a\", role: \"Member\");\n        var res = await memberClient.DeleteAsync($\"/api/invoices/{factory.TenantAInvoiceId}\");\n        Assert.Equal(HttpStatusCode.Forbidden, res.StatusCode);\n    }\n}"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "Automate route coverage assertions too",
+        "text": "You can inspect `EndpointDataSource` in an integration test and assert that every route—except an explicit allowlist like `/health` and `/api/auth/*`—carries `IAuthorizeData` metadata, guaranteeing new endpoints fail closed in CI if someone forgets auth."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Test real HTTP middleware and routing via `WebApplicationFactory<Program>`.",
+          "Always include negative tests for `401`, `403`, and cross-tenant/IDOR `404` responses.",
+          "Consider an `EndpointDataSource` test that catches any new unauthenticated route automatically."
+        ],
+        "takeaway": "Automated negative authorization tests keep refactors from silently opening protected endpoints."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "auditing-nuget-and-npm-dependencies",
+    "automated-security-checks-in-pr-pipelines"
+  ],
+  "furtherReading": [
+    {
+      "title": "Integration Tests in ASP.NET Core",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests",
+      "type": "article",
+      "author": "Microsoft",
+      "description": "Using `WebApplicationFactory` and test authentication handlers."
+    }
+  ]
+}

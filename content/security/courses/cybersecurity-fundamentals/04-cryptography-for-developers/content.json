@@ -1,0 +1,23 @@
+{
+  "id": "module-sec-fund-04",
+  "slug": "04-cryptography-for-developers",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Cryptography for Developers",
+  "description": "Choose the right primitive for passwords, data at rest, and message authenticity.",
+  "longDescription": "Developers rarely need to invent cryptographic algorithms—in fact, they should not. What you do need is knowing the difference between encoding, hashing, encryption, and signatures, and how to call standard libraries safely.",
+  "order": 4,
+  "difficulty": "beginner",
+  "estimatedHours": 2,
+  "icon": "🔐",
+  "tags": ["cryptography", "hashing", "encryption", "signatures"],
+  "lessonSlugs": [
+    "encoding-hashing-and-encryption",
+    "password-hashing-and-salts",
+    "symmetric-asymmetric-and-signatures"
+  ],
+  "whatYouLearn": [
+    "Tell encoding, hashing, encryption, and HMAC/signatures apart",
+    "Explain why passwords require slow, salted hashing like Argon2id or bcrypt",
+    "Use authenticated encryption (AES-GCM) and digital signatures appropriately"
+  ]
+}

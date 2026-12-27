@@ -1,0 +1,73 @@
+{
+  "id": "lesson-sec-fund-08-alerting",
+  "slug": "detecting-anomalies-and-alerting",
+  "moduleSlug": "08-logging-monitoring-and-incident-basics",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Detecting Anomalies and Alerting",
+  "description": "Turn security telemetry into high-signal alerts for brute-force spikes, enumeration, and privilege changes.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["alerting", "detection", "monitoring", "telemetry"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Collecting gigabytes of logs does nothing if nobody notices an attack until weeks later. Effective security monitoring avoids alert fatigue by paging only on high-signal anomalies that rarely happen in normal usage."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Signal", "Possible Attack", "Suggested Response"],
+        "rows": [
+          [
+            "Sudden burst of `401` / failed logins across many emails from one IP range",
+            "Credential stuffing / password spraying",
+            "Engage rate limiting / WAF challenge; review affected accounts"
+          ],
+          [
+            "Single user hitting hundreds of sequential `403`/`404` IDs",
+            "IDOR / scraping enumeration",
+            "Throttle/suspend token; verify endpoint ownership checks"
+          ],
+          [
+            "Admin role granted, MFA disabled, or new OAuth app added",
+            "Account takeover / persistence",
+            "Notify user & security channel immediately with actor details"
+          ],
+          [
+            "Spike in outbound HTTP errors or AI token spend",
+            "SSRF probing or API key abuse / denial of wallet",
+            "Enforce quota circuit breaker; inspect trace IDs"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "note",
+        "title": "Ship logs off-host immediately",
+        "text": "Forward security logs to centralized, append-only storage outside the application container. If an attacker compromises a host, local log files are the first thing they tamper with or lose when containers restart."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Focus alerts on high-signal behaviors: auth bursts, sequential 403/404 probing, privilege changes, and cost spikes.",
+          "Forward audit logs to tamper-resistant centralized storage.",
+          "Attach a short runbook link to every alert so responders act quickly."
+        ],
+        "takeaway": "Five sharp, actionable alerts beat five hundred noisy warnings nobody reads."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "security-logging-without-leaking-secrets",
+    "incident-response-and-postmortems"
+  ],
+  "furtherReading": []
+}

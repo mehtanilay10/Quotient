@@ -1,0 +1,54 @@
+{
+  "id": "lesson-ai-sec-05-structured-outputs",
+  "slug": "structured-outputs-and-schema-validation",
+  "moduleSlug": "05-insecure-output-handling",
+  "courseSlug": "ai-security",
+  "title": "Structured Outputs and Schema Validation",
+  "description": "Combine provider JSON Schema constraints with Zod / .NET runtime validation before acting on model output.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["json-schema", "zod", "validation", "typescript", "structured-outputs"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Modern LLM APIs support **Structured Outputs** (constrained decoding against a JSON Schema) so the model always emits syntactically valid JSON matching your shape. However, valid JSON syntax still does **not** guarantee business safety: a prompt-injected model can still put a huge string, an unexpected URL, or an unauthorized target ID inside a valid JSON field."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Runtime Zod validation + business policy checks",
+        "content": "Parse model output with Zod, enforce tight enum/length limits, and verify business rules separately.",
+        "language": "typescript",
+        "code": "import { z } from \"zod\";\n\nconst TicketActionSchema = z.object({\n  category: z.enum([\"billing\", \"bug\", \"feature\"]),\n  priority: z.enum([\"low\", \"medium\", \"high\"]),\n  summary: z.string().trim().min(1).max(400),\n  // Never let the LLM emit arbitrary redirect URLs or role escalations\n});\n\nexport function parseTicketAction(rawJson: string) {\n  const parsed = JSON.parse(rawJson);\n  return TicketActionSchema.parse(parsed);\n}"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "Design schemas with tight enums instead of open strings",
+        "text": "Whenever a model picks a route, priority, or status, model it as a finite `enum` in both the LLM JSON schema and your Zod / C# validator so unexpected values are rejected cleanly."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Structured outputs guarantee JSON syntax, not safe semantics or authorization.",
+          "Always run Zod or C# DataAnnotations/FluentValidation on decoded LLM payloads.",
+          "Handle validation failures gracefully without crashing or exposing raw internal state."
+        ],
+        "takeaway": "Validate LLM JSON at runtime exactly like an untrusted external webhook payload."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "treating-llm-output-as-untrusted-input",
+    "preventing-xss-sqli-and-ssrf-from-ai-output"
+  ],
+  "furtherReading": []
+}

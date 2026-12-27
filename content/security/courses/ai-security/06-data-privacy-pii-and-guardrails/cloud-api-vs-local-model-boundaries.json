@@ -1,0 +1,74 @@
+{
+  "id": "lesson-ai-sec-06-cloud-vs-local",
+  "slug": "cloud-api-vs-local-model-boundaries",
+  "moduleSlug": "06-data-privacy-pii-and-guardrails",
+  "courseSlug": "ai-security",
+  "title": "Cloud APIs vs. Local and VPC Model Boundaries",
+  "description": "Evaluate data retention, non-training commitments, cloud VPC endpoints, and self-hosted weights for sensitive data.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 16,
+  "tags": ["privacy", "compliance", "local-ai", "cloud", "vpc"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Not every AI integration has the same data-handling posture. Pasting proprietary source code into a free consumer web chatbot may allow provider review or model training, whereas commercial APIs, private cloud VPC endpoints, and self-hosted models offer progressively stronger data boundaries."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Hosting Tier", "Data Retention & Training", "Network Boundary", "Best Fit"],
+        "rows": [
+          [
+            "**Consumer Chat Plans**",
+            "Often retained and used for training unless explicitly opted out",
+            "Public vendor web UI",
+            "Never for confidential company or customer data"
+          ],
+          [
+            "**Commercial API + Zero Retention / DPA**",
+            "Not used for model training; short or zero abuse-monitoring retention under enterprise agreements",
+            "Encrypted public API",
+            "Most SaaS products needing frontier model quality"
+          ],
+          [
+            "**Cloud VPC / Managed Endpoint (Azure OpenAI, Bedrock, Vertex)**",
+            "Data stays within contracted cloud region & IAM/PrivateLink boundary",
+            "Private VPC peering / PrivateLink",
+            "Regulated industries (SOC 2, HIPAA, EU data residency)"
+          ],
+          [
+            "**Self-Hosted Weights (vLLM, TGI, Ollama in private VPC)**",
+            "Zero external data egress; full control of logs & weights",
+            "Entirely inside your network",
+            "Air-gapped systems, strict IP sensitivity, high-volume batch classification"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "note",
+        "title": "Self-hosted does not automatically mean secure",
+        "text": "Running local weights eliminates third-party vendor egress, but you still own prompt injection, RAG ACLs, container patching, GPU exhaustion, and model weight provenance (prefer verified `safetensors` over untrusted pickle checkpoints)."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Keep confidential data out of consumer AI accounts.",
+          "Verify enterprise DPAs, regional residency, and zero-data-retention options before shipping to production.",
+          "When hosting open-weights models internally, load `safetensors` rather than arbitrary pickle files and enforce the same AppSec controls."
+        ],
+        "takeaway": "Align model hosting boundaries to your highest data classification—and remember local hosting still needs full AppSec."
+      }
+    }
+  ],
+  "relatedLessons": ["pii-redaction-and-prompt-logging", "denial-of-wallet-and-token-quotas"],
+  "furtherReading": []
+}

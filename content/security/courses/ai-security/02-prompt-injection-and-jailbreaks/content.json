@@ -1,0 +1,23 @@
+{
+  "id": "module-ai-sec-02",
+  "slug": "02-prompt-injection-and-jailbreaks",
+  "courseSlug": "ai-security",
+  "title": "Prompt Injection and Jailbreaks",
+  "description": "Distinguish direct and indirect prompt injection, protect system prompts, and avoid brittle regex filters.",
+  "longDescription": "Prompt injection is the signature vulnerability of LLM systems. Learn the critical difference between direct user jailbreaks and indirect prompt injection hidden inside documents or web pages, why system prompts are not secrets, and why naive blocklists fail.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedHours": 2,
+  "icon": "🎭",
+  "tags": ["prompt-injection", "jailbreaks", "system-prompt"],
+  "lessonSlugs": [
+    "direct-vs-indirect-prompt-injection",
+    "system-prompt-leakage-and-secrets",
+    "why-prompt-filters-alone-fail"
+  ],
+  "whatYouLearn": [
+    "Tell direct prompt injection apart from indirect prompt injection in third-party data",
+    "Understand why secrets and authorization logic must never live in system prompts",
+    "Explain why keyword filters and LLM-as-a-judge checks are layered helpers, not guarantees"
+  ]
+}

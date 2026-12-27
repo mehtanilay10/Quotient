@@ -1,0 +1,71 @@
+{
+  "id": "lesson-sec-fund-08-incident-response",
+  "slug": "incident-response-and-postmortems",
+  "moduleSlug": "08-logging-monitoring-and-incident-basics",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Incident Response and Postmortems",
+  "description": "Follow a structured playbook to contain breaches, preserve evidence, rotate credentials, and prevent recurrence.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["incident-response", "postmortem", "containment", "rotation"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "During a real security incident—a leaked API key, a suspicious admin login, or an exploited endpoint—improvising under stress leads to costly mistakes like killing a compromised container before saving logs, or rotating a signing secret without invalidating active sessions."
+      }
+    },
+    {
+      "type": "numbered-list",
+      "data": {
+        "title": "The Five-Step Incident Response Loop",
+        "items": [
+          "**Prepare & Triage:** Keep an up-to-date contact list, key-rotation runbooks, and feature kill-switches ready. Confirm scope and assign an incident lead.",
+          "**Contain & Preserve Evidence:** Stop ongoing harm first (disable leaked key, block offending token/IP, toggle feature flag), while snapshotting logs and memory before destroying affected instances.",
+          "**Eradicate:** Patch the underlying vulnerability, verify no unauthorized users/keys/webhooks were added for persistence, and invalidate active sessions.",
+          "**Recover:** Redeploy clean artifacts from trusted CI builds and monitor error/auth metrics closely.",
+          "**Blameless Postmortem:** Document the timeline, root cause, detection latency, and systemic fixes (tests, linters, safer defaults) so the entire class of bug is prevented."
+        ]
+      }
+    },
+    {
+      "type": "exercise",
+      "data": {
+        "title": "Run a 15-Minute Tabletop Drill",
+        "description": "Walk through a simulated credential leak with your team before a real one occurs.",
+        "steps": [
+          "Pick one critical secret (e.g., `DATABASE_URL`, `AUTH_SECRET`, or your LLM API key).",
+          "Trace where it is stored, how fast you can rotate it without downtime, and who has access to rotate it.",
+          "Check what existing sessions or webhooks break when it rotates—and document the exact commands in a runbook."
+        ],
+        "expectedOutcome": "A verified, tested rotation runbook instead of guesswork during an outage."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Contain active abuse while preserving forensic logs before tearing down hosts.",
+          "Check for persistence (rogue admin accounts, OAuth grants, API keys) before declaring recovery.",
+          "Turn every incident into automated guardrails via a blameless postmortem."
+        ],
+        "takeaway": "Rehearse key rotation and containment drills while things are calm."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "security-logging-without-leaking-secrets",
+    "detecting-anomalies-and-alerting"
+  ],
+  "furtherReading": [
+    {
+      "title": "NIST Computer Security Incident Handling Guide (SP 800-61)",
+      "url": "https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final",
+      "type": "article",
+      "author": "NIST",
+      "description": "Standard reference for preparation, detection, containment, eradication, and post-incident review."
+    }
+  ]
+}

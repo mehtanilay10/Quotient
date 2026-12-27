@@ -1,0 +1,84 @@
+{
+  "id": "lesson-dnr-sec-04-jsx-sinks",
+  "slug": "jsx-escaping-and-dangerouslysetinnerhtml",
+  "moduleSlug": "04-react-xss-and-dom-security",
+  "courseSlug": "dotnet-react-security",
+  "title": "JSX Escaping and Dangerous DOM Sinks",
+  "description": "See exactly what React escapes by default and how `href` URIs, refs, JSON hydration, and prop spreading still create XSS.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "tags": ["react", "xss", "jsx", "dom", "hydration"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "React gives teams strong baseline XSS protection: interpolating `{userInput}` inside JSX text or standard attributes creates text nodes rather than HTML markup. However, React cannot save you when user input flows into HTML sinks, executable URL schemes, imperative DOM refs, or SSR `<script>` serialization."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["React Pattern", "Auto-Escaped?", "How XSS Still Happens"],
+        "rows": [
+          ["`<div>{comment}</div>`", "Yes", "Safe—rendered as plain text"],
+          ["`dangerouslySetInnerHTML={{ __html: bio }}`", "No", "Direct HTML/script injection"],
+          [
+            "`<a href={website}>Site</a>`",
+            "No",
+            "Attacker submits `javascript:fetch(...)`; clicking executes JS"
+          ],
+          [
+            "`divRef.current.innerHTML = val`",
+            "No",
+            "Imperative DOM API bypasses React completely"
+          ],
+          [
+            "`<Card {...untrustedJson} />`",
+            "No",
+            "Payload containing `dangerouslySetInnerHTML` overrides props"
+          ],
+          [
+            "`<script>window.__STATE__ = ${JSON.stringify(data)}</script>`",
+            "No",
+            "String `\"</script><script>alert(1)</script>\"` breaks out of `<script>` tag"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Safe SSR JSON embedding and safe prop destructuring",
+        "content": "Never spread raw untrusted objects into JSX, and escape `<` when embedding JSON inside inline SSR `<script>` blocks.",
+        "language": "tsx",
+        "code": "// VULNERABLE: spreads any unexpected keys from API/query\n// return <ProfileCard {...apiPayload} />;\n\n// SAFE: pick explicit props\nexport function ProfileCard({ name, role }: { name: string; role: string }) {\n  return (\n    <div>\n      <h3>{name}</h3>\n      <span>{role}</span>\n    </div>\n  );\n}\n\n// SAFE inline SSR JSON serialization: escape '<' so '</script>' cannot close the tag\nconst safeJson = JSON.stringify(initialState).replace(/</g, \"\\\\u003c\");"
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "JSX auto-escapes text nodes, not HTML sinks, URL attributes, or `ref.current.innerHTML`.",
+          "Never spread unvalidated objects onto JSX components (`{...obj}`).",
+          "Escape `<` as `\\u003c` whenever embedding JSON inside inline `<script>` tags."
+        ],
+        "takeaway": "Audit every `dangerouslySetInnerHTML`, `href`, `innerHTML`, and object spread in your React codebase."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "sanitizing-html-markdown-and-urls",
+    "subresource-integrity-and-third-party-scripts"
+  ],
+  "furtherReading": [
+    {
+      "title": "OWASP Cross-Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Context-aware escaping rules for HTML, attributes, URLs, and JavaScript."
+    }
+  ]
+}

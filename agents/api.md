@@ -39,8 +39,11 @@ make an authenticated GET before its first mutation.
 
 ### Rate limits
 
-Limits are per client IP and per route, using an in-memory sliding window. They
-are per server instance, not a global quota. Exceeding a limit returns:
+Limits use sliding windows in `lib/rateLimit.ts`. When `UPSTASH_REDIS_REST_URL`
+and `UPSTASH_REDIS_REST_TOKEN` are configured, limits are tracked globally in
+Upstash Redis (sorted-set sliding window) across serverless instances; otherwise
+they fall back to an in-memory map per server instance for local development.
+Exceeding a limit returns:
 
 ```http
 HTTP/1.1 429 Too Many Requests
@@ -80,30 +83,30 @@ list. Common codes and statuses:
 
 ## 2. Endpoint summary
 
-| Method         | Path                        | Auth            | Handler limit                                     |
-| -------------- | --------------------------- | --------------- | ------------------------------------------------- |
-| `GET` / `POST` | `/api/auth/[...nextauth]`   | Public          | 5 magic links / 5 min per IP; 3 / 5 min per email |
-| `GET`          | `/api/search?q=`            | Public          | 20 / min                                          |
-| `GET`          | `/api/progress`             | Required        | pre-auth only                                     |
-| `POST`         | `/api/progress`             | Required + CSRF | 30 / min                                          |
-| `DELETE`       | `/api/progress`             | Required + CSRF | 10 / min                                          |
-| `GET`          | `/api/bookmarks`            | Required        | pre-auth only                                     |
-| `POST`         | `/api/bookmarks`            | Required + CSRF | 30 / min                                          |
-| `DELETE`       | `/api/bookmarks`            | Required + CSRF | 10 / min                                          |
-| `GET`          | `/api/last-path`            | Required        | pre-auth only                                     |
-| `POST`         | `/api/last-path`            | Required + CSRF | 30 / min                                          |
-| `GET`          | `/api/user/theme`           | Required        | pre-auth only                                     |
-| `POST`         | `/api/user/theme`           | Required + CSRF | 10 / min                                          |
-| `GET`          | `/api/user/preferences`     | Required        | pre-auth only                                     |
-| `POST`         | `/api/user/preferences`     | Required + CSRF | 30 / min                                          |
-| `GET`          | `/api/user/notes`           | Required        | pre-auth only                                     |
-| `POST`         | `/api/user/notes`           | Required + CSRF | 30 / min                                          |
-| `DELETE`       | `/api/user/notes`           | Required + CSRF | 10 / min                                          |
-| `GET`          | `/api/user/offline-queue`   | Required        | pre-auth only                                     |
-| `POST`         | `/api/user/offline-queue`   | Required + CSRF | 20 / min                                          |
-| `DELETE`       | `/api/user/offline-queue`   | Required + CSRF | 10 / min                                          |
-| `GET`          | `/api/user/account-summary` | Required        | pre-auth only                                     |
-| `DELETE`       | `/api/user/account-reset`   | Required + CSRF | 5 / min                                           |
+| Method         | Path                        | Auth            | Handler limit                                             |
+| -------------- | --------------------------- | --------------- | --------------------------------------------------------- |
+| `GET` / `POST` | `/api/auth/[...nextauth]`   | Public          | 100 / 5 min global; 5 / 5 min per IP; 3 / 5 min per email |
+| `GET`          | `/api/search?q=`            | Public          | 20 / min                                                  |
+| `GET`          | `/api/progress`             | Required        | pre-auth only                                             |
+| `POST`         | `/api/progress`             | Required + CSRF | 30 / min                                                  |
+| `DELETE`       | `/api/progress`             | Required + CSRF | 10 / min                                                  |
+| `GET`          | `/api/bookmarks`            | Required        | pre-auth only                                             |
+| `POST`         | `/api/bookmarks`            | Required + CSRF | 30 / min                                                  |
+| `DELETE`       | `/api/bookmarks`            | Required + CSRF | 10 / min                                                  |
+| `GET`          | `/api/last-path`            | Required        | pre-auth only                                             |
+| `POST`         | `/api/last-path`            | Required + CSRF | 30 / min                                                  |
+| `GET`          | `/api/user/theme`           | Required        | pre-auth only                                             |
+| `POST`         | `/api/user/theme`           | Required + CSRF | 10 / min                                                  |
+| `GET`          | `/api/user/preferences`     | Required        | pre-auth only                                             |
+| `POST`         | `/api/user/preferences`     | Required + CSRF | 30 / min                                                  |
+| `GET`          | `/api/user/notes`           | Required        | pre-auth only                                             |
+| `POST`         | `/api/user/notes`           | Required + CSRF | 30 / min                                                  |
+| `DELETE`       | `/api/user/notes`           | Required + CSRF | 10 / min                                                  |
+| `GET`          | `/api/user/offline-queue`   | Required        | pre-auth only                                             |
+| `POST`         | `/api/user/offline-queue`   | Required + CSRF | 20 / min                                                  |
+| `DELETE`       | `/api/user/offline-queue`   | Required + CSRF | 10 / min                                                  |
+| `GET`          | `/api/user/account-summary` | Required        | pre-auth only                                             |
+| `DELETE`       | `/api/user/account-reset`   | Required + CSRF | 5 / min                                                   |
 
 All limits are in addition to the 60-request/minute pre-auth throttle.
 
@@ -118,17 +121,20 @@ callbacks, session, CSRF, and sign-out all live here. The app does not
 reimplement them.
 
 The `POST` handler is wrapped only to throttle `/signin/email` before Auth.js
-creates a token. On a limit, it returns `429` with a JSON body shaped for
-`signIn(..., { redirect: false })`:
+creates a token. On a limit, it returns `429` with `Retry-After` and a JSON
+body shaped for `signIn(..., { redirect: false })`:
 
 ```json
 {
-  "url": "http://localhost:3000/login/error?error=RateLimited"
+  "url": "http://localhost:3000/login/error?error=RateLimited",
+  "reason": "ip"
 }
 ```
 
-A magic-link request is limited to **5 per 5 minutes per IP** and **3 per 5
-minutes per email**. Email comparison is case-insensitive.
+A magic-link request enforces a three-tier limit (`lib/magicLinkRateLimit.ts`):
+**100 per 5 minutes globally**, **5 per 5 minutes per IP**, and **3 per 5
+minutes per email** (`reason` is `"global"`, `"ip"`, or `"email"`). Email
+comparison is case-insensitive.
 
 The email itself is sent by `lib/magicLink.ts` through Resend’s HTTP API. The
 link lifetime comes from `MAGIC_LINK_EXPIRY_MINUTES` (default 15, capped at 60).

@@ -1,0 +1,20 @@
+{
+  "id": "course-ai-security",
+  "slug": "ai-security",
+  "title": "AI & LLM Security",
+  "subtitle": "Defend RAG pipelines, tool-calling agents, and MCP integrations against prompt injection and data leaks",
+  "description": "Learn how to secure AI-powered applications in production. Covers the OWASP Top 10 for LLM Applications, direct and indirect prompt injection, RAG document access control and poisoning, tool-calling and MCP sandboxing, untrusted output handling, PII redaction, token quotas, and adversarial security evals.",
+  "icon": "🤖",
+  "color": "warning",
+  "order": 108,
+  "category": "security",
+  "moduleSlugs": [
+    "01-owasp-llm-top-10",
+    "02-prompt-injection-and-jailbreaks",
+    "03-rag-security-and-tenant-isolation",
+    "04-tool-calling-and-mcp-security",
+    "05-insecure-output-handling",
+    "06-data-privacy-pii-and-guardrails",
+    "07-red-teaming-and-security-evals"
+  ]
+}

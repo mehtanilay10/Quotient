@@ -1,0 +1,23 @@
+{
+  "id": "module-ai-sec-01",
+  "slug": "01-owasp-llm-top-10",
+  "courseSlug": "ai-security",
+  "title": "OWASP LLM Top 10 & AI Attack Surface",
+  "description": "Understand why LLMs blur the boundary between code and data, creating new failure modes.",
+  "longDescription": "Traditional security separates executable instructions from user data. Large language models process instructions and untrusted context in the exact same token stream. This module maps the OWASP Top 10 for LLM Applications and shows how to reason about AI trust boundaries.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedHours": 2,
+  "icon": "🧠",
+  "tags": ["ai-security", "owasp-llm", "trust-boundaries"],
+  "lessonSlugs": [
+    "why-ai-apps-have-a-new-attack-surface",
+    "owasp-llm-top-10-overview",
+    "data-vs-instruction-boundaries"
+  ],
+  "whatYouLearn": [
+    "Explain why natural-language token streams break traditional input sanitization",
+    "Navigate the OWASP Top 10 for LLM Applications",
+    "Map trust boundaries across prompts, RAG stores, tools, and output renderers"
+  ]
+}

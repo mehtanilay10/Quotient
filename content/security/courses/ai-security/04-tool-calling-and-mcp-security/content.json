@@ -1,0 +1,23 @@
+{
+  "id": "module-ai-sec-04",
+  "slug": "04-tool-calling-and-mcp-security",
+  "courseSlug": "ai-security",
+  "title": "Tool Calling, Agents, and MCP Security",
+  "description": "Prevent confused-deputy attacks and excessive agency when AI models invoke backend tools and MCP servers.",
+  "longDescription": "Tool calling and the Model Context Protocol (MCP) turn chatbots into autonomous actors. This module explains the confused-deputy problem, how to scope tools with least privilege and human confirmation, and how to sandbox MCP servers safely.",
+  "order": 4,
+  "difficulty": "advanced",
+  "estimatedHours": 2,
+  "icon": "🔧",
+  "tags": ["tool-calling", "mcp", "agents", "least-privilege"],
+  "lessonSlugs": [
+    "confused-deputy-and-excessive-agency",
+    "least-privilege-tools-and-human-approval",
+    "securing-mcp-servers-and-sandboxes"
+  ],
+  "whatYouLearn": [
+    "Recognize confused-deputy exploits in AI agents",
+    "Design least-privilege tools and human-in-the-loop gates for destructive actions",
+    "Harden MCP servers against credential leakage, tool poisoning, and arbitrary execution"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "lesson-dnr-sec-02-tenant-filters",
+  "slug": "tenant-isolation-with-global-query-filters",
+  "moduleSlug": "02-ef-core-and-sql-injection-safety",
+  "courseSlug": "dotnet-react-security",
+  "title": "Tenant Isolation with EF Core Global Query Filters",
+  "description": "Enforce automatic per-tenant filtering on DbContext—and avoid background-job, caching, and Raw SQL traps.",
+  "order": 3,
+  "difficulty": "advanced",
+  "estimatedMinutes": 22,
+  "tags": ["multi-tenancy", "ef-core", "idor", "query-filters", "rls"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "In multi-tenant SaaS applications, every query on tenant-owned tables (`Invoices`, `Projects`, `Documents`) must filter by `TenantId`. Relying on every developer remembering `.Where(x => x.TenantId == tenantId)` across 80 endpoints eventually leads to a cross-tenant data leak. **EF Core Global Query Filters** attach that predicate automatically to every LINQ query."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Fail-closed scoped ITenantContext + HasQueryFilter",
+        "content": "Bind the filter expression to a property on `AppDbContext` itself (not a captured local variable inside `OnModelCreating`) so EF Core evaluates the active request's `TenantId` per query without rebuilding the model.",
+        "language": "csharp",
+        "code": "public interface ITenantContext\n{\n    Guid? TenantId { get; }\n}\n\npublic sealed class AppDbContext(\n    DbContextOptions<AppDbContext> options,\n    ITenantContext tenantContext) : DbContext(options)\n{\n    private Guid? CurrentTenantId => tenantContext.TenantId;\n\n    public DbSet<Invoice> Invoices => Set<Invoice>();\n\n    protected override void OnModelCreating(ModelBuilder modelBuilder)\n    {\n        // Fail closed: if CurrentTenantId is null, zero rows are returned\n        modelBuilder.Entity<Invoice>()\n            .HasQueryFilter(i => CurrentTenantId != null && i.TenantId == CurrentTenantId);\n    }\n}"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Four Edge Cases Every Team Must Handle"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "items": [
+          "**Raw SQL & `ExecuteUpdate`/`ExecuteDelete`:** Verify behavior carefully—raw SQL (`FromSql`) does not automatically inject your `HasQueryFilter` predicate into custom SQL text.",
+          "**Background workers & Hangfire/Quartz jobs:** Outside an HTTP request, `ITenantContext.TenantId` is `null`. Jobs must explicitly establish a tenant scope per message rather than running with `.IgnoreQueryFilters()` globally.",
+          "**`SaveChangesAsync` write protection:** Query filters guard reads; also stamp and verify `entity.TenantId == CurrentTenantId` inside `SaveChangesAsync` so nobody can insert a row into another tenant.",
+          "**Defense in depth with PostgreSQL RLS:** For high-sensitivity SaaS, pair EF Core filters with PostgreSQL Row-Level Security (`SET LOCAL app.tenant_id = ...`) on the DB connection."
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Use an instance property on `DbContext` inside `HasQueryFilter` so EF Core caches the model safely while scoping per request.",
+          "Fail closed when `CurrentTenantId` is null, and enforce `TenantId` on writes in `SaveChangesAsync` too.",
+          "Audit `.IgnoreQueryFilters()` and raw SQL calls in PR reviews."
+        ],
+        "takeaway": "Combine DbContext query filters with write-side tenant stamping (and optionally DB Row-Level Security) for airtight multi-tenancy."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "parameterized-queries-and-fromsql-pitfalls",
+    "over-posting-and-dto-boundaries"
+  ],
+  "furtherReading": [
+    {
+      "title": "EF Core Global Query Filters",
+      "url": "https://learn.microsoft.com/en-us/ef/core/querying/filters",
+      "type": "article",
+      "author": "Microsoft",
+      "description": "Official documentation on multi-tenancy and soft-delete query filters."
+    }
+  ]
+}

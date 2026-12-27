@@ -1,0 +1,98 @@
+{
+  "id": "lesson-sec-fund-05-misconfig-ssrf",
+  "slug": "security-misconfiguration-and-ssrf",
+  "moduleSlug": "05-owasp-top-10-overview",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Security Misconfiguration and SSRF",
+  "description": "Harden production defaults and stop attackers from abusing server-side URL fetches to probe internal networks.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 22,
+  "tags": ["misconfiguration", "ssrf", "cloud", "metadata", "defaults"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Even flawlessly written business logic fails if production ships with developer debug pages turned on, wide-open CORS/storage permissions, or an image-proxy endpoint that lets attackers reach internal cloud metadata APIs."
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "High-Impact Misconfigurations"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "items": [
+          "**Developer error pages or Swagger left public in production:** Reveals stack traces, internal SQL queries, route surfaces, and package versions.",
+          "**Public cloud storage buckets or unauthenticated admin dashboards:** Regularly audit bucket ACLs and ensure internal tools require authentication.",
+          "**Overly permissive CORS or missing security headers:** Combining `AllowAnyOrigin` with `AllowCredentials` (or reflecting arbitrary `Origin` headers) lets malicious websites read authenticated API data."
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "How Server-Side Request Forgery (SSRF) Works"
+      }
+    },
+    {
+      "type": "mermaid",
+      "data": {
+        "id": "sec-fund-ssrf-flow",
+        "caption": "In SSRF, an attacker abuses a URL-fetching feature to make the backend query internal services it normally shields.",
+        "definition": "flowchart LR\n  Attacker[\"Attacker: url=http://169.254.169.254/...\"] --> Server[\"Your Backend Preview Service\"]\n  Server -->|\"Allowed inside VPC!\"| Meta[\"Cloud Metadata / Internal Admin\"]\n  Meta -->|\"IAM Credentials / Secrets\"| Server\n  Server -->|\"Leaked in preview/error\"| Attacker"
+      }
+    },
+    {
+      "type": "checklist",
+      "data": {
+        "title": "SSRF Defense-in-Depth Checklist",
+        "items": [
+          {
+            "text": "Use an explicit domain allowlist wherever only known partners are valid",
+            "hint": "For example, only allow `hooks.slack.com` or `api.github.com`."
+          },
+          {
+            "text": "Restrict scheme (`https:` only) and ports (`443`), and reject loopback/private/link-local IPs (`127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`, `::1`, `fc00::/7`)",
+            "hint": "Check the resolved IP at socket connect time so DNS rebinding cannot bypass checks."
+          },
+          {
+            "text": "Disable automatic HTTP redirects (`AllowAutoRedirect = false`) or re-validate every redirect target",
+            "hint": "Otherwise `https://evil.com` can return `302 Location: http://169.254.169.254/`."
+          },
+          {
+            "text": "Require IMDSv2 on cloud VMs and run URL-fetchers in an egress-restricted network",
+            "hint": "Network egress policies contain blast radius even if app validation misses an edge case."
+          }
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Lock down production configs: hide stack traces, restrict internal docs/dashboards, and verify storage permissions.",
+          "Any server-side HTTP fetch controlled by user input is a potential SSRF vector.",
+          "Validate schemes, resolved IPs, and redirects—and enforce IMDSv2 + egress controls in cloud environments."
+        ],
+        "takeaway": "Never let external users steer your backend's outbound network requests unchecked."
+      }
+    }
+  ],
+  "relatedLessons": ["broken-access-control-and-idor", "injection-and-untrusted-input"],
+  "furtherReading": [
+    {
+      "title": "OWASP Server-Side Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Deep guide on IP validation, redirect handling, and network isolation for SSRF."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "lesson-dnr-sec-01-headers",
+  "slug": "security-headers-csp-and-hsts",
+  "moduleSlug": "01-aspnet-core-hardening",
+  "courseSlug": "dotnet-react-security",
+  "title": "Security Headers, CSP, and HSTS in ASP.NET Core",
+  "description": "Configure defense-in-depth HTTP response headers including Content Security Policy nonces, HSTS, and frame protections.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 22,
+  "tags": ["csp", "hsts", "headers", "asp.net core", "clickjacking"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Even when your React frontend and ASP.NET Core API validate every input, **HTTP security headers** act as an essential browser-enforced safety net. If an XSS flaw slips into a dependency or a third-party page tries to frame your app inside an invisible `<iframe>`, response headers tell the browser to refuse execution or framing."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Header", "Protection", "Recommended Value"],
+        "rows": [
+          [
+            "`Strict-Transport-Security`",
+            "Forces HTTPS and stops protocol downgrades",
+            "`max-age=63072000; includeSubDomains; preload`"
+          ],
+          ["`X-Content-Type-Options`", "Stops MIME-sniffing text/uploads into JS", "`nosniff`"],
+          [
+            "`Content-Security-Policy`",
+            "Restricts scripts, frames, forms, and fetch origins",
+            "`default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'`"
+          ],
+          [
+            "`X-Frame-Options`",
+            "Legacy clickjacking guard alongside CSP `frame-ancestors`",
+            "`DENY` (or `SAMEORIGIN`)"
+          ],
+          [
+            "`Referrer-Policy`",
+            "Prevents sensitive paths/query params leaking to third parties",
+            "`strict-origin-when-cross-origin`"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "ASP.NET Core security-headers middleware",
+        "content": "Register headers early in `Program.cs` (using `OnStarting` ensures headers are still applied cleanly even when downstream endpoints handle responses).",
+        "language": "csharp",
+        "code": "if (!app.Environment.IsDevelopment())\n{\n    app.UseHsts();\n}\n\napp.Use(async (context, next) =>\n{\n    context.Response.OnStarting(() =>\n    {\n        var headers = context.Response.Headers;\n        headers[\"X-Content-Type-Options\"] = \"nosniff\";\n        headers[\"X-Frame-Options\"] = \"DENY\";\n        headers[\"Referrer-Policy\"] = \"strict-origin-when-cross-origin\";\n        headers[\"Permissions-Policy\"] = \"camera=(), microphone=(), geolocation=()\";\n\n        // For pure JSON APIs, an ultra-strict CSP stops accidental HTML rendering\n        headers[\"Content-Security-Policy\"] =\n            \"default-src 'none'; frame-ancestors 'none'; base-uri 'none'\";\n        return Task.CompletedTask;\n    });\n\n    await next();\n});"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "Roll out strict CSP with Report-Only mode first",
+        "text": "On HTML/React origins that load fonts, analytics, or styles, start with `Content-Security-Policy-Report-Only` and a `report-to` endpoint so you discover legitimate resources before blocking users."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Always set `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `frame-ancestors 'none'`.",
+          "Pure JSON APIs can enforce `default-src 'none'` because they never intentionally execute scripts.",
+          "Stage React/HTML CSP changes with `Report-Only` before enforcing."
+        ],
+        "takeaway": "Middleware-level security headers give every route in your ASP.NET Core app consistent browser protections."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "request-limits-validation-and-error-handling",
+    "aspnet-core-data-protection-api"
+  ],
+  "furtherReading": [
+    {
+      "title": "MDN: Content Security Policy (CSP)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
+      "type": "article",
+      "author": "MDN Web Docs",
+      "description": "Directives, nonces, hashes, and reporting configuration for CSP."
+    }
+  ]
+}

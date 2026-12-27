@@ -34,8 +34,9 @@ Pass lesson metadata, not full lessons. Use `toLessonNavItem()` and
 - New dynamic content routes need `generateStaticParams()`.
 - Add public routes to `app/sitemap.ts`. Keep login-gated `/user/*` pages out of
   the sitemap.
-- Update `app/robots.ts` when a route should be crawl-restricted.
+- Update `app/robots.ts` when crawl rules change (currently `disallow: "/"` while private, paired with `robots` metadata in `app/layout.tsx`).
 - Build metadata with the helpers in `lib/seo.ts`.
+- When adding a new content category, register `CATEGORY_META` and `CATEGORY_ORDER` in `lib/content.ts` and `CATEGORY_ICONS` in `app/page.tsx`.
 
 ## Lesson navigation
 
@@ -56,9 +57,10 @@ To add a block type:
 2. Add the rendering case in `ContentBlockRenderer.tsx`.
 3. Use the existing image, code, and diagram components.
 
-Do not add a second code, Mermaid, or image implementation. Code uses the
-existing Shiki block, Mermaid is dynamically imported on the client, and content
-images use the zoomable `ImageBlock` / `ImageModal` pattern.
+Do not add a second code, Mermaid, PDF export, or image implementation. Code
+uses the existing Shiki block, Mermaid is dynamically imported on the client,
+PDF export uses dynamic `jspdf`/`html2canvas` in `PdfDownloadButton`, and
+content images use the zoomable `ImageBlock` / `ImageModal` pattern.
 
 ## Account state
 

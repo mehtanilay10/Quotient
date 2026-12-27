@@ -1,0 +1,89 @@
+{
+  "id": "lesson-sec-fund-05-idor",
+  "slug": "broken-access-control-and-idor",
+  "moduleSlug": "05-owasp-top-10-overview",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Broken Access Control and IDOR",
+  "description": "Prevent Broken Object Level Authorization (IDOR/BOLA) across reads, updates, deletes, and background jobs.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 22,
+  "tags": ["owasp", "idor", "bola", "authorization", "access-control"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "**Broken Access Control** holds the #1 spot on the OWASP Top 10 because developers often remember to check *whether* a user is logged in (`[Authorize]`), but forget to check *which specific records* that user is permitted to touch."
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "How IDOR / BOLA Happens in Real APIs"
+      }
+    },
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "**Insecure Direct Object Reference (IDOR)**—known in API security as **Broken Object Level Authorization (BOLA)**—occurs whenever an endpoint accepts a record key (`/api/invoices/1042`, `?accountId=88`, or a `noteId` in JSON) and fetches or updates that record without confirming ownership or tenant membership."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Fixing IDOR in queries and mutations in ASP.NET Core",
+        "content": "Scope every query and update directly by the server-resolved `userId` or `tenantId`—never trust an ID sent in the body or route alone.",
+        "language": "csharp",
+        "code": "// VULNERABLE: logged-in user can delete ANY user's note by changing {id}\napp.MapDelete(\"/api/notes/{id:guid}\", async (Guid id, AppDbContext db) =>\n{\n    var note = await db.Notes.FindAsync(id);\n    if (note is null) return Results.NotFound();\n    db.Notes.Remove(note);\n    await db.SaveChangesAsync();\n    return Results.NoContent();\n}).RequireAuthorization();\n\n// SAFE: ownership enforced right in the query using server-resolved ClaimsPrincipal\napp.MapDelete(\"/api/notes/{id:guid}\", async (Guid id, ClaimsPrincipal user, AppDbContext db) =>\n{\n    var userId = user.GetRequiredUserId();\n    int deleted = await db.Notes\n        .Where(n => n.Id == id && n.UserId == userId)\n        .ExecuteDeleteAsync();\n\n    return deleted == 0 ? Results.NotFound() : Results.NoContent();\n}).RequireAuthorization();"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Subtle Access-Control Traps"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "items": [
+          "**Relying on UUIDs alone:** Random UUIDs stop simple `1001, 1002` enumeration, but UUIDs leak in shared links, browser history, emails, and logs. Still enforce ownership!",
+          "**Checking auth on `GET` but forgetting `PATCH` / `DELETE` / `/export`:** Attackers frequently test secondary endpoints like `/api/orders/{id}/receipt` or `/api/files/{id}/download`.",
+          "**Nested child IDs:** Checking `projectId` without verifying that `taskId` actually belongs to `projectId`."
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "Return 404 vs. 403 thoughtfully",
+        "text": "Returning `404 Not Found` when a user queries another tenant's record avoids confirming whether that ID exists at all—while still blocking access completely."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "`[Authorize]` only proves identity; every resource endpoint also needs an ownership or policy check.",
+          "Derive `userId` and `tenantId` exclusively from the verified server session or token.",
+          "Check parent-child relationships and secondary export/download endpoints consistently."
+        ],
+        "takeaway": "Every database query driven by a client-supplied ID must include a server-side ownership or permission predicate."
+      }
+    }
+  ],
+  "relatedLessons": ["injection-and-untrusted-input", "security-misconfiguration-and-ssrf"],
+  "furtherReading": [
+    {
+      "title": "OWASP Broken Object Level Authorization (API1)",
+      "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Examples and mitigations for BOLA/IDOR in APIs."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "lesson-dnr-sec-05-bff",
+  "slug": "backend-for-frontend-bff-with-dotnet-and-react",
+  "moduleSlug": "05-token-storage-and-bff-pattern",
+  "courseSlug": "dotnet-react-security",
+  "title": "Backend-for-Frontend (BFF) with .NET and React",
+  "description": "Design a same-origin ASP.NET Core BFF using OpenIdConnect and YARP so OAuth tokens never enter the browser.",
+  "order": 2,
+  "difficulty": "advanced",
+  "estimatedMinutes": 24,
+  "tags": ["bff", "yarp", "oauth", "oidc", "dotnet", "react"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "The **Backend-for-Frontend (BFF)** architecture solves the SPA token problem cleanly: a thin ASP.NET Core server sits on the same origin as your React app, acts as a confidential OAuth/OIDC client, stores access and refresh tokens server-side (or inside encrypted `HttpOnly` auth cookies), and proxies `/api/*` requests to downstream microservices using **YARP**."
+      }
+    },
+    {
+      "type": "mermaid",
+      "data": {
+        "id": "dnr-sec-bff-flow",
+        "caption": "The browser speaks only SameSite HttpOnly cookies + CSRF header to the .NET BFF; downstream APIs still receive standard JWT bearer tokens.",
+        "definition": "sequenceDiagram\n  participant R as React SPA\n  participant B as .NET BFF (Same Origin)\n  participant I as Identity Provider\n  participant A as Downstream .NET API\n  R->>B: GET /bff/login\n  B->>I: Auth Code + PKCE + Client Secret\n  I-->>B: Access Token + Refresh Token\n  B-->>R: Set-Cookie (__Host-bff, HttpOnly, SameSite=Lax)\n  R->>B: POST /api/orders (Cookie + X-CSRF)\n  B->>B: Verify CSRF + refresh token if needed\n  B->>A: POST /orders (Authorization: Bearer <access_token>)"
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Conceptual YARP transform attaching the user's bearer token",
+        "content": "Downstream microservices remain pure stateless JWT resource servers, while the BFF handles token storage, refresh rotation, and cookie-to-bearer translation.",
+        "language": "csharp",
+        "code": "builder.Services.AddReverseProxy()\n    .LoadFromConfig(builder.Configuration.GetSection(\"ReverseProxy\"))\n    .AddTransforms(context =>\n    {\n        context.AddRequestTransform(async transformContext =>\n        {\n            // Require CSRF header on non-GET/HEAD proxied calls before forwarding\n            string? accessToken = await transformContext.HttpContext\n                .GetTokenAsync(\"access_token\");\n            if (!string.IsNullOrEmpty(accessToken))\n            {\n                transformContext.ProxyRequest.Headers.Authorization =\n                    new AuthenticationHeaderValue(\"Bearer\", accessToken);\n            }\n        });\n    });"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "Expose a lightweight /bff/user endpoint",
+        "text": "Instead of decoding JWTs in React, expose `GET /bff/user` returning only safe UI claims (`name`, `email`, `roles`, `sessionExpiresAt`)—or `204` / `401` when signed out."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "The BFF pattern keeps OAuth client secrets, access tokens, and refresh tokens out of JavaScript.",
+          "Downstream APIs stay clean bearer-token services behind YARP.",
+          "Always enforce CSRF checks on mutating BFF routes and require `SameSite=Lax` + `HttpOnly`."
+        ],
+        "takeaway": "BFF combines the security of server-side cookie sessions with the scalability of stateless OAuth APIs."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "browser-token-storage-tradeoffs",
+    "csrf-protection-with-double-submit-and-antiforgery"
+  ],
+  "furtherReading": [
+    {
+      "title": "YARP (Yet Another Reverse Proxy) Documentation",
+      "url": "https://microsoft.github.io/reverse-proxy/",
+      "type": "article",
+      "author": "Microsoft",
+      "description": "Transforms, authentication integration, and routing for .NET BFF proxies."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "lesson-ai-sec-01-owasp-llm",
+  "slug": "owasp-llm-top-10-overview",
+  "moduleSlug": "01-owasp-llm-top-10",
+  "courseSlug": "ai-security",
+  "title": "OWASP Top 10 for LLM Applications Overview",
+  "description": "Use the OWASP LLM Top 10 to map AI-specific risks—from prompt injection and vector leaks to unbounded consumption.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 22,
+  "tags": ["owasp-llm", "ai-security", "threats", "checklist"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "The **OWASP Top 10 for LLM Applications** gives engineering teams a shared vocabulary for the failures unique to generative AI systems. Notice how most entries map directly to familiar software boundaries: inputs, retrieval stores, tool permissions, outputs, and resource quotas."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["OWASP LLM Risk", "Plain-Language Meaning", "Primary Engineering Control"],
+        "rows": [
+          [
+            "**Prompt Injection**",
+            "Untrusted prompt or document text hijacks model instructions",
+            "Privilege separation, user-scoped tools, human approval gates"
+          ],
+          [
+            "**Sensitive Information Disclosure**",
+            "Model reveals PII, secrets, or another tenant's data",
+            "Pre-retrieval ACLs, PII scrubbing, never put secrets in prompts"
+          ],
+          [
+            "**Supply Chain**",
+            "Tampered model weights, datasets, libraries, or MCP servers",
+            "Verified provenance, pinned packages/MCP servers, signed artifacts"
+          ],
+          [
+            "**Data & Model Poisoning**",
+            "Malicious text planted in training sets or RAG knowledge bases",
+            "Trusted ingestion pipelines, source isolation, content validation"
+          ],
+          [
+            "**Improper Output Handling**",
+            "LLM output triggers XSS, SQLi, SSRF, or shell injection",
+            "Escape HTML/Markdown, schema-validate JSON, parameterize queries"
+          ],
+          [
+            "**Excessive Agency**",
+            "Model holds unnecessary tools or unconfirmed write/delete rights",
+            "Least-privilege read-only defaults, explicit UI confirmation"
+          ],
+          [
+            "**System Prompt Leakage**",
+            "Users extract hidden instructions or accidentally embedded keys",
+            "Keep credentials and sole auth rules strictly outside prompts"
+          ],
+          [
+            "**Vector & Embedding Weaknesses**",
+            "Cross-tenant leaks or shared semantic cache poisoning in RAG",
+            "Tenant/ACL metadata pre-filtering, isolated caches per tenant"
+          ],
+          [
+            "**Misinformation**",
+            "Confident hallucinations acted upon without verification",
+            "RAG citations, grounding checks, clear UX disclaimers"
+          ],
+          [
+            "**Unbounded Consumption**",
+            "Attackers or agent loops exhaust token budgets (Denial of Wallet)",
+            "Input caps, `max_tokens`, loop limits, per-user rate/spend quotas"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "exercise",
+      "data": {
+        "title": "Audit an AI Feature Against the Top 10",
+        "description": "Take a support chatbot or coding assistant and identify the top three OWASP LLM risks that apply.",
+        "steps": [
+          "Check what untrusted text enters the prompt (user chat, tickets, web pages).",
+          "List every tool or database index the model can read or trigger.",
+          "Inspect how the UI renders the response (plain text vs. Markdown vs. HTML) and how token budgets are capped."
+        ],
+        "expectedOutcome": "A concrete list of boundaries requiring ACLs, output sanitization, or quota limits."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "OWASP LLM Top 10 extends classic AppSec to prompts, RAG indexes, tools, and outputs.",
+          "Every major AI risk has concrete deterministic mitigations outside the model."
+        ],
+        "takeaway": "Review every AI feature against the OWASP LLM Top 10 during design review."
+      }
+    }
+  ],
+  "relatedLessons": ["why-ai-apps-have-a-new-attack-surface", "data-vs-instruction-boundaries"],
+  "furtherReading": [
+    {
+      "title": "OWASP Top 10 for LLM & Generative AI Apps",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Official OWASP GenAI Security Project Top 10 reference."
+    }
+  ]
+}

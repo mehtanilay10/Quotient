@@ -3,13 +3,14 @@ import type { Module } from "@/types";
 import mod01AiBackendTerminologyModule from "./ai/courses/dotnet-ai-backend/01-ai-backend-terminology/content.json";
 import mod01ApolloBasicsModule from "./frontend/courses/apollo/01-apollo-basics/content.json";
 import mod01ArrayProblemsModule from "./backend/problems/csharp/01-array-problems/content.json";
-import mod01AuthBasicsModule from "./backend/courses/authentication-authorization/01-auth-basics/content.json";
+import mod01AspnetCoreHardeningModule from "./security/courses/dotnet-react-security/01-aspnet-core-hardening/content.json";
+import mod01AuthBasicsModule from "./security/courses/authentication-authorization/01-auth-basics/content.json";
 import mod01AwsForDotnetOverviewModule from "./backend/courses/aws-for-aspnet/01-aws-for-dotnet-overview/content.json";
 import mod01AwsFundamentalsCloudConceptsModule from "./devops/courses/aws/01-aws-fundamentals-cloud-concepts/content.json";
 import mod01AzureDeveloperFoundationsModule from "./devops/courses/azure/01-azure-developer-foundations/content.json";
 import mod01AzureForDotnetOverviewModule from "./backend/courses/azure-for-aspnet/01-azure-for-dotnet-overview/content.json";
 import mod01AzureFoundationsProblemsModule from "./devops/problems/azure/01-azure-foundations-problems/content.json";
-import mod01CorsConfigurationModule from "./architecture/courses/fullstack-security/01-cors-configuration/content.json";
+import mod01CorsConfigurationModule from "./security/courses/fullstack-security/01-cors-configuration/content.json";
 import mod01CreationalPatternsModule from "./architecture/courses/design-patterns/01-creational-patterns/content.json";
 import mod01DockerFundamentalsModule from "./devops/courses/devops/01-docker-fundamentals/content.json";
 import mod01GettingStartedModule from "./backend/courses/aspnet-core/01-getting-started/content.json";
@@ -23,10 +24,12 @@ import mod01GettingStartedLinqModule from "./backend/courses/linq/01-getting-sta
 import mod01MvcFundamentalsProblemsModule from "./backend/problems/aspnet-core/01-mvc-fundamentals-problems/content.json";
 import mod01NugetFundamentalsModule from "./backend/courses/dotnet-nuget-packages/01-nuget-fundamentals/content.json";
 import mod01OopFundamentalsModule from "./fundamentals/courses/oops-concepts/01-oop-fundamentals/content.json";
+import mod01OwaspLlmTop10Module from "./security/courses/ai-security/01-owasp-llm-top-10/content.json";
 import mod01PrismaBasicsModule from "./frontend/courses/prisma/01-prisma-basics/content.json";
 import mod01QueryBasicsModule from "./frontend/courses/react-query/01-query-basics/content.json";
 import mod01ReduxFundamentalsModule from "./frontend/courses/redux/01-redux-fundamentals/content.json";
 import mod01RenderPropsModule from "./frontend/courses/react-advanced-patterns/01-render-props/content.json";
+import mod01SecurityMindsetCiaTriadModule from "./security/courses/cybersecurity-fundamentals/01-security-mindset-cia-triad/content.json";
 import mod01SolidPrinciplesModule from "./architecture/courses/clean-code-csharp/01-solid-principles/content.json";
 import mod01SqlBasicsModule from "./database/problems/sql/01-sql-basics/content.json";
 import mod01TestingFundamentalsModule from "./backend/courses/unit-testing-dotnet/01-testing-fundamentals/content.json";
@@ -41,16 +44,18 @@ import mod02CoreExtensionsModule from "./backend/courses/dotnet-nuget-packages/0
 import mod02CreationalPatternsModule from "./architecture/courses/clean-code-csharp/02-creational-patterns/content.json";
 import mod02DbcontextConfigurationModule from "./backend/courses/ef-core/02-dbcontext-configuration/content.json";
 import mod02DockerAdvancedModule from "./devops/courses/devops/02-docker-advanced/content.json";
+import mod02EfCoreAndSqlInjectionSafetyModule from "./security/courses/dotnet-react-security/02-ef-core-and-sql-injection-safety/content.json";
 import mod02ElasticBeanstalkEcsDeploymentModule from "./backend/courses/aws-for-aspnet/02-elastic-beanstalk-ecs-deployment/content.json";
 import mod02EncapsulationDataHidingModule from "./fundamentals/courses/oops-concepts/02-encapsulation-data-hiding/content.json";
 import mod02HigherOrderComponentsModule from "./frontend/courses/react-advanced-patterns/02-higher-order-components/content.json";
 import mod02IdentityAccessGovernanceModule from "./devops/courses/aws/02-identity-access-governance/content.json";
 import mod02JestBasicsModule from "./frontend/courses/react-testing/02-jest-basics/content.json";
-import mod02JwtModule from "./backend/courses/authentication-authorization/02-jwt/content.json";
-import mod02JwtAuthenticationModule from "./architecture/courses/fullstack-security/02-jwt-authentication/content.json";
+import mod02JwtModule from "./security/courses/authentication-authorization/02-jwt/content.json";
+import mod02JwtAuthenticationModule from "./security/courses/fullstack-security/02-jwt-authentication/content.json";
 import mod02LinqFundamentalsSyntaxModule from "./backend/courses/linq/02-linq-fundamentals-syntax/content.json";
 import mod02MvcFundamentalsModule from "./backend/courses/aspnet-core/02-mvc-fundamentals/content.json";
 import mod02PrismaSchemaDesignModule from "./frontend/courses/prisma/02-prisma-schema-design/content.json";
+import mod02PromptInjectionAndJailbreaksModule from "./security/courses/ai-security/02-prompt-injection-and-jailbreaks/content.json";
 import mod02QueriesMutationsModule from "./frontend/courses/apollo/02-queries-mutations/content.json";
 import mod02QueryHooksModule from "./frontend/courses/react-query/02-query-hooks/content.json";
 import mod02QueryingDataModule from "./database/courses/sql-server/02-querying-data/content.json";
@@ -61,6 +66,7 @@ import mod02SchemaTypesModule from "./backend/courses/graphql-dotnet/02-schema-t
 import mod02SqlIntermediateModule from "./database/problems/sql/02-sql-intermediate/content.json";
 import mod02StringProblemsModule from "./backend/problems/csharp/02-string-problems/content.json";
 import mod02StructuralPatternsModule from "./architecture/courses/design-patterns/02-structural-patterns/content.json";
+import mod02ThreatModelingBasicsModule from "./security/courses/cybersecurity-fundamentals/02-threat-modeling-basics/content.json";
 import mod02TypesInReactModule from "./frontend/courses/typescript-for-react/02-types-in-react/content.json";
 import mod02VariablesTypesModule from "./backend/courses/csharp-fundamentals/02-variables-types/content.json";
 import mod02XunitBasicsModule from "./backend/courses/unit-testing-dotnet/02-xunit-basics/content.json";
@@ -75,7 +81,7 @@ import mod03ComputeServicesModule from "./devops/courses/aws/03-compute-services
 import mod03ControlFlowModule from "./backend/courses/csharp-fundamentals/03-control-flow/content.json";
 import mod03ConventionsRelationshipsModule from "./backend/courses/ef-core/03-conventions-relationships/content.json";
 import mod03FilteringProjectionModule from "./backend/courses/linq/03-filtering-projection/content.json";
-import mod03IdentityModule from "./backend/courses/authentication-authorization/03-identity/content.json";
+import mod03IdentityModule from "./security/courses/authentication-authorization/03-identity/content.json";
 import mod03InheritanceModule from "./fundamentals/courses/oops-concepts/03-inheritance/content.json";
 import mod03JoinsModule from "./database/courses/sql-server/03-joins/content.json";
 import mod03KubernetesFundamentalsModule from "./devops/courses/devops/03-kubernetes-fundamentals/content.json";
@@ -84,28 +90,32 @@ import mod03McpFundamentalsModule from "./ai/courses/dotnet-ai-backend/03-mcp-fu
 import mod03MockingFakesModule from "./backend/courses/unit-testing-dotnet/03-mocking-fakes/content.json";
 import mod03ModelBindingModule from "./backend/courses/aspnet-core-web-api/03-model-binding/content.json";
 import mod03MutationsModule from "./frontend/courses/react-query/03-mutations/content.json";
+import mod03NetworkingTlsAndHttpsModule from "./security/courses/cybersecurity-fundamentals/03-networking-tls-and-https/content.json";
 import mod03PrismaQueriesMutationsModule from "./frontend/courses/prisma/03-prisma-queries-mutations/content.json";
 import mod03QueriesMutationsModule from "./backend/courses/graphql-dotnet/03-queries-mutations/content.json";
+import mod03RagSecurityAndTenantIsolationModule from "./security/courses/ai-security/03-rag-security-and-tenant-isolation/content.json";
 import mod03ReactReduxModule from "./frontend/courses/redux/03-react-redux/content.json";
 import mod03ReactTestingLibraryModule from "./frontend/courses/react-testing/03-react-testing-library/content.json";
 import mod03RoutingUrlsModule from "./backend/courses/aspnet-core/03-routing-urls/content.json";
 import mod03S3StorageCsharpModule from "./backend/courses/aws-for-aspnet/03-s3-storage-csharp/content.json";
 import mod03ServerlessAndAzureFunctionsModule from "./devops/courses/azure/03-serverless-and-azure-functions/content.json";
 import mod03SqlAdvancedModule from "./database/problems/sql/03-sql-advanced/content.json";
+import mod03SsrfUploadsAndSerializationModule from "./security/courses/dotnet-react-security/03-ssrf-uploads-and-serialization/content.json";
 import mod03StateEventsModule from "./frontend/courses/react-fundamentals/03-state-events/content.json";
 import mod03StructuralPatternsModule from "./architecture/courses/clean-code-csharp/03-structural-patterns/content.json";
 import mod03TypingHooksModule from "./frontend/courses/typescript-for-react/03-typing-hooks/content.json";
-import mod03XssCsrfProtectionModule from "./architecture/courses/fullstack-security/03-xss-csrf-protection/content.json";
+import mod03XssCsrfProtectionModule from "./security/courses/fullstack-security/03-xss-csrf-protection/content.json";
 import mod04AdvancedFeaturesModule from "./frontend/courses/react-query/04-advanced-features/content.json";
 import mod04AdvancedPatternsModule from "./frontend/courses/apollo/04-advanced-patterns/content.json";
 import mod04AdvancedTypesModule from "./frontend/courses/typescript-for-react/04-advanced-types/content.json";
-import mod04ApiSecurityRateLimitingModule from "./architecture/courses/fullstack-security/04-api-security-rate-limiting/content.json";
+import mod04ApiSecurityRateLimitingModule from "./security/courses/fullstack-security/04-api-security-rate-limiting/content.json";
 import mod04AwsSecretsManagerModule from "./backend/courses/aws-for-aspnet/04-aws-secrets-manager/content.json";
 import mod04AzureKeyVaultSecretsModule from "./backend/courses/azure-for-aspnet/04-azure-key-vault-secrets/content.json";
 import mod04AzureStorageProblemsModule from "./devops/problems/azure/04-azure-storage-problems/content.json";
 import mod04BehavioralPatternsModule from "./architecture/courses/clean-code-csharp/04-behavioral-patterns/content.json";
 import mod04ComponentTestingModule from "./frontend/courses/react-testing/04-component-testing/content.json";
 import mod04ContainersAndContainerPlatformsModule from "./devops/courses/azure/04-containers-and-container-platforms/content.json";
+import mod04CryptographyForDevelopersModule from "./security/courses/cybersecurity-fundamentals/04-cryptography-for-developers/content.json";
 import mod04DataOperationsConnectedModule from "./backend/courses/ef-core/04-data-operations-connected/content.json";
 import mod04DatabaseDataAccessModule from "./backend/courses/dotnet-nuget-packages/04-database-data-access/content.json";
 import mod04EnterprisePatternsModule from "./architecture/courses/design-patterns/04-enterprise-patterns/content.json";
@@ -118,15 +128,17 @@ import mod04MiddlewareModule from "./backend/courses/aspnet-core-web-api/04-midd
 import mod04MiddlewarePipelineProblemsModule from "./backend/problems/aspnet-core/04-middleware-pipeline-problems/content.json";
 import mod04ModelBindingValidationModule from "./backend/courses/aspnet-core/04-model-binding-validation/content.json";
 import mod04NetworkingModule from "./devops/courses/aws/04-networking/content.json";
-import mod04OauthModule from "./backend/courses/authentication-authorization/04-oauth/content.json";
+import mod04OauthModule from "./security/courses/authentication-authorization/04-oauth/content.json";
 import mod04OopModule from "./backend/courses/csharp-fundamentals/04-oop/content.json";
 import mod04PolymorphismModule from "./fundamentals/courses/oops-concepts/04-polymorphism/content.json";
 import mod04PrismaRelationsModule from "./frontend/courses/prisma/04-prisma-relations/content.json";
+import mod04ReactXssAndDomSecurityModule from "./security/courses/dotnet-react-security/04-react-xss-and-dom-security/content.json";
 import mod04ReduxMiddlewareModule from "./frontend/courses/redux/04-redux-middleware/content.json";
 import mod04SetOperationsModule from "./database/courses/sql-server/04-set-operations/content.json";
 import mod04SortingGroupingModule from "./backend/courses/linq/04-sorting-grouping/content.json";
 import mod04SqlExpertModule from "./database/problems/sql/04-sql-expert/content.json";
 import mod04StateReducersModule from "./frontend/courses/react-advanced-patterns/04-state-reducers/content.json";
+import mod04ToolCallingAndMcpSecurityModule from "./security/courses/ai-security/04-tool-calling-and-mcp-security/content.json";
 import mod04TreeGraphProblemsModule from "./backend/problems/csharp/04-tree-graph-problems/content.json";
 import mod05AbstractionModule from "./fundamentals/courses/oops-concepts/05-abstraction/content.json";
 import mod05AdvancedFeaturesModule from "./backend/courses/csharp-fundamentals/05-advanced-features/content.json";
@@ -147,19 +159,22 @@ import mod05DynamicProgrammingProblemsModule from "./backend/problems/csharp/05-
 import mod05E2eTestingModule from "./frontend/courses/react-testing/05-e2e-testing/content.json";
 import mod05GenericComponentsModule from "./frontend/courses/typescript-for-react/05-generic-components/content.json";
 import mod05GroupingAggregationSubqueriesModule from "./database/courses/sql-server/05-grouping-aggregation-subqueries/content.json";
+import mod05InsecureOutputHandlingModule from "./security/courses/ai-security/05-insecure-output-handling/content.json";
 import mod05JoiningDataModule from "./backend/courses/linq/05-joining-data/content.json";
 import mod05LifecycleEffectsModule from "./frontend/courses/react-fundamentals/05-lifecycle-effects/content.json";
-import mod05Oauth2FlowsDeepDiveModule from "./backend/courses/authentication-authorization/05-oauth2-flows-deep-dive/content.json";
+import mod05Oauth2FlowsDeepDiveModule from "./security/courses/authentication-authorization/05-oauth2-flows-deep-dive/content.json";
+import mod05OwaspTop10OverviewModule from "./security/courses/cybersecurity-fundamentals/05-owasp-top-10-overview/content.json";
 import mod05PrismaMigrationsModule from "./frontend/courses/prisma/05-prisma-migrations/content.json";
 import mod05RazorViewsModule from "./backend/courses/aspnet-core/05-razor-views/content.json";
 import mod05RdsDynamodbModule from "./backend/courses/aws-for-aspnet/05-rds-dynamodb/content.json";
 import mod05ReduxPatternsModule from "./frontend/courses/redux/05-redux-patterns/content.json";
-import mod05SecureApiDesignModule from "./architecture/courses/fullstack-security/05-secure-api-design/content.json";
+import mod05SecureApiDesignModule from "./security/courses/fullstack-security/05-secure-api-design/content.json";
 import mod05SerializationMappingModule from "./backend/courses/dotnet-nuget-packages/05-serialization-mapping/content.json";
 import mod05StorageAndDataServicesModule from "./devops/courses/azure/05-storage-and-data-services/content.json";
 import mod05StorageServicesModule from "./devops/courses/aws/05-storage-services/content.json";
 import mod05TddModule from "./backend/courses/unit-testing-dotnet/05-tdd/content.json";
-import mod06AdvancedAuthorizationModule from "./backend/courses/authentication-authorization/06-advanced-authorization/content.json";
+import mod05TokenStorageAndBffPatternModule from "./security/courses/dotnet-react-security/05-token-storage-and-bff-pattern/content.json";
+import mod06AdvancedAuthorizationModule from "./security/courses/authentication-authorization/06-advanced-authorization/content.json";
 import mod06AdvancedTestingPatternsModule from "./frontend/courses/react-testing/06-advanced-testing-patterns/content.json";
 import mod06ArchitecturalPatternsModule from "./architecture/courses/design-patterns/06-architectural-patterns/content.json";
 import mod06ArchitecturePatternsModule from "./architecture/courses/clean-code-csharp/06-architecture-patterns/content.json";
@@ -169,17 +184,20 @@ import mod06CiCdModernToolsModule from "./devops/courses/devops/06-ci-cd-modern-
 import mod06CloudwatchCicdModule from "./backend/courses/aws-for-aspnet/06-cloudwatch-cicd/content.json";
 import mod06ContextRefsModule from "./frontend/courses/react-fundamentals/06-context-refs/content.json";
 import mod06DataModificationDmlModule from "./database/courses/sql-server/06-data-modification-dml/content.json";
+import mod06DataPrivacyPiiAndGuardrailsModule from "./security/courses/ai-security/06-data-privacy-pii-and-guardrails/content.json";
 import mod06DatabasesModule from "./devops/courses/aws/06-databases/content.json";
 import mod06DatabasesAndCachingModule from "./devops/courses/azure/06-databases-and-caching/content.json";
 import mod06DependencyInjectionModule from "./backend/courses/aspnet-core/06-dependency-injection/content.json";
-import mod06DependencySecurityModule from "./architecture/courses/fullstack-security/06-dependency-security/content.json";
+import mod06DependencySecurityModule from "./security/courses/fullstack-security/06-dependency-security/content.json";
 import mod06EfCoreProblemsModule from "./backend/problems/aspnet-core/06-ef-core-problems/content.json";
 import mod06ErrorHandlingModule from "./backend/courses/csharp-fundamentals/06-error-handling/content.json";
 import mod06ErrorHandlingOptimisticModule from "./frontend/courses/apollo/06-error-handling-optimistic/content.json";
 import mod06ErrorHandlingValidationModule from "./backend/courses/aspnet-core-web-api/06-error-handling-validation/content.json";
+import mod06IdentitySessionsAndMfaModule from "./security/courses/cybersecurity-fundamentals/06-identity-sessions-and-mfa/content.json";
 import mod06InterfacesAbstractClassesModule from "./fundamentals/courses/oops-concepts/06-interfaces-abstract-classes/content.json";
 import mod06MessagingEventsModule from "./backend/courses/dotnet-nuget-packages/06-messaging-events/content.json";
 import mod06MonitoringCachingCicdModule from "./backend/courses/azure-for-aspnet/06-monitoring-caching-cicd/content.json";
+import mod06NextjsFullStackSecurityModule from "./security/courses/dotnet-react-security/06-nextjs-full-stack-security/content.json";
 import mod06OfflineSupportPersistenceModule from "./frontend/courses/react-query/06-offline-support-persistence/content.json";
 import mod06PerformanceModule from "./backend/courses/graphql-dotnet/06-performance/content.json";
 import mod06PerformancePatternsModule from "./frontend/courses/react-advanced-patterns/06-performance-patterns/content.json";
@@ -199,7 +217,7 @@ import mod07CodeCoverageModule from "./backend/courses/unit-testing-dotnet/07-co
 import mod07CustomHooksArchitectureModule from "./frontend/courses/react-advanced-patterns/07-custom-hooks-architecture/content.json";
 import mod07DatabaseSchemaTableObjectsModule from "./database/courses/sql-server/07-database-schema-table-objects/content.json";
 import mod07DesignPrinciplesModule from "./fundamentals/courses/oops-concepts/07-design-principles/content.json";
-import mod07EnvironmentSecretsModule from "./architecture/courses/fullstack-security/07-environment-secrets/content.json";
+import mod07EnvironmentSecretsModule from "./security/courses/fullstack-security/07-environment-secrets/content.json";
 import mod07ErrorHandlingModule from "./backend/courses/graphql-dotnet/07-error-handling/content.json";
 import mod07IdentitySecurityAndConfigurationModule from "./devops/courses/azure/07-identity-security-and-configuration/content.json";
 import mod07LoadBalancingApplicationIntegrationModule from "./devops/courses/aws/07-load-balancing-application-integration/content.json";
@@ -210,10 +228,13 @@ import mod07PrismaNextjsIntegrationModule from "./frontend/courses/prisma/07-pri
 import mod07QueryingModule from "./backend/courses/ef-core/07-querying/content.json";
 import mod07ReactRouterModule from "./frontend/courses/react-fundamentals/07-react-router/content.json";
 import mod07RecursionProblemsModule from "./backend/problems/csharp/07-recursion-problems/content.json";
+import mod07RedTeamingAndSecurityEvalsModule from "./security/courses/ai-security/07-red-teaming-and-security-evals/content.json";
 import mod07ReduxAdvancedConceptsModule from "./frontend/courses/redux/07-redux-advanced-concepts/content.json";
-import mod07RefreshTokenStrategiesModule from "./backend/courses/authentication-authorization/07-refresh-token-strategies/content.json";
+import mod07RefreshTokenStrategiesModule from "./security/courses/authentication-authorization/07-refresh-token-strategies/content.json";
+import mod07SecurityTestingAndCicdForDotnetReactModule from "./security/courses/dotnet-react-security/07-security-testing-and-cicd-for-dotnet-react/content.json";
 import mod07SqsSnsEventsModule from "./backend/courses/aws-for-aspnet/07-sqs-sns-events/content.json";
 import mod07SubscriptionsRealtimeModule from "./frontend/courses/apollo/07-subscriptions-realtime/content.json";
+import mod07SupplyChainAndSecretsModule from "./security/courses/cybersecurity-fundamentals/07-supply-chain-and-secrets/content.json";
 import mod07TestingBestPracticesModule from "./frontend/courses/typescript-for-react/07-testing-best-practices/content.json";
 import mod07TestingQualityModule from "./backend/courses/dotnet-nuget-packages/07-testing-quality/content.json";
 import mod07TestingReactQueryModule from "./frontend/courses/react-testing/07-testing-react-query/content.json";
@@ -225,15 +246,16 @@ import mod08InheritanceStrategiesModule from "./backend/courses/ef-core/08-inher
 import mod08LambdaServerlessModule from "./backend/courses/aws-for-aspnet/08-lambda-serverless/content.json";
 import mod08LocalStateManagementModule from "./frontend/courses/apollo/08-local-state-management/content.json";
 import mod08LoggingConfigurationModule from "./backend/courses/aspnet-core-web-api/08-logging-configuration/content.json";
+import mod08LoggingMonitoringAndIncidentBasicsModule from "./security/courses/cybersecurity-fundamentals/08-logging-monitoring-and-incident-basics/content.json";
 import mod08NetworkingAndApiPlatformsModule from "./devops/courses/azure/08-networking-and-api-platforms/content.json";
 import mod08PerformanceOptimizationModule from "./frontend/courses/react-query/08-performance-optimization/content.json";
 import mod08QuantifiersElementOperatorsModule from "./backend/courses/linq/08-quantifiers-element-operators/content.json";
 import mod08ReduxRealWorldModule from "./frontend/courses/redux/08-redux-real-world/content.json";
 import mod08SecurityCryptographyModule from "./backend/courses/dotnet-nuget-packages/08-security-cryptography/content.json";
-import mod08SecurityTestingModule from "./architecture/courses/fullstack-security/08-security-testing/content.json";
+import mod08SecurityTestingModule from "./security/courses/fullstack-security/08-security-testing/content.json";
 import mod08ServerlessModule from "./devops/courses/aws/08-serverless/content.json";
 import mod08ServiceBusEventsModule from "./backend/courses/azure-for-aspnet/08-service-bus-events/content.json";
-import mod08SsoIdentityProvidersModule from "./backend/courses/authentication-authorization/08-sso-identity-providers/content.json";
+import mod08SsoIdentityProvidersModule from "./security/courses/authentication-authorization/08-sso-identity-providers/content.json";
 import mod08StateMachinesXstateModule from "./frontend/courses/react-advanced-patterns/08-state-machines-xstate/content.json";
 import mod08StylingModule from "./frontend/courses/react-fundamentals/08-styling/content.json";
 import mod08TestingDebuggingProblemsModule from "./backend/problems/aspnet-core/08-testing-debugging-problems/content.json";
@@ -247,7 +269,7 @@ import mod09MigrationsModule from "./backend/courses/ef-core/09-migrations/conte
 import mod09PartitioningOperatorsModule from "./backend/courses/linq/09-partitioning-operators/content.json";
 import mod09PerformanceOptimizationModule from "./frontend/courses/react-fundamentals/09-performance-optimization/content.json";
 import mod09RealWorldPatternsModule from "./frontend/courses/react-query/09-real-world-patterns/content.json";
-import mod09SecurityBestPracticesModule from "./backend/courses/authentication-authorization/09-security-best-practices/content.json";
+import mod09SecurityBestPracticesModule from "./security/courses/authentication-authorization/09-security-best-practices/content.json";
 import mod09SlidingWindowTwoPointerModule from "./backend/problems/csharp/09-sliding-window-two-pointer/content.json";
 import mod09SsrNextjsPerformanceModule from "./frontend/courses/apollo/09-ssr-nextjs-performance/content.json";
 import mod09UtilitiesHelpersModule from "./backend/courses/dotnet-nuget-packages/09-utilities-helpers/content.json";
@@ -308,6 +330,7 @@ import agenticWorkflowsModule from "./ai/courses/codex/agentic-workflows/content
 import agentsIntroductionModule from "./ai/courses/ai-basics/agents-introduction/content.json";
 import aiBasicsModule from "./ai/courses/ai-basics/content.json";
 import aiCodingToolsModule from "./ai/courses/codex/ai-coding-tools/content.json";
+import aiSecurityModule from "./security/courses/ai-security/content.json";
 import aiToolsOverviewModule from "./ai/courses/ai-basics/ai-tools-overview/content.json";
 import aiWorkflowsModule from "./ai/courses/ai-basics/ai-workflows/content.json";
 import airbnbBookingModule from "./architecture/problems/lld/airbnb-booking/content.json";
@@ -333,7 +356,7 @@ import aspnetCoreModule3 from "./backend/question-answers/aspnet-core/content.js
 import aspnetCoreWebApiModule from "./backend/courses/aspnet-core-web-api/content.json";
 import aspnetSystemDesignModule from "./architecture/problems/system-design/aspnet-system-design/content.json";
 import atmMachineModule from "./architecture/problems/lld/atm-machine/content.json";
-import authenticationAuthorizationModule from "./backend/courses/authentication-authorization/content.json";
+import authenticationAuthorizationModule from "./security/courses/authentication-authorization/content.json";
 import automationBasicsModule from "./ai/courses/ai-basics/automation-basics/content.json";
 import awsModule from "./devops/courses/aws/content.json";
 import awsModule1 from "./devops/cheatsheet/aws/content.json";
@@ -376,6 +399,7 @@ import csharpModule from "./backend/problems/csharp/content.json";
 import csharpModule1 from "./backend/cheatsheet/csharp/content.json";
 import csharpModule2 from "./backend/question-answers/csharp/content.json";
 import csharpFundamentalsModule from "./backend/courses/csharp-fundamentals/content.json";
+import cybersecurityFundamentalsModule from "./security/courses/cybersecurity-fundamentals/content.json";
 import dataFetchingPatternsModule from "./frontend/courses/next-js-full-stack-react/data-fetching-patterns/content.json";
 import dataManagementModule from "./architecture/courses/microservices-architecture/data-management/content.json";
 import dataModificationDmlModule from "./database/courses/postgresql/data-modification-dml/content.json";
@@ -396,6 +420,7 @@ import distributedTransactionsModule from "./architecture/courses/microservices-
 import dockerComposeModule from "./devops/cheatsheet/docker-compose/content.json";
 import dotnetAiBackendModule from "./ai/courses/dotnet-ai-backend/content.json";
 import dotnetNugetPackagesModule from "./backend/courses/dotnet-nuget-packages/content.json";
+import dotnetReactSecurityModule from "./security/courses/dotnet-react-security/content.json";
 import dropboxStorageModule from "./architecture/problems/hld/dropbox-storage/content.json";
 import ecommerceHldModule from "./architecture/problems/hld/ecommerce-hld/content.json";
 import efCoreModule from "./backend/courses/ef-core/content.json";
@@ -417,7 +442,7 @@ import frontendPerformanceEngineeringModule from "./architecture/courses/fronten
 import fullStackApiDesignModule from "./frontend/courses/next-js-full-stack-react/full-stack-api-design/content.json";
 import fullStackSeniorProjectsModule from "./architecture/problems/full-stack-senior-projects/content.json";
 import fullstackScenariosModule from "./architecture/question-answers/fullstack-scenarios/content.json";
-import fullstackSecurityModule from "./architecture/courses/fullstack-security/content.json";
+import fullstackSecurityModule from "./security/courses/fullstack-security/content.json";
 import generalModule from "./fundamentals/question-answers/general/content.json";
 import gettingStartedModule from "./ai/courses/claude/getting-started/content.json";
 import gettingStartedModule1 from "./database/courses/postgresql/getting-started/content.json";
@@ -470,7 +495,7 @@ import microservicesArchitectureModule from "./architecture/courses/microservice
 import microservicesFundamentalsModule from "./architecture/courses/microservices-architecture/microservices-fundamentals/content.json";
 import modernDataToolsModule from "./database/courses/postgresql/modern-data-tools/content.json";
 import modernStateApplicationArchitectureModule from "./frontend/courses/react-advanced-patterns/modern-state-application-architecture/content.json";
-import modernWebSecurityIdentityModule from "./architecture/courses/fullstack-security/modern-web-security-identity/content.json";
+import modernWebSecurityIdentityModule from "./security/courses/fullstack-security/modern-web-security-identity/content.json";
 import movieTicketBookingModule from "./architecture/problems/lld/movie-ticket-booking/content.json";
 import multimodalAiModule from "./ai/courses/ai-basics/multimodal-ai/content.json";
 import netflixStreamingModule from "./architecture/problems/lld/netflix-streaming/content.json";
@@ -617,13 +642,14 @@ const rawModulesPart1 = [
 	{ ...mod01AiBackendTerminologyModule, urlCategory: "ai" },
 	{ ...mod01ApolloBasicsModule, urlCategory: "frontend" },
 	{ ...mod01ArrayProblemsModule, urlCategory: "backend" },
-	{ ...mod01AuthBasicsModule, urlCategory: "backend" },
+	{ ...mod01AspnetCoreHardeningModule, urlCategory: "security" },
+	{ ...mod01AuthBasicsModule, urlCategory: "security" },
 	{ ...mod01AwsForDotnetOverviewModule, urlCategory: "backend" },
 	{ ...mod01AwsFundamentalsCloudConceptsModule, urlCategory: "devops" },
 	{ ...mod01AzureDeveloperFoundationsModule, urlCategory: "devops" },
 	{ ...mod01AzureForDotnetOverviewModule, urlCategory: "backend" },
 	{ ...mod01AzureFoundationsProblemsModule, urlCategory: "devops" },
-	{ ...mod01CorsConfigurationModule, urlCategory: "architecture" },
+	{ ...mod01CorsConfigurationModule, urlCategory: "security" },
 	{ ...mod01CreationalPatternsModule, urlCategory: "architecture" },
 	{ ...mod01DockerFundamentalsModule, urlCategory: "devops" },
 	{ ...mod01GettingStartedModule, urlCategory: "backend" },
@@ -637,10 +663,12 @@ const rawModulesPart1 = [
 	{ ...mod01MvcFundamentalsProblemsModule, urlCategory: "backend" },
 	{ ...mod01NugetFundamentalsModule, urlCategory: "backend" },
 	{ ...mod01OopFundamentalsModule, urlCategory: "fundamentals" },
+	{ ...mod01OwaspLlmTop10Module, urlCategory: "security" },
 	{ ...mod01PrismaBasicsModule, urlCategory: "frontend" },
 	{ ...mod01QueryBasicsModule, urlCategory: "frontend" },
 	{ ...mod01ReduxFundamentalsModule, urlCategory: "frontend" },
 	{ ...mod01RenderPropsModule, urlCategory: "frontend" },
+	{ ...mod01SecurityMindsetCiaTriadModule, urlCategory: "security" },
 	{ ...mod01SolidPrinciplesModule, urlCategory: "architecture" },
 	{ ...mod01SqlBasicsModule, urlCategory: "database" },
 	{ ...mod01TestingFundamentalsModule, urlCategory: "backend" },
@@ -655,16 +683,18 @@ const rawModulesPart1 = [
 	{ ...mod02CreationalPatternsModule, urlCategory: "architecture" },
 	{ ...mod02DbcontextConfigurationModule, urlCategory: "backend" },
 	{ ...mod02DockerAdvancedModule, urlCategory: "devops" },
+	{ ...mod02EfCoreAndSqlInjectionSafetyModule, urlCategory: "security" },
 	{ ...mod02ElasticBeanstalkEcsDeploymentModule, urlCategory: "backend" },
 	{ ...mod02EncapsulationDataHidingModule, urlCategory: "fundamentals" },
 	{ ...mod02HigherOrderComponentsModule, urlCategory: "frontend" },
 	{ ...mod02IdentityAccessGovernanceModule, urlCategory: "devops" },
 	{ ...mod02JestBasicsModule, urlCategory: "frontend" },
-	{ ...mod02JwtModule, urlCategory: "backend" },
-	{ ...mod02JwtAuthenticationModule, urlCategory: "architecture" },
+	{ ...mod02JwtModule, urlCategory: "security" },
+	{ ...mod02JwtAuthenticationModule, urlCategory: "security" },
 	{ ...mod02LinqFundamentalsSyntaxModule, urlCategory: "backend" },
 	{ ...mod02MvcFundamentalsModule, urlCategory: "backend" },
 	{ ...mod02PrismaSchemaDesignModule, urlCategory: "frontend" },
+	{ ...mod02PromptInjectionAndJailbreaksModule, urlCategory: "security" },
 	{ ...mod02QueriesMutationsModule, urlCategory: "frontend" },
 	{ ...mod02QueryHooksModule, urlCategory: "frontend" },
 	{ ...mod02QueryingDataModule, urlCategory: "database" },
@@ -675,6 +705,7 @@ const rawModulesPart1 = [
 	{ ...mod02SqlIntermediateModule, urlCategory: "database" },
 	{ ...mod02StringProblemsModule, urlCategory: "backend" },
 	{ ...mod02StructuralPatternsModule, urlCategory: "architecture" },
+	{ ...mod02ThreatModelingBasicsModule, urlCategory: "security" },
 	{ ...mod02TypesInReactModule, urlCategory: "frontend" },
 	{ ...mod02VariablesTypesModule, urlCategory: "backend" },
 	{ ...mod02XunitBasicsModule, urlCategory: "backend" },
@@ -689,7 +720,7 @@ const rawModulesPart1 = [
 	{ ...mod03ControlFlowModule, urlCategory: "backend" },
 	{ ...mod03ConventionsRelationshipsModule, urlCategory: "backend" },
 	{ ...mod03FilteringProjectionModule, urlCategory: "backend" },
-	{ ...mod03IdentityModule, urlCategory: "backend" },
+	{ ...mod03IdentityModule, urlCategory: "security" },
 	{ ...mod03InheritanceModule, urlCategory: "fundamentals" },
 	{ ...mod03JoinsModule, urlCategory: "database" },
 	{ ...mod03KubernetesFundamentalsModule, urlCategory: "devops" },
@@ -698,28 +729,32 @@ const rawModulesPart1 = [
 	{ ...mod03MockingFakesModule, urlCategory: "backend" },
 	{ ...mod03ModelBindingModule, urlCategory: "backend" },
 	{ ...mod03MutationsModule, urlCategory: "frontend" },
+	{ ...mod03NetworkingTlsAndHttpsModule, urlCategory: "security" },
 	{ ...mod03PrismaQueriesMutationsModule, urlCategory: "frontend" },
 	{ ...mod03QueriesMutationsModule, urlCategory: "backend" },
+	{ ...mod03RagSecurityAndTenantIsolationModule, urlCategory: "security" },
 	{ ...mod03ReactReduxModule, urlCategory: "frontend" },
 	{ ...mod03ReactTestingLibraryModule, urlCategory: "frontend" },
 	{ ...mod03RoutingUrlsModule, urlCategory: "backend" },
 	{ ...mod03S3StorageCsharpModule, urlCategory: "backend" },
 	{ ...mod03ServerlessAndAzureFunctionsModule, urlCategory: "devops" },
 	{ ...mod03SqlAdvancedModule, urlCategory: "database" },
+	{ ...mod03SsrfUploadsAndSerializationModule, urlCategory: "security" },
 	{ ...mod03StateEventsModule, urlCategory: "frontend" },
 	{ ...mod03StructuralPatternsModule, urlCategory: "architecture" },
 	{ ...mod03TypingHooksModule, urlCategory: "frontend" },
-	{ ...mod03XssCsrfProtectionModule, urlCategory: "architecture" },
+	{ ...mod03XssCsrfProtectionModule, urlCategory: "security" },
 	{ ...mod04AdvancedFeaturesModule, urlCategory: "frontend" },
 	{ ...mod04AdvancedPatternsModule, urlCategory: "frontend" },
 	{ ...mod04AdvancedTypesModule, urlCategory: "frontend" },
-	{ ...mod04ApiSecurityRateLimitingModule, urlCategory: "architecture" },
+	{ ...mod04ApiSecurityRateLimitingModule, urlCategory: "security" },
 	{ ...mod04AwsSecretsManagerModule, urlCategory: "backend" },
 	{ ...mod04AzureKeyVaultSecretsModule, urlCategory: "backend" },
 	{ ...mod04AzureStorageProblemsModule, urlCategory: "devops" },
 	{ ...mod04BehavioralPatternsModule, urlCategory: "architecture" },
 	{ ...mod04ComponentTestingModule, urlCategory: "frontend" },
 	{ ...mod04ContainersAndContainerPlatformsModule, urlCategory: "devops" },
+	{ ...mod04CryptographyForDevelopersModule, urlCategory: "security" },
 	{ ...mod04DataOperationsConnectedModule, urlCategory: "backend" },
 	{ ...mod04DatabaseDataAccessModule, urlCategory: "backend" },
 	{ ...mod04EnterprisePatternsModule, urlCategory: "architecture" },
@@ -732,15 +767,17 @@ const rawModulesPart1 = [
 	{ ...mod04MiddlewarePipelineProblemsModule, urlCategory: "backend" },
 	{ ...mod04ModelBindingValidationModule, urlCategory: "backend" },
 	{ ...mod04NetworkingModule, urlCategory: "devops" },
-	{ ...mod04OauthModule, urlCategory: "backend" },
+	{ ...mod04OauthModule, urlCategory: "security" },
 	{ ...mod04OopModule, urlCategory: "backend" },
 	{ ...mod04PolymorphismModule, urlCategory: "fundamentals" },
 	{ ...mod04PrismaRelationsModule, urlCategory: "frontend" },
+	{ ...mod04ReactXssAndDomSecurityModule, urlCategory: "security" },
 	{ ...mod04ReduxMiddlewareModule, urlCategory: "frontend" },
 	{ ...mod04SetOperationsModule, urlCategory: "database" },
 	{ ...mod04SortingGroupingModule, urlCategory: "backend" },
 	{ ...mod04SqlExpertModule, urlCategory: "database" },
 	{ ...mod04StateReducersModule, urlCategory: "frontend" },
+	{ ...mod04ToolCallingAndMcpSecurityModule, urlCategory: "security" },
 	{ ...mod04TreeGraphProblemsModule, urlCategory: "backend" },
 	{ ...mod05AbstractionModule, urlCategory: "fundamentals" },
 	{ ...mod05AdvancedFeaturesModule, urlCategory: "backend" },
@@ -761,19 +798,22 @@ const rawModulesPart1 = [
 	{ ...mod05E2eTestingModule, urlCategory: "frontend" },
 	{ ...mod05GenericComponentsModule, urlCategory: "frontend" },
 	{ ...mod05GroupingAggregationSubqueriesModule, urlCategory: "database" },
+	{ ...mod05InsecureOutputHandlingModule, urlCategory: "security" },
 	{ ...mod05JoiningDataModule, urlCategory: "backend" },
 	{ ...mod05LifecycleEffectsModule, urlCategory: "frontend" },
-	{ ...mod05Oauth2FlowsDeepDiveModule, urlCategory: "backend" },
+	{ ...mod05Oauth2FlowsDeepDiveModule, urlCategory: "security" },
+	{ ...mod05OwaspTop10OverviewModule, urlCategory: "security" },
 	{ ...mod05PrismaMigrationsModule, urlCategory: "frontend" },
 	{ ...mod05RazorViewsModule, urlCategory: "backend" },
 	{ ...mod05RdsDynamodbModule, urlCategory: "backend" },
 	{ ...mod05ReduxPatternsModule, urlCategory: "frontend" },
-	{ ...mod05SecureApiDesignModule, urlCategory: "architecture" },
+	{ ...mod05SecureApiDesignModule, urlCategory: "security" },
 	{ ...mod05SerializationMappingModule, urlCategory: "backend" },
 	{ ...mod05StorageAndDataServicesModule, urlCategory: "devops" },
 	{ ...mod05StorageServicesModule, urlCategory: "devops" },
 	{ ...mod05TddModule, urlCategory: "backend" },
-	{ ...mod06AdvancedAuthorizationModule, urlCategory: "backend" },
+	{ ...mod05TokenStorageAndBffPatternModule, urlCategory: "security" },
+	{ ...mod06AdvancedAuthorizationModule, urlCategory: "security" },
 	{ ...mod06AdvancedTestingPatternsModule, urlCategory: "frontend" },
 	{ ...mod06ArchitecturalPatternsModule, urlCategory: "architecture" },
 	{ ...mod06ArchitecturePatternsModule, urlCategory: "architecture" },
@@ -783,17 +823,20 @@ const rawModulesPart1 = [
 	{ ...mod06CloudwatchCicdModule, urlCategory: "backend" },
 	{ ...mod06ContextRefsModule, urlCategory: "frontend" },
 	{ ...mod06DataModificationDmlModule, urlCategory: "database" },
+	{ ...mod06DataPrivacyPiiAndGuardrailsModule, urlCategory: "security" },
 	{ ...mod06DatabasesModule, urlCategory: "devops" },
 	{ ...mod06DatabasesAndCachingModule, urlCategory: "devops" },
 	{ ...mod06DependencyInjectionModule, urlCategory: "backend" },
-	{ ...mod06DependencySecurityModule, urlCategory: "architecture" },
+	{ ...mod06DependencySecurityModule, urlCategory: "security" },
 	{ ...mod06EfCoreProblemsModule, urlCategory: "backend" },
 	{ ...mod06ErrorHandlingModule, urlCategory: "backend" },
 	{ ...mod06ErrorHandlingOptimisticModule, urlCategory: "frontend" },
 	{ ...mod06ErrorHandlingValidationModule, urlCategory: "backend" },
+	{ ...mod06IdentitySessionsAndMfaModule, urlCategory: "security" },
 	{ ...mod06InterfacesAbstractClassesModule, urlCategory: "fundamentals" },
 	{ ...mod06MessagingEventsModule, urlCategory: "backend" },
 	{ ...mod06MonitoringCachingCicdModule, urlCategory: "backend" },
+	{ ...mod06NextjsFullStackSecurityModule, urlCategory: "security" },
 	{ ...mod06OfflineSupportPersistenceModule, urlCategory: "frontend" },
 	{ ...mod06PerformanceModule, urlCategory: "backend" },
 	{ ...mod06PerformancePatternsModule, urlCategory: "frontend" },
@@ -813,7 +856,7 @@ const rawModulesPart1 = [
 	{ ...mod07CustomHooksArchitectureModule, urlCategory: "frontend" },
 	{ ...mod07DatabaseSchemaTableObjectsModule, urlCategory: "database" },
 	{ ...mod07DesignPrinciplesModule, urlCategory: "fundamentals" },
-	{ ...mod07EnvironmentSecretsModule, urlCategory: "architecture" },
+	{ ...mod07EnvironmentSecretsModule, urlCategory: "security" },
 	{ ...mod07ErrorHandlingModule, urlCategory: "backend" },
 	{ ...mod07IdentitySecurityAndConfigurationModule, urlCategory: "devops" },
 	{ ...mod07LoadBalancingApplicationIntegrationModule, urlCategory: "devops" },
@@ -824,10 +867,13 @@ const rawModulesPart1 = [
 	{ ...mod07QueryingModule, urlCategory: "backend" },
 	{ ...mod07ReactRouterModule, urlCategory: "frontend" },
 	{ ...mod07RecursionProblemsModule, urlCategory: "backend" },
+	{ ...mod07RedTeamingAndSecurityEvalsModule, urlCategory: "security" },
 	{ ...mod07ReduxAdvancedConceptsModule, urlCategory: "frontend" },
-	{ ...mod07RefreshTokenStrategiesModule, urlCategory: "backend" },
+	{ ...mod07RefreshTokenStrategiesModule, urlCategory: "security" },
+	{ ...mod07SecurityTestingAndCicdForDotnetReactModule, urlCategory: "security" },
 	{ ...mod07SqsSnsEventsModule, urlCategory: "backend" },
 	{ ...mod07SubscriptionsRealtimeModule, urlCategory: "frontend" },
+	{ ...mod07SupplyChainAndSecretsModule, urlCategory: "security" },
 	{ ...mod07TestingBestPracticesModule, urlCategory: "frontend" },
 	{ ...mod07TestingQualityModule, urlCategory: "backend" },
 	{ ...mod07TestingReactQueryModule, urlCategory: "frontend" },
@@ -839,15 +885,16 @@ const rawModulesPart1 = [
 	{ ...mod08LambdaServerlessModule, urlCategory: "backend" },
 	{ ...mod08LocalStateManagementModule, urlCategory: "frontend" },
 	{ ...mod08LoggingConfigurationModule, urlCategory: "backend" },
+	{ ...mod08LoggingMonitoringAndIncidentBasicsModule, urlCategory: "security" },
 	{ ...mod08NetworkingAndApiPlatformsModule, urlCategory: "devops" },
 	{ ...mod08PerformanceOptimizationModule, urlCategory: "frontend" },
 	{ ...mod08QuantifiersElementOperatorsModule, urlCategory: "backend" },
 	{ ...mod08ReduxRealWorldModule, urlCategory: "frontend" },
 	{ ...mod08SecurityCryptographyModule, urlCategory: "backend" },
-	{ ...mod08SecurityTestingModule, urlCategory: "architecture" },
+	{ ...mod08SecurityTestingModule, urlCategory: "security" },
 	{ ...mod08ServerlessModule, urlCategory: "devops" },
 	{ ...mod08ServiceBusEventsModule, urlCategory: "backend" },
-	{ ...mod08SsoIdentityProvidersModule, urlCategory: "backend" },
+	{ ...mod08SsoIdentityProvidersModule, urlCategory: "security" },
 	{ ...mod08StateMachinesXstateModule, urlCategory: "frontend" },
 	{ ...mod08StylingModule, urlCategory: "frontend" },
 	{ ...mod08TestingDebuggingProblemsModule, urlCategory: "backend" },
@@ -861,7 +908,7 @@ const rawModulesPart1 = [
 	{ ...mod09PartitioningOperatorsModule, urlCategory: "backend" },
 	{ ...mod09PerformanceOptimizationModule, urlCategory: "frontend" },
 	{ ...mod09RealWorldPatternsModule, urlCategory: "frontend" },
-	{ ...mod09SecurityBestPracticesModule, urlCategory: "backend" },
+	{ ...mod09SecurityBestPracticesModule, urlCategory: "security" },
 	{ ...mod09SlidingWindowTwoPointerModule, urlCategory: "backend" },
 	{ ...mod09SsrNextjsPerformanceModule, urlCategory: "frontend" },
 	{ ...mod09UtilitiesHelpersModule, urlCategory: "backend" },
@@ -922,6 +969,7 @@ const rawModulesPart1 = [
 	{ ...agentsIntroductionModule, urlCategory: "ai" },
 	{ ...aiBasicsModule, urlCategory: "ai" },
 	{ ...aiCodingToolsModule, urlCategory: "ai" },
+	{ ...aiSecurityModule, urlCategory: "security" },
 	{ ...aiToolsOverviewModule, urlCategory: "ai" },
 	{ ...aiWorkflowsModule, urlCategory: "ai" },
 	{ ...airbnbBookingModule, urlCategory: "architecture" },
@@ -947,7 +995,7 @@ const rawModulesPart1 = [
 	{ ...aspnetCoreWebApiModule, urlCategory: "backend" },
 	{ ...aspnetSystemDesignModule, urlCategory: "architecture" },
 	{ ...atmMachineModule, urlCategory: "architecture" },
-	{ ...authenticationAuthorizationModule, urlCategory: "backend" },
+	{ ...authenticationAuthorizationModule, urlCategory: "security" },
 	{ ...automationBasicsModule, urlCategory: "ai" },
 	{ ...awsModule, urlCategory: "devops" },
 	{ ...awsModule1, urlCategory: "devops" },
@@ -990,6 +1038,7 @@ const rawModulesPart1 = [
 	{ ...csharpModule1, urlCategory: "backend" },
 	{ ...csharpModule2, urlCategory: "backend" },
 	{ ...csharpFundamentalsModule, urlCategory: "backend" },
+	{ ...cybersecurityFundamentalsModule, urlCategory: "security" },
 	{ ...dataFetchingPatternsModule, urlCategory: "frontend" },
 	{ ...dataManagementModule, urlCategory: "architecture" },
 	{ ...dataModificationDmlModule, urlCategory: "database" },
@@ -1010,6 +1059,7 @@ const rawModulesPart1 = [
 	{ ...dockerComposeModule, urlCategory: "devops" },
 	{ ...dotnetAiBackendModule, urlCategory: "ai" },
 	{ ...dotnetNugetPackagesModule, urlCategory: "backend" },
+	{ ...dotnetReactSecurityModule, urlCategory: "security" },
 	{ ...dropboxStorageModule, urlCategory: "architecture" },
 	{ ...ecommerceHldModule, urlCategory: "architecture" },
 	{ ...efCoreModule, urlCategory: "backend" },
@@ -1031,7 +1081,7 @@ const rawModulesPart1 = [
 	{ ...fullStackApiDesignModule, urlCategory: "frontend" },
 	{ ...fullStackSeniorProjectsModule, urlCategory: "architecture" },
 	{ ...fullstackScenariosModule, urlCategory: "architecture" },
-	{ ...fullstackSecurityModule, urlCategory: "architecture" },
+	{ ...fullstackSecurityModule, urlCategory: "security" },
 	{ ...generalModule, urlCategory: "fundamentals" },
 	{ ...gettingStartedModule, urlCategory: "ai" },
 	{ ...gettingStartedModule1, urlCategory: "database" },
@@ -1084,11 +1134,14 @@ const rawModulesPart1 = [
 	{ ...microservicesFundamentalsModule, urlCategory: "architecture" },
 	{ ...modernDataToolsModule, urlCategory: "database" },
 	{ ...modernStateApplicationArchitectureModule, urlCategory: "frontend" },
-	{ ...modernWebSecurityIdentityModule, urlCategory: "architecture" },
+	{ ...modernWebSecurityIdentityModule, urlCategory: "security" },
 	{ ...movieTicketBookingModule, urlCategory: "architecture" },
 	{ ...multimodalAiModule, urlCategory: "ai" },
 	{ ...netflixStreamingModule, urlCategory: "architecture" },
 	{ ...networkingProtocolsModule, urlCategory: "fundamentals" },
+];
+
+const rawModulesPart2 = [
 	{ ...nextJsFullStackReactModule, urlCategory: "frontend" },
 	{ ...normalizationExercisesModule, urlCategory: "database" },
 	{ ...notificationSystemModule, urlCategory: "architecture" },
@@ -1114,9 +1167,6 @@ const rawModulesPart1 = [
 	{ ...productionOwnershipModule, urlCategory: "fundamentals" },
 	{ ...productionReadinessModule, urlCategory: "devops" },
 	{ ...programmingComputerFundamentalsModule, urlCategory: "fundamentals" },
-];
-
-const rawModulesPart2 = [
 	{ ...programmingComputerWebFoundationsModule, urlCategory: "fundamentals" },
 	{ ...project1EnterpriseExpensePlatformModule, urlCategory: "architecture" },
 	{ ...project2CollaborativeCommunicationPlatformModule, urlCategory: "architecture" },

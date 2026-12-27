@@ -43,7 +43,7 @@ implementation role.
 ### Routing and SEO
 
 - Public pages are added to the sitemap; `/user/*` pages are not.
-- Crawl-restricted routes are reflected in `robots.ts`.
+- Crawl-restricted routes are reflected in `robots.ts` (note `robots.ts` currently blocks `/` while private).
 - New dynamic routes implement `generateStaticParams()`.
 - Metadata uses the SEO helpers and has the correct canonical path.
 - Previous/next order matches the sidebar and includes the module in lookups.
@@ -109,6 +109,7 @@ down as props.
 
 - `yarn typecheck` — passed
 - `yarn lint` — passed
+- `yarn format:check` — passed
 - `yarn test:content` — 58 passed, 0 failed
 - Not verified: browser rendering
 

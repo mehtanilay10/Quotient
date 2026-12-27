@@ -1,0 +1,23 @@
+{
+  "id": "module-sec-fund-08",
+  "slug": "08-logging-monitoring-and-incident-basics",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Logging, Monitoring, and Incident Basics",
+  "description": "Detect suspicious activity early without turning your logs into a data leak.",
+  "longDescription": "You cannot defend what you cannot observe. Learn what security events to log, how to redact sensitive fields, how to set actionable alerts, and how calm incident response and blameless postmortems work.",
+  "order": 8,
+  "difficulty": "intermediate",
+  "estimatedHours": 1.5,
+  "icon": "📡",
+  "tags": ["logging", "monitoring", "incident-response", "audit"],
+  "lessonSlugs": [
+    "security-logging-without-leaking-secrets",
+    "detecting-anomalies-and-alerting",
+    "incident-response-and-postmortems"
+  ],
+  "whatYouLearn": [
+    "Log security-relevant events with correlation IDs while redacting tokens and PII",
+    "Distinguish noisy logs from actionable security alerts",
+    "Follow the containment, eradication, recovery, and postmortem cycle during an incident"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "module-dnr-sec-02",
+  "slug": "02-ef-core-and-sql-injection-safety",
+  "courseSlug": "dotnet-react-security",
+  "title": "EF Core, SQL Injection, and Tenant Isolation",
+  "description": "Prevent raw-SQL injection, over-posting, and cross-tenant data leaks in .NET data access.",
+  "longDescription": "ORMs eliminate most classic SQL injection—until someone reaches for raw SQL or binds an entity directly from JSON. Learn how EF Core's parameterized APIs work, why DTO boundaries matter, and how global query filters enforce multi-tenant isolation.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedHours": 2,
+  "icon": "🗄️",
+  "tags": ["ef-core", "sql-injection", "over-posting", "multi-tenancy"],
+  "lessonSlugs": [
+    "parameterized-queries-and-fromsql-pitfalls",
+    "over-posting-and-dto-boundaries",
+    "tenant-isolation-with-global-query-filters"
+  ],
+  "whatYouLearn": [
+    "Use `FromSql` safely and spot `FromSqlRaw` string-interpolation bugs",
+    "Eliminate mass-assignment / over-posting with explicit request DTOs",
+    "Enforce tenant isolation via EF Core global query filters without forgetting bypass edge cases"
+  ]
+}

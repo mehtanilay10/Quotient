@@ -143,6 +143,7 @@ Run these in order:
 ```bash
 yarn typecheck
 yarn lint
+yarn format:check   # check Prettier formatting
 yarn test:content   # when content changed
 yarn build          # routing, generated content, PWA, or deployment changes
 ```
@@ -159,17 +160,19 @@ proof that types are correct.
 - **Dependabot**: Configured in `.github/dependabot.yml` to automatically check for dependency updates weekly
 - Review Dependabot PRs before merging to ensure compatibility
 
-### Code Formatting
+### Code Formatting & Git Hooks
 
 - **Prettier**: Configured in `.prettierrc` with project-specific settings
-- Run `yarn prettier --write .` to format files (add to package.json scripts if needed)
+- Run `yarn format` (`prettier --write .`) to format files or `yarn format:check` to verify
 - Generated content files are ignored via `.prettierignore`
+- **Husky**: Pre-commit runs `yarn format` and `yarn lint:fix`; pre-push runs `yarn typecheck`
 
 ### Security
 
-- **Rate Limiting**: Distributed rate limiting using Upstash Redis for serverless compatibility
-  - Falls back to in-memory for local development
-  - Three-tier rate limiting on magic link endpoint (global, per-IP, per-email)
+- **Rate Limiting & Caching**: Distributed via Upstash Redis (`UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`) for serverless compatibility
+  - Falls back to in-memory for local development when Redis is not configured
+  - Three-tier rate limiting on magic link endpoint (100/5 min global, 5/5 min per-IP, 3/5 min per-email)
+- **Optional Private Auth Gate**: Setting `SITE_REQUIRE_AUTH=true` gates all non-login, non-API pages at the edge in `middleware.ts`
 - **Security Headers**: Configured in `next.config.ts` and `middleware.ts`
   - HSTS, X-Frame-Options, X-Content-Type-Options, etc.
   - Middleware removes `x-powered-by` header

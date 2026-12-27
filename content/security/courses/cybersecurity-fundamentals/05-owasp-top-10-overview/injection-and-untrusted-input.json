@@ -1,0 +1,87 @@
+{
+  "id": "lesson-sec-fund-05-injection",
+  "slug": "injection-and-untrusted-input",
+  "moduleSlug": "05-owasp-top-10-overview",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Injection and Untrusted Input",
+  "description": "See why string concatenation breaks across SQL, shells, HTML, and file paths—and apply structural defenses.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "tags": ["injection", "sqli", "xss", "command-injection", "path-traversal"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Whether the target is a SQL database, an operating system shell, a browser DOM, or a filesystem path, **injection** shares one root cause: untrusted text is concatenated into a string that a parser interprets as instructions instead of passive data."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Injection Class", "Vulnerable Pattern", "Structural Fix"],
+        "rows": [
+          [
+            "**SQL Injection**",
+            "`\"SELECT * FROM Users WHERE Name = '\" + name + \"'\"`",
+            "Parameterized queries (`@name` / LINQ) so SQL parses the structure first"
+          ],
+          [
+            "**Command Injection**",
+            "`Process.Start(\"bash\", $\"-c \\\"convert {file}\\\"\")`",
+            "Skip the shell; pass discrete arguments via `ProcessStartInfo.ArgumentList`"
+          ],
+          [
+            "**Cross-Site Scripting (XSS)**",
+            "`element.innerHTML = userInput`",
+            "Auto-escaping templates (React JSX) + HTML sanitization + safe URL schemes"
+          ],
+          [
+            "**Path Traversal**",
+            "`Path.Combine(uploadDir, userFileName)` (`../../.env`)",
+            "Store under server-generated UUIDs or canonicalize with `Path.GetFullPath` and verify prefix"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Command injection vs. safe ArgumentList in C#",
+        "content": "Passing a filename through a shell lets `; rm -rf` or `$(whoami)` execute; `ArgumentList` passes the value as a single literal OS argument.",
+        "language": "csharp",
+        "code": "// VULNERABLE: shell interprets metacharacters inside `userInput`\n// Process.Start(\"/bin/sh\", $\"-c \\\"exiftool {userInput}\\\"\");\n\n// SAFE: invoke binary directly with discrete ArgumentList entries\nvar psi = new ProcessStartInfo(\"exiftool\")\n{\n    RedirectStandardOutput = true,\n    UseShellExecute = false\n};\npsi.ArgumentList.Add(validatedSafePath);\nusing var proc = Process.Start(psi);"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "Input validation + structural separation work together",
+        "text": "Reject unexpected shapes early (for example, check that an ID is a valid `Guid` or an enum matches known values), **and** always use parameterized/escaped APIs downstream so even strange valid strings (like the last name `O'Connor`) cannot break syntax."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Injection happens whenever user data can alter the syntax of a downstream interpreter.",
+          "Blocklists (`REPLACE('--', '')`) fail; use structural separation (parameters, `ArgumentList`, JSX escaping).",
+          "Pair schema validation at the boundary with safe APIs at every sink."
+        ],
+        "takeaway": "Keep data strictly inside data channels—never concatenate untrusted strings into commands, queries, or markup."
+      }
+    }
+  ],
+  "relatedLessons": ["broken-access-control-and-idor", "security-misconfiguration-and-ssrf"],
+  "furtherReading": [
+    {
+      "title": "OWASP Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Defensive patterns across SQL, OS commands, LDAP, and templating."
+    }
+  ]
+}

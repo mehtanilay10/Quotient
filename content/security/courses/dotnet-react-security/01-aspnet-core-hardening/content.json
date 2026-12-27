@@ -1,0 +1,23 @@
+{
+  "id": "module-dnr-sec-01",
+  "slug": "01-aspnet-core-hardening",
+  "courseSlug": "dotnet-react-security",
+  "title": "ASP.NET Core Hardening",
+  "description": "Lock down HTTP headers, request limits, error responses, and ASP.NET Core Data Protection.",
+  "longDescription": "Hardening an ASP.NET Core backend starts at the HTTP pipeline. Learn how to enforce security headers, cap request sizes to prevent resource exhaustion, return safe ProblemDetails errors, and protect cookies and tokens with Data Protection keys.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedHours": 2,
+  "icon": "🧱",
+  "tags": ["asp.net core", "headers", "csp", "data-protection"],
+  "lessonSlugs": [
+    "security-headers-csp-and-hsts",
+    "request-limits-validation-and-error-handling",
+    "aspnet-core-data-protection-api"
+  ],
+  "whatYouLearn": [
+    "Configure CSP, HSTS, X-Content-Type-Options, and Referrer-Policy in ASP.NET Core",
+    "Set Kestrel payload limits and sanitize ProblemDetails error output",
+    "Configure Data Protection key persistence across multi-instance deployments"
+  ]
+}

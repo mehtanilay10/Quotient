@@ -1,0 +1,23 @@
+{
+  "id": "module-sec-fund-02",
+  "slug": "02-threat-modeling-basics",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Threat Modeling Basics",
+  "description": "Identify trust boundaries, map attack surfaces, and apply STRIDE before writing code.",
+  "longDescription": "Threat modeling helps teams find design flaws when they are cheapest to fix. Learn how to map data flows, spot trust boundaries, apply STRIDE, and bring practical threat modeling into pull requests.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedHours": 1.5,
+  "icon": "🗺️",
+  "tags": ["threat-modeling", "stride", "architecture", "security"],
+  "lessonSlugs": [
+    "assets-entry-points-and-trust-boundaries",
+    "stride-threat-modeling",
+    "threat-modeling-in-code-reviews"
+  ],
+  "whatYouLearn": [
+    "Draw a simple data-flow diagram and mark trust boundaries",
+    "Walk through the six STRIDE threat categories on a feature",
+    "Ask lightweight threat-modeling questions during design and PR reviews"
+  ]
+}

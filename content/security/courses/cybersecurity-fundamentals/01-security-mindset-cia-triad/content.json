@@ -1,0 +1,23 @@
+{
+  "id": "module-sec-fund-01",
+  "slug": "01-security-mindset-cia-triad",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Security Mindset & CIA Triad",
+  "description": "Understand confidentiality, integrity, availability, risk reasoning, and defense in depth.",
+  "longDescription": "Security starts with how you reason about failure and abuse. This module introduces the CIA triad, the difference between threats, vulnerabilities, and risk, and foundational principles such as least privilege and defense in depth.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedHours": 1.5,
+  "icon": "🧭",
+  "tags": ["security", "fundamentals", "cia-triad", "risk"],
+  "lessonSlugs": [
+    "cia-triad-and-security-goals",
+    "threats-vulnerabilities-and-risk",
+    "defense-in-depth-and-least-privilege"
+  ],
+  "whatYouLearn": [
+    "Explain confidentiality, integrity, and availability with concrete software examples",
+    "Distinguish assets, threats, vulnerabilities, and risk",
+    "Apply defense in depth, least privilege, and fail-closed defaults"
+  ]
+}

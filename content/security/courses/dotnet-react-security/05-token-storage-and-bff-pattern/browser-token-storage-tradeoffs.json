@@ -1,0 +1,91 @@
+{
+  "id": "lesson-dnr-sec-05-token-storage",
+  "slug": "browser-token-storage-tradeoffs",
+  "moduleSlug": "05-token-storage-and-bff-pattern",
+  "courseSlug": "dotnet-react-security",
+  "title": "Browser Token Storage Trade-offs",
+  "description": "Evaluate `localStorage`, in-memory JS closures, and `HttpOnly` cookies against XSS exfiltration and CSRF.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["tokens", "localstorage", "httponly", "xss", "csrf"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "One of the sharpest security debates in React architecture is where to hold authentication tokens. Historically, SPAs wrote JWT access and refresh tokens into `localStorage` for convenience—leaving them completely exposed to any XSS payload or compromised npm dependency."
+      }
+    },
+    {
+      "type": "comparison-cards",
+      "data": {
+        "title": "Comparing Browser Credential Storage",
+        "cards": [
+          {
+            "title": "localStorage / sessionStorage",
+            "description": "Synchronous key-value store readable by any script on the origin.",
+            "pros": ["Easy to read in `fetch` wrappers", "Immune to classic cookie CSRF"],
+            "cons": [
+              "Trivial for any XSS snippet or third-party script to steal and replay from another machine",
+              "Refresh tokens stay valid long after the tab closes"
+            ],
+            "tags": ["avoid-for-tokens"]
+          },
+          {
+            "title": "In-Memory JS State",
+            "description": "Token kept only inside a private closure or React state; disappears on reload.",
+            "pros": ["Not persisted on disk or readable via `localStorage.getItem`"],
+            "cons": [
+              "Active XSS can still intercept network calls or hijack the token while the tab is open",
+              "Needs silent auth flow on hard refresh"
+            ],
+            "tags": ["spa-memory"]
+          },
+          {
+            "title": "HttpOnly Cookie via BFF (Recommended)",
+            "description": "Browser holds only an opaque `HttpOnly; Secure; SameSite` session cookie; backend keeps OAuth tokens.",
+            "pros": [
+              "JavaScript can never read or exfiltrate the cookie or OAuth tokens",
+              "Supports immediate server-side session revocation"
+            ],
+            "cons": ["Requires same-site/CORS alignment and explicit CSRF protection on mutations"],
+            "tags": ["recommended", "bff"]
+          }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "important",
+        "title": "Why XSS + HttpOnly is still strictly better than XSS + localStorage",
+        "text": "An XSS vulnerability while the user is on the page can still perform actions during that open tab—but with `HttpOnly` cookies, the attacker **cannot steal your refresh token** and continue impersonating the user for weeks from their own server after the tab closes."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Never store OAuth refresh tokens or long-lived JWTs in `localStorage`.",
+          "Prefer `HttpOnly`, `Secure`, `SameSite` cookies backed by a same-origin BFF.",
+          "Combine `HttpOnly` cookies with CSRF defense and strict CSP for defense in depth."
+        ],
+        "takeaway": "Keep OAuth secrets off `window.localStorage`—use `HttpOnly` cookies so XSS cannot export long-lived sessions."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "backend-for-frontend-bff-with-dotnet-and-react",
+    "csrf-protection-with-double-submit-and-antiforgery"
+  ],
+  "furtherReading": [
+    {
+      "title": "IETF OAuth 2.0 for Browser-Based Applications (BCP)",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-browser-based-apps",
+      "type": "article",
+      "author": "IETF OAuth Working Group",
+      "description": "Current industry best practice recommending the BFF pattern over browser token storage."
+    }
+  ]
+}

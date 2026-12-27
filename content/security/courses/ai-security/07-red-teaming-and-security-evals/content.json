@@ -1,0 +1,23 @@
+{
+  "id": "module-ai-sec-07",
+  "slug": "07-red-teaming-and-security-evals",
+  "courseSlug": "ai-security",
+  "title": "AI Red Teaming and Security Evals",
+  "description": "Continuously test AI applications for prompt injection, cross-tenant leaks, and unsafe tool calls.",
+  "longDescription": "Prompt tweaks and model upgrades can silently break safety boundaries. Learn how to run practical AI red-teaming exercises, build automated security regression evals in CI, and monitor production AI telemetry for abuse.",
+  "order": 7,
+  "difficulty": "advanced",
+  "estimatedHours": 1.5,
+  "icon": "🧪",
+  "tags": ["red-teaming", "evals", "monitoring", "ai-security"],
+  "lessonSlugs": [
+    "adversarial-testing-for-llm-apps",
+    "building-injection-regression-evals",
+    "monitoring-and-incident-response-for-ai"
+  ],
+  "whatYouLearn": [
+    "Design a structured red-team test plan covering injection, RAG ACLs, and tools",
+    "Run automated adversarial regression evals whenever prompts or models change",
+    "Detect and contain live AI abuse with telemetry and feature kill-switches"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "module-sec-fund-06",
+  "slug": "06-identity-sessions-and-mfa",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Identity, Sessions, and MFA",
+  "description": "Protect user accounts with MFA, safe session management, and brute-force defenses.",
+  "longDescription": "Stolen and reused passwords account for a massive share of compromises. Learn how multi-factor authentication and passkeys protect accounts, how cookie-based and token-based sessions differ, and how to defend login and reset flows.",
+  "order": 6,
+  "difficulty": "beginner",
+  "estimatedHours": 1.5,
+  "icon": "🪪",
+  "tags": ["identity", "mfa", "passkeys", "sessions"],
+  "lessonSlugs": [
+    "passwords-mfa-and-passkeys",
+    "cookies-sessions-and-stateless-tokens",
+    "account-recovery-and-brute-force-defense"
+  ],
+  "whatYouLearn": [
+    "Compare SMS codes, TOTP apps, and phishing-resistant passkeys (WebAuthn)",
+    "Choose safely between HttpOnly session cookies and stateless bearer tokens",
+    "Protect login, magic-link, and password-reset flows against credential stuffing and enumeration"
+  ]
+}

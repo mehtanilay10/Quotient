@@ -1,0 +1,23 @@
+{
+  "id": "module-dnr-sec-06",
+  "slug": "06-nextjs-full-stack-security",
+  "courseSlug": "dotnet-react-security",
+  "title": "Next.js & Full-Stack React Security",
+  "description": "Prevent Server Component data leaks, unauthenticated Server Actions, and middleware bypasses.",
+  "longDescription": "Modern React frameworks like Next.js run code on both server and client. That introduces new security boundaries: props crossing from Server Components to Client Components are serialized into the HTML payload, and Server Actions are public HTTP POST endpoints.",
+  "order": 6,
+  "difficulty": "intermediate",
+  "estimatedHours": 2,
+  "icon": "▲",
+  "tags": ["nextjs", "rsc", "server-actions", "middleware"],
+  "lessonSlugs": [
+    "server-components-vs-client-serialization-leaks",
+    "securing-server-actions-and-route-handlers",
+    "middleware-auth-is-not-enough"
+  ],
+  "whatYouLearn": [
+    "Prevent sensitive database columns or secrets from serializing into Client Component props",
+    "Authenticate, authorize, and Zod-validate every Next.js Server Action and Route Handler",
+    "Avoid relying solely on `middleware.ts` for authorization checks"
+  ]
+}

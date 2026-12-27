@@ -42,6 +42,7 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   devops: <GitBranch className="h-4 w-4" aria-hidden="true" />,
   ai: <BrainCircuit className="h-4 w-4" aria-hidden="true" />,
   architecture: <Layers className="h-4 w-4" aria-hidden="true" />,
+  security: <ShieldCheck className="h-4 w-4" aria-hidden="true" />,
   fundamentals: <Compass className="h-4 w-4" aria-hidden="true" />,
 };
 

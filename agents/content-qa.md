@@ -26,6 +26,7 @@ Cover those manually.
 yarn test:content
 yarn typecheck
 yarn lint
+yarn format:check
 ```
 
 `yarn build` is optional for route-level regressions. It is slow and writes to

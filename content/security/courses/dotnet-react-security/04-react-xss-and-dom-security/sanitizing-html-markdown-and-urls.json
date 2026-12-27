@@ -1,0 +1,62 @@
+{
+  "id": "lesson-dnr-sec-04-sanitizing",
+  "slug": "sanitizing-html-markdown-and-urls",
+  "moduleSlug": "04-react-xss-and-dom-security",
+  "courseSlug": "dotnet-react-security",
+  "title": "Sanitizing HTML, Markdown, and URLs",
+  "description": "Safely render user-supplied links, rich text, and Markdown without falling back to fragile regex filters.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "tags": ["dompurify", "markdown", "urls", "xss", "react"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "When building blogs, comments, or AI chat interfaces in React, users frequently expect clickable links and formatted Markdown. Regex blacklists like `str.replace(/<script>/gi, '')` fail immediately against `<img src=x onerror=alert(1)>`, `<svg onload=...>`, or `java&#x09;script:alert(1)`."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Protocol-safe URL validator + DOMPurify allowlist in React",
+        "content": "Parse URLs with the native `URL` constructor (which normalizes whitespace and entities) and enforce `https:` / `http:`. When HTML is truly required, sanitize with DOMPurify using a minimal tag allowlist.",
+        "language": "tsx",
+        "code": "import DOMPurify from \"dompurify\";\n\nexport function toSafeHttpUrl(raw: string): string | null {\n  try {\n    // Provide a base URL so relative paths like \"/docs\" stay valid if desired,\n    // or omit base if only absolute external URLs should be accepted.\n    const parsed = new URL(raw.trim());\n    return parsed.protocol === \"https:\" || parsed.protocol === \"http:\"\n      ? parsed.toString()\n      : null;\n  } catch {\n    return null;\n  }\n}\n\nexport function SafeExternalLink({ href, children }: { href: string; children: React.ReactNode }) {\n  const safeHref = toSafeHttpUrl(href);\n  if (!safeHref) return <span>{children}</span>;\n  return (\n    <a href={safeHref} target=\"_blank\" rel=\"noopener noreferrer\">\n      {children}\n    </a>\n  );\n}\n\nexport function SafeRichHtml({ html }: { html: string }) {\n  const clean = DOMPurify.sanitize(html, {\n    ALLOWED_TAGS: [\"p\", \"b\", \"i\", \"em\", \"strong\", \"ul\", \"ol\", \"li\", \"a\", \"code\", \"pre\"],\n    ALLOWED_ATTR: [\"href\", \"rel\", \"target\"],\n    ALLOW_DATA_ATTR: false,\n  });\n  return <div dangerouslySetInnerHTML={{ __html: clean }} />;\n}"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "Watch Markdown renderers too",
+        "text": "Libraries such as `react-markdown` do not execute raw HTML unless you attach `rehype-raw`. Keep raw HTML disabled unless sanitized with `rehype-sanitize`, and sanitize custom link renderers so `javascript:` links cannot render."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Never write custom regex HTML filters—use DOMPurify or keep Markdown strictly non-HTML.",
+          "Validate every dynamic `href` / `src` with `new URL()` and an `https:`/`http:` allowlist.",
+          "Always pair `target=\"_blank\"` with `rel=\"noopener noreferrer\"`."
+        ],
+        "takeaway": "Strict parser-based allowlists for URLs and HTML tags defeat obfuscated XSS payloads cleanly."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "jsx-escaping-and-dangerouslysetinnerhtml",
+    "subresource-integrity-and-third-party-scripts"
+  ],
+  "furtherReading": [
+    {
+      "title": "DOMPurify Documentation",
+      "url": "https://github.com/cure53/DOMPurify",
+      "type": "tool",
+      "author": "Cure53",
+      "description": "Fast, tolerant XSS sanitizer for HTML, MathML, and SVG."
+    }
+  ]
+}

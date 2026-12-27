@@ -58,6 +58,8 @@ content tree.
 | Database          | PostgreSQL via Prisma Client                                                             |
 | Code highlighting | `react-shiki` (Shiki)                                                                    |
 | Diagrams          | Mermaid, dynamically imported on the client                                              |
+| PDF export        | `jspdf` + `html2canvas`, dynamically imported on the client (`PdfDownloadButton`)        |
+| Rate limit/cache  | Upstash Redis (`@upstash/redis`), with in-memory fallback when unconfigured              |
 | PWA               | `@ducanh2912/next-pwa`                                                                   |
 | Search            | In-process scoring over the bundled content graph                                        |
 
@@ -133,8 +135,8 @@ or receive data as props.
 | `/sitemap.xml`, `/robots.txt`                                 | Generated metadata routes          |
 
 Categories come from the content tree: `ai`, `architecture`, `backend`,
-`database`, `devops`, `frontend`, and `fundamentals`. `fundamentals` is
-intentionally hidden from the navigation bar.
+`database`, `devops`, `frontend`, `fundamentals`, and `security`. `fundamentals`
+is intentionally hidden from the navigation bar.
 
 There are no top-level `/courses`, `/problems`, `/cheatsheet`, or
 `/question-answers` pages. Old `/dotnet/*` and `/cloud/*` URLs permanently
@@ -248,13 +250,18 @@ size and density apply before first paint.
 
 ## 8. Security boundaries
 
+- `middleware.ts` removes `x-powered-by` and optionally enforces a site-wide
+  auth gate when `SITE_REQUIRE_AUTH=true` (verifying the Auth.js JWE cookie at
+  the edge with `jose` + `@panva/hkdf` and redirecting unauthenticated page
+  requests to `/login`).
 - `/user/*` is gated by `app/user/layout.tsx`; API routes are gated by
   `createApiAuthHandler`. Handlers never accept a user ID from the client.
 - Mutating API requests require the `quotient_csrf` cookie echoed in
   `x-csrf-token`. `apiFetch` handles this for client code.
 - Request bodies are constrained with Zod in `lib/validators.ts`.
-- Rate limits are in-memory sliding windows keyed by client IP and route. They
-  are per instance, not global across serverless instances.
+- Rate limits (`lib/rateLimit.ts`) use sliding windows backed by Upstash Redis
+  (`UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`) across serverless
+  instances, falling back to an in-memory map per instance in local development.
 - Auth and database secrets stay in server environment variables. Only
   `NEXT_PUBLIC_*` values reach the browser.
 - Lesson content is rendered through dedicated components; raw HTML is not
@@ -265,13 +272,17 @@ size and density apply before first paint.
 ## 9. Caching and deployment
 
 - Static generation produces HTML for all content routes.
-- Progress and bookmark GET responses use a 30-second in-memory cache per user,
+- Progress and bookmark GET responses use a 30-second cache per user via
+  `lib/cache.ts` (Upstash Redis when configured, in-memory fallback locally),
   invalidated on writes.
 - Search is capped at 200 characters and 20 requests/minute per IP.
 - Sidebars receive lesson metadata without `blocks`.
-- Shiki, Mermaid, and modals are dynamically imported.
+- Shiki, Mermaid, PDF export (`jspdf` / `html2canvas`), and modals are
+  dynamically imported.
 - `app/sitemap.ts` lists static routes and walks all content, de-duplicating
-  URLs. `app/robots.ts` blocks `/api/`, `/login`, and `/user/`.
+  URLs while excluding `/user/*` and `/login`. `app/robots.ts` currently sets
+  `disallow: "/"` (alongside `robots: { index: false, follow: false }` in
+  `app/layout.tsx`) while the deployment is private.
 - `scripts/vercel-build.js` runs `prisma generate`, `prisma migrate deploy`, and
   the Next.js build. It handles an already-populated database without migration
   history before retrying.
@@ -283,12 +294,12 @@ account feature need `DATABASE_URL` plus Auth.js credentials.
 
 ## 10. Where to extend
 
-| Change                     | Primary files                                                                                                    |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Add a content block type   | `types/index.ts`, `components/content/ContentBlockRenderer.tsx`                                                  |
-| Add a content category     | `content/<category>/…`, `lib/content.ts` (`CATEGORY_META`, `CATEGORY_ORDER`)                                     |
-| Add a route                | `app/<route>/page.tsx`, navigation in `lib/content.ts`, `app/sitemap.ts`, `app/robots.ts`                        |
-| Add an API endpoint        | `app/api/<name>/route.ts`, `lib/validators.ts`, perhaps `lib/cache.ts`                                           |
-| Add an account page        | `app/user/<page>/`, `components/user/UserNav.tsx`, Navbar user menu                                              |
-| Change user persistence    | `prisma/schema.prisma`, a migration, the relevant route handler, and the matching provider/hook                  |
-| Change appearance behavior | `lib/appearance.ts`, `hooks/useUserPreferences.ts`, `components/user/PreferencesProvider.tsx`, `app/globals.css` |
+| Change                     | Primary files                                                                                                                           |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Add a content block type   | `types/index.ts`, `components/content/ContentBlockRenderer.tsx`                                                                         |
+| Add a content category     | `content/<category>/…`, `lib/content.ts` (`CATEGORY_META`, `CATEGORY_ORDER`), `app/page.tsx` (`CATEGORY_ICONS`), `lib/content-hrefs.ts` |
+| Add a route                | `app/<route>/page.tsx`, navigation in `lib/content.ts`, `app/sitemap.ts`, `app/robots.ts`                                               |
+| Add an API endpoint        | `app/api/<name>/route.ts`, `lib/validators.ts`, perhaps `lib/cache.ts`                                                                  |
+| Add an account page        | `app/user/<page>/`, `components/user/UserNav.tsx`, Navbar user menu                                                                     |
+| Change user persistence    | `prisma/schema.prisma`, a migration, the relevant route handler, and the matching provider/hook                                         |
+| Change appearance behavior | `lib/appearance.ts`, `hooks/useUserPreferences.ts`, `components/user/PreferencesProvider.tsx`, `app/globals.css`                        |

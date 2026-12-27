@@ -1,0 +1,93 @@
+{
+  "id": "lesson-dnr-sec-07-pr-pipelines",
+  "slug": "automated-security-checks-in-pr-pipelines",
+  "moduleSlug": "07-security-testing-and-cicd-for-dotnet-react",
+  "courseSlug": "dotnet-react-security",
+  "title": "Automated Security Checks in PR Pipelines",
+  "description": "Layer secret scanning, Roslyn/ESLint security rules, CodeQL/SAST, and authz integration tests on every PR.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["cicd", "sast", "secret-scanning", "github-actions", "roslyn"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Humans are great at reviewing business logic and trust boundaries, and terrible at spotting one `FromSqlRaw` string or a committed API token hidden inside a 40-file pull request. Automate mechanical checks on every PR so reviewers can focus on design."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Check Layer", "Tooling Examples", "What It Catches"],
+        "rows": [
+          [
+            "**Secret Scanning**",
+            "GitHub Push Protection, Gitleaks, TruffleHog",
+            "API keys, private keys, connection strings before commit/merge"
+          ],
+          [
+            "**Compiler & Linter Rules**",
+            ".NET Roslyn Security Analyzers, `eslint-plugin-react`, `tsc --noEmit`",
+            "Dangerous sinks (`dangerouslySetInnerHTML`, `FromSqlRaw`, weak crypto, `target=\"_blank\"` without `rel`)"
+          ],
+          [
+            "**SAST**",
+            "GitHub CodeQL, Semgrep",
+            "Taint flows from HTTP input to SQL, commands, SSRF, or XSS"
+          ],
+          [
+            "**Authz & E2E Tests**",
+            "xUnit `WebApplicationFactory`, Playwright",
+            "Missing `[Authorize]`, broken CSRF, cross-tenant IDOR, header regressions"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "checklist",
+      "data": {
+        "title": "Rolling Out a Zero-Friction PR Security Gate",
+        "items": [
+          {
+            "text": "Start with high-confidence rules so developers never ignore alerts",
+            "hint": "Tune or suppress verified false positives quickly."
+          },
+          {
+            "text": "Block merge on leaked secrets, broken authz tests, and high-confidence SAST bugs",
+            "hint": "Run noisy exploratory scans asynchronously on `main` rather than blocking every PR."
+          },
+          {
+            "text": "Require at least one human code owner review on auth, database, and CI workflow paths",
+            "hint": "Use `CODEOWNERS` for `auth*`, `prisma/`, and `.github/workflows/`."
+          }
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Combine secret scanning, Roslyn/ESLint rules, SAST, and negative authz tests.",
+          "Keep PR checks fast and high-signal to preserve developer trust.",
+          "Use `CODEOWNERS` on auth, permissions, and CI files."
+        ],
+        "takeaway": "Automate mechanical bug detection in CI so code reviewers can focus on architecture and authorization logic."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "writing-authorization-integration-tests-in-xunit",
+    "auditing-nuget-and-npm-dependencies"
+  ],
+  "furtherReading": [
+    {
+      "title": "GitHub CodeQL for C# and JavaScript/TypeScript",
+      "url": "https://codeql.github.com/docs/",
+      "type": "article",
+      "author": "GitHub",
+      "description": "Semantic code analysis for taint-tracking vulnerabilities in PRs."
+    }
+  ]
+}

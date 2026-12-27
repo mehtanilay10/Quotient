@@ -1,0 +1,23 @@
+{
+  "id": "module-sec-fund-05",
+  "slug": "05-owasp-top-10-overview",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "OWASP Top 10 Overview",
+  "description": "Recognize the most common web application vulnerabilities and how to prevent them.",
+  "longDescription": "The OWASP Top 10 catalogs the most impactful web security risks. This module turns those categories into concrete engineering patterns: preventing IDOR and broken access control, eliminating injection, and locking down misconfigurations and SSRF.",
+  "order": 5,
+  "difficulty": "intermediate",
+  "estimatedHours": 2.5,
+  "icon": "🐞",
+  "tags": ["owasp", "access-control", "injection", "ssrf"],
+  "lessonSlugs": [
+    "broken-access-control-and-idor",
+    "injection-and-untrusted-input",
+    "security-misconfiguration-and-ssrf"
+  ],
+  "whatYouLearn": [
+    "Spot and prevent Broken Object Level Authorization (IDOR) in APIs",
+    "Eliminate SQL, command, and HTML injection by separating code from data",
+    "Identify dangerous misconfigurations and Server-Side Request Forgery (SSRF)"
+  ]
+}

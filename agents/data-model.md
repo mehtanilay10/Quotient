@@ -26,6 +26,7 @@ content/
   devops/
   frontend/
   fundamentals/
+  security/
 ```
 
 Each category can contain:
@@ -110,26 +111,28 @@ erDiagram
 
 ### Lesson fields
 
-| Field                  | Type                   | Required         | Meaning                         |
-| ---------------------- | ---------------------- | ---------------- | ------------------------------- |
-| `id`                   | `string`               | yes              | Stable content ID               |
-| `slug`                 | `string`               | yes              | URL segment and lookup key      |
-| `moduleSlug`           | `string`               | yes              | Parent module                   |
-| `courseSlug`           | `string`               | yes              | Parent course                   |
-| `title`                | `string`               | yes              | Display title                   |
-| `description`          | `string`               | yes              | Summary and search text         |
-| `order`                | `number`               | yes              | Sort order within the module    |
-| `difficulty`           | `Difficulty`           | yes              | Difficulty label                |
-| `estimatedMinutes`     | `number`               | yes              | Reading/working time            |
-| `tags`                 | `string[]`             | no               | Search and filtering            |
-| `technology`           | `string`               | question answers | Display technology, e.g. `"C#"` |
-| `prerequisites`        | `string[]`             | no               | Lesson slugs                    |
-| `isOptional`           | `boolean`              | no               | Marks optional material         |
-| `skipLabel`            | `string`               | no               | Label for optional material     |
-| `blocks`               | `ContentBlock[]`       | yes              | Lesson body                     |
-| `relatedLessons`       | `string[]`             | no               | Same-course lesson slugs        |
-| `relatedGlossaryTerms` | `string[]`             | no               | Glossary slugs                  |
-| `furtherReading`       | `FurtherReadingItem[]` | no               | External reading                |
+| Field              | Type             | Required         | Meaning                         |
+| ------------------ | ---------------- | ---------------- | ------------------------------- |
+| `id`               | `string`         | yes              | Stable content ID               |
+| `slug`             | `string`         | yes              | URL segment and lookup key      |
+| `moduleSlug`       | `string`         | yes              | Parent module                   |
+| `courseSlug`       | `string`         | yes              | Parent course                   |
+| `title`            | `string`         | yes              | Display title                   |
+| `description`      | `string`         | yes              | Summary and search text         |
+| `order`            | `number`         | yes              | Sort order within the module    |
+| `difficulty`       | `Difficulty`     | yes              | Difficulty label                |
+| `estimatedMinutes` | `number`         | yes              | Reading/working time            |
+| `tags`             | `string[]`       | no               | Search and filtering            |
+| `technology`       | `string`         | question answers | Display technology, e.g. `"C#"` |
+| `prerequisites`    | `string[]`       | no               | Lesson slugs                    |
+| `isOptional`       | `boolean`        | no               | Marks optional material         |
+| `skipLabel`        | `string`         | no               | Label for optional material     |
+| `blocks`           | `ContentBlock[]` | yes              | Lesson body                     |
+
+_(Note: `scripts/test-content.ts` validates lesson JSON keys against an explicit allowlist `LESSON_FIELDS`, which currently excludes `isOptional` and `skipLabel` on lessons—keep those at the module level unless `LESSON_FIELDS` is extended.)_
+| `relatedLessons` | `string[]` | no | Same-course lesson slugs |
+| `relatedGlossaryTerms` | `string[]` | no | Glossary slugs |
+| `furtherReading` | `FurtherReadingItem[]` | no | External reading |
 
 `FurtherReadingItem` has `title`, `url`, `type` (`article`, `video`, `course`,
 or `tool`), and optional `author` and `description`.

@@ -1,0 +1,65 @@
+{
+  "id": "lesson-dnr-sec-07-dependency-audits",
+  "slug": "auditing-nuget-and-npm-dependencies",
+  "moduleSlug": "07-security-testing-and-cicd-for-dotnet-react",
+  "courseSlug": "dotnet-react-security",
+  "title": "Auditing NuGet and npm Dependencies",
+  "description": "Run transitive audits cleanly, triage real runtime exposure, and keep Dependabot updates manageable.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 16,
+  "tags": ["nuget", "npm", "yarn", "vulnerabilities", "dependabot"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Both .NET and React ecosystems pull deep transitive dependency trees. Running audits with transitive visibility—and separating real production runtime exposure from local build tools—lets teams patch genuine risks without stalling on false-positive noise."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Practical NuGet and npm/Yarn audit commands",
+        "content": "Include `--include-transitive` in .NET so indirect packages are not hidden, and filter production runtime trees in Node.",
+        "language": "bash",
+        "code": "# .NET: inspect direct and transitive NuGet packages across the solution\ndotnet list package --vulnerable --include-transitive\n\n# npm: inspect runtime dependencies only\nnpm audit --omit=dev --audit-level=high\n\n# Yarn (v1): inspect high/critical advisories\nyarn audit --groups dependencies --level high"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "title": "Effective Dependency Triage Workflow",
+        "items": [
+          "**Check reachability first:** Is the vulnerable package shipped in production or only used by ESLint/Jest in CI?",
+          "**Update parent packages cleanly before adding overrides:** Upgrading the direct dependency resolves transitive CVEs cleanly without pinning fragile `resolutions`.",
+          "**Group weekly Dependabot updates:** Batch minor/patch updates weekly so your lockfile stays fresh and urgent security patches never require a massive breaking upgrade."
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Audit transitive dependencies in both NuGet (`--include-transitive`) and npm/Yarn.",
+          "Triage production runtime exposure ahead of dev-only tooling.",
+          "Keep dependencies current with grouped weekly Dependabot PRs."
+        ],
+        "takeaway": "Small, steady dependency hygiene prevents emergency multi-major-version upgrades when a critical CVE lands."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "writing-authorization-integration-tests-in-xunit",
+    "automated-security-checks-in-pr-pipelines"
+  ],
+  "furtherReading": [
+    {
+      "title": "Auditing NuGet Packages for Security Vulnerabilities",
+      "url": "https://learn.microsoft.com/en-us/nuget/concepts/auditing-packages",
+      "type": "article",
+      "author": "Microsoft",
+      "description": "How NuGet audit integrates directly into `dotnet restore` and CI builds."
+    }
+  ]
+}

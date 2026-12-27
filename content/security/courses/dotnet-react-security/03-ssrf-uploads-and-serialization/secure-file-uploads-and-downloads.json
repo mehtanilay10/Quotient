@@ -1,0 +1,74 @@
+{
+  "id": "lesson-dnr-sec-03-file-uploads",
+  "slug": "secure-file-uploads-and-downloads",
+  "moduleSlug": "03-ssrf-uploads-and-serialization",
+  "courseSlug": "dotnet-react-security",
+  "title": "Secure File Uploads and Downloads",
+  "description": "Defend against path traversal, fake Content-Types, SVG stored XSS, and zip bombs in .NET file handling.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "tags": ["file-upload", "path-traversal", "xss", "svg", "storage"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Accepting user files exposes your backend and browser clients to distinct threats: **path traversal** (`../../appsettings.json`) when writing files, **denial of service** from huge uploads or zip bombs, and **Stored XSS** when uploaded `.svg` or `.html` files are served back from your main application domain."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Validating magic bytes and generating safe storage keys in C#",
+        "content": "Never trust `file.FileName` or `file.ContentType` directly—verify file header magic bytes and write to a server-generated UUID key.",
+        "language": "csharp",
+        "code": "private static readonly byte[] PngHeader = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];\nprivate static readonly byte[] PdfHeader = \"%PDF-\"u8.ToArray();\n\npublic static async Task<string> SaveSafeUploadAsync(IFormFile file, CancellationToken ct)\n{\n    if (file.Length is 0 or > 5 * 1024 * 1024)\n        throw new InvalidOperationException(\"Invalid file size.\");\n\n    var ext = Path.GetExtension(file.FileName).ToLowerInvariant();\n    if (ext is not (\".png\" or \".pdf\"))\n        throw new InvalidOperationException(\"Unsupported file extension.\");\n\n    using var stream = file.OpenReadStream();\n    byte[] header = new byte[8];\n    int read = await stream.ReadAsync(header, ct);\n\n    bool validMagic = ext == \".png\"\n        ? read == 8 && header.AsSpan().SequenceEqual(PngHeader)\n        : read >= 5 && header.AsSpan(0, 5).SequenceEqual(PdfHeader);\n\n    if (!validMagic) throw new InvalidOperationException(\"File content does not match extension.\");\n\n    string safeStorageKey = $\"{Guid.NewGuid():N}{ext}\";\n    // Upload stream from start to isolated blob storage (not wwwroot/)\n    return safeStorageKey;\n}"
+      }
+    },
+    {
+      "type": "checklist",
+      "data": {
+        "title": "Download & Serving Hardening",
+        "items": [
+          {
+            "text": "Serve user uploads from a separate sandboxed origin (e.g., `files.usercontent.example`, not `app.example.com`)",
+            "hint": "Prevents any active file from sharing cookies or origin privileges with your React app."
+          },
+          {
+            "text": "Force `Content-Disposition: attachment` and `X-Content-Type-Options: nosniff` on untrusted downloads",
+            "hint": "Especially critical for `.svg`, `.html`, `.xml`, and `.pdf` files."
+          },
+          {
+            "text": "Re-encode uploaded user avatars/images through an image library (e.g., ImageSharp) and strip EXIF GPS metadata",
+            "hint": "Protects user location privacy and neutralizes polyglot files."
+          }
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Generate random storage keys on the server; never pass `IFormFile.FileName` to disk paths.",
+          "Check size limits, extension allowlists, and binary magic-byte signatures.",
+          "Serve uploaded files from an isolated origin or as forced attachments with `nosniff`."
+        ],
+        "takeaway": "Keep user uploads outside `wwwroot/` and verify file bytes rather than trusting browser headers."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "ssrf-prevention-in-dotnet-httpclient",
+    "safe-serialization-and-xxe-prevention"
+  ],
+  "furtherReading": [
+    {
+      "title": "OWASP File Upload Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Comprehensive guidance on extension validation, storage isolation, and malware scanning."
+    }
+  ]
+}

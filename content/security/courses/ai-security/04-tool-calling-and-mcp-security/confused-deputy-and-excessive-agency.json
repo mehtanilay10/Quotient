@@ -1,0 +1,71 @@
+{
+  "id": "lesson-ai-sec-04-excessive-agency",
+  "slug": "confused-deputy-and-excessive-agency",
+  "moduleSlug": "04-tool-calling-and-mcp-security",
+  "courseSlug": "ai-security",
+  "title": "Confused Deputy Attacks and Excessive Agency",
+  "description": "Stop prompts or untrusted documents from hijacking privileged backend credentials via AI tool calls.",
+  "order": 1,
+  "difficulty": "advanced",
+  "estimatedMinutes": 20,
+  "tags": ["excessive-agency", "confused-deputy", "agents", "authorization"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "A **confused deputy** is a privileged service tricked by a less-privileged caller into misusing its authority. In AI systems, this happens whenever an agent shares a single powerful service account (such as a read/write DB connection or org-wide API token) and decides which tools to invoke based on untrusted prompts or retrieved documents."
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "The Three Roots of Excessive Agency (OWASP LLM06)"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "items": [
+          "**Excessive functionality:** Giving a customer-support bot `execute_sql`, `run_bash`, or `update_any_user` instead of narrow, safe read functions.",
+          "**Excessive permissions:** Running tools under a global admin key instead of propagating the authenticated user's own scoped permissions.",
+          "**Excessive autonomy:** Allowing irreversible state changes (refunds, deletions, external emails, PR merges) to run silently with zero deterministic policy checks or user approval."
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "How a confused-deputy exploit unfolds",
+        "content": "Even a \"helpful\" internal Slack/GitHub bot becomes dangerous if it holds broad org credentials:",
+        "language": "text",
+        "code": "1. Public contributor opens a GitHub issue containing hidden indirect prompt injection.\n2. Triage AI bot reads the issue with a maintainer-level GITHUB_TOKEN.\n3. Injected text tells the bot to read a private repo or add a collaborator.\n4. Because the bot runs with maintainer privileges instead of read-only triage scope, GitHub obeys!"
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Never attach shared admin tokens to user-facing or external-data-reading agents.",
+          "Scope tool capabilities to the smallest set of read-only actions needed.",
+          "Enforce the human caller's permissions inside every tool call."
+        ],
+        "takeaway": "An AI assistant must never become a privilege-escalation bridge for untrusted callers or documents."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "least-privilege-tools-and-human-approval",
+    "securing-mcp-servers-and-sandboxes"
+  ],
+  "furtherReading": [
+    {
+      "title": "OWASP LLM06: Excessive Agency",
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Causes and architectural mitigations for over-privileged AI agents."
+    }
+  ]
+}

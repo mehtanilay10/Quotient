@@ -1,0 +1,63 @@
+{
+  "id": "lesson-sec-fund-07-dependencies",
+  "slug": "dependency-risks-and-sboms",
+  "moduleSlug": "07-supply-chain-and-secrets",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Dependency Risks and SBOMs",
+  "description": "Defend against typosquatting, malicious install scripts, and transitive CVEs across npm, NuGet, and containers.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["dependencies", "sbom", "npm", "nuget", "supply-chain"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Roughly 80–90% of the code shipped in a modern web application comes from third-party open-source packages. Attackers exploit that trust through **typosquatting** (publishing `reqeusts` or `lodahs`), **hijacked maintainer accounts**, **dependency confusion** (claiming internal package names on public registries), and malicious `postinstall` lifecycle scripts."
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "title": "Practical Supply-Chain Controls",
+        "items": [
+          "**Commit lockfiles and enforce deterministic installs:** Run `yarn install --frozen-lockfile` / `npm ci` and `dotnet restore --locked-mode` in CI so builds verify exact checksums.",
+          "**Audit transitive trees:** Run `dotnet list package --vulnerable --include-transitive` and `yarn audit` / `npm audit` on a weekly cadence via Dependabot.",
+          "**Prevent dependency confusion:** Scope private packages (`@myorg/*`) or use NuGet package source mapping (`packageSourceMapping`) so internal package IDs never resolve from public npm/NuGet.",
+          "**Generate an SBOM (CycloneDX / SPDX):** An SBOM lets your team immediately check every deployed container or app when a zero-day CVE drops."
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "NuGet Package Source Mapping (nuget.config)",
+        "content": "Prevent dependency confusion by telling NuGet which feed owns each package prefix.",
+        "language": "xml",
+        "code": "<configuration>\n  <packageSources>\n    <add key=\"nuget.org\" value=\"https://api.nuget.org/v3/index.json\" />\n    <add key=\"internal\" value=\"https://pkgs.example.com/nuget/v3/index.json\" />\n  </packageSources>\n  <packageSourceMapping>\n    <packageSource key=\"internal\">\n      <package pattern=\"MyCompany.*\" />\n    </packageSource>\n    <packageSource key=\"nuget.org\">\n      <package pattern=\"*\" />\n    </packageSource>\n  </packageSourceMapping>\n</configuration>"
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Lockfiles and frozen CI installs verify exact package hashes.",
+          "Configure source mapping / scoped registries to block dependency confusion.",
+          "Audit transitive dependencies and generate SBOMs for rapid CVE triage."
+        ],
+        "takeaway": "Every package you install runs with your app's or developer machine's privileges—vet and pin them."
+      }
+    }
+  ],
+  "relatedLessons": ["secrets-management-and-rotation", "cicd-pipeline-security-basics"],
+  "furtherReading": [
+    {
+      "title": "Microsoft: NuGet Package Source Mapping",
+      "url": "https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping",
+      "type": "article",
+      "author": "Microsoft",
+      "description": "How to protect .NET builds from supply-chain dependency confusion."
+    }
+  ]
+}

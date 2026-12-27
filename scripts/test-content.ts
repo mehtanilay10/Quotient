@@ -530,7 +530,7 @@ const sampleHref = getContentItemHref(
   sampleQuestion.slug
 );
 assert(
-  /^\/(backend|frontend|database|architecture|devops|fundamentals|ai)\/question-answers\/[^/]+\/[^/]+$/.test(
+  /^\/(backend|frontend|database|architecture|devops|fundamentals|ai|security)\/question-answers\/[^/]+\/[^/]+$/.test(
     sampleHref
   ),
   `getContentItemHref builds category-prefixed question-answer URLs (got: ${sampleHref})`

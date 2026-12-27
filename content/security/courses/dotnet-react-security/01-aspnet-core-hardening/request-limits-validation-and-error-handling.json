@@ -1,0 +1,64 @@
+{
+  "id": "lesson-dnr-sec-01-limits-errors",
+  "slug": "request-limits-validation-and-error-handling",
+  "moduleSlug": "01-aspnet-core-hardening",
+  "courseSlug": "dotnet-react-security",
+  "title": "Request Limits, Validation, and Safe Error Handling",
+  "description": "Prevent memory exhaustion, slowloris attacks, and stack-trace leaks in Kestrel and Minimal APIs.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "tags": ["kestrel", "problemdetails", "validation", "dos", "asp.net core"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "By default, Kestrel allows up to ~30 MB request bodies and emits a `Server: Kestrel` response header. In production APIs, generous limits let attackers tie up memory with huge payloads, while unhandled exceptions can leak database names or file paths if error formatting is misconfigured."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Hardening Kestrel, JSON depth, and ProblemDetails in Program.cs",
+        "content": "Set tight global limits and explicitly relax them only on dedicated upload endpoints with `[RequestSizeLimit]`.",
+        "language": "csharp",
+        "code": "builder.WebHost.ConfigureKestrel(options =>\n{\n    options.AddServerHeader = false;\n    options.Limits.MaxRequestBodySize = 1_048_576; // 1 MB global default\n    options.Limits.RequestHeadersTimeout = TimeSpan.FromSeconds(15);\n    options.Limits.MinRequestBodyDataRate = new MinDataRate(\n        bytesPerSecond: 240, gracePeriod: TimeSpan.FromSeconds(5));\n});\n\nbuilder.Services.ConfigureHttpJsonOptions(options =>\n{\n    options.SerializerOptions.MaxDepth = 32;\n});\n\nbuilder.Services.AddProblemDetails(options =>\n{\n    options.CustomizeProblemDetails = ctx =>\n    {\n        var env = ctx.HttpContext.RequestServices.GetRequiredService<IHostEnvironment>();\n        ctx.ProblemDetails.Extensions[\"traceId\"] = ctx.HttpContext.TraceIdentifier;\n        if (!env.IsDevelopment() && ctx.ProblemDetails.Status >= 500)\n        {\n            ctx.ProblemDetails.Detail = \"An unexpected error occurred.\";\n        }\n    };\n});"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Don't Forget Query & Pagination Bounds"
+      }
+    },
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Even a tiny `GET /api/orders?pageSize=1000000` request can trigger an out-of-memory crash if `pageSize` is not clamped on the server. Always enforce `Math.Clamp(pageSize, 1, 100)` and pass `HttpContext.RequestAborted` (`CancellationToken`) down to EF Core and outbound `HttpClient` calls so disconnected clients stop consuming server CPU."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Disable `Server` header, cap `MaxRequestBodySize`, and bound JSON `MaxDepth`.",
+          "Return sanitized RFC 9457 `ProblemDetails` with a `traceId` in production—never stack traces.",
+          "Clamp pagination `pageSize` and propagate `CancellationToken` to every DB and HTTP call."
+        ],
+        "takeaway": "Tight bounds on payloads, JSON depth, page sizes, and timeouts protect both availability and confidentiality."
+      }
+    }
+  ],
+  "relatedLessons": ["security-headers-csp-and-hsts", "aspnet-core-data-protection-api"],
+  "furtherReading": [
+    {
+      "title": "Configure options for the ASP.NET Core Kestrel web server",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/options",
+      "type": "article",
+      "author": "Microsoft",
+      "description": "Official documentation on Kestrel request limits, data rates, and timeouts."
+    }
+  ]
+}

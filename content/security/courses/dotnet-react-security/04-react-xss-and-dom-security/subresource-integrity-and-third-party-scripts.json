@@ -1,0 +1,66 @@
+{
+  "id": "lesson-dnr-sec-04-sri-scripts",
+  "slug": "subresource-integrity-and-third-party-scripts",
+  "moduleSlug": "04-react-xss-and-dom-security",
+  "courseSlug": "dotnet-react-security",
+  "title": "Subresource Integrity and Third-Party Scripts",
+  "description": "Defend React apps from compromised CDNs, malicious analytics tags, and unsafe inline scripts.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 16,
+  "tags": ["sri", "csp", "supply-chain", "frontend", "iframe"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Any third-party `<script>` tag loaded into your React app executes with the exact same browser privileges as your own code: it can read DOM inputs, intercept `fetch()` calls, and exfiltrate tokens. Even a trusted vendor script can be compromised upstream (known as a **Magecart-style supply-chain attack**)."
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "title": "Four Defenses for Frontend Script Integrity",
+        "items": [
+          "**Bundle libraries locally when possible:** Compiling npm packages into your hashed Vite/Next.js assets eliminates runtime dependence on external CDNs.",
+          "**Enforce Subresource Integrity (SRI) on static CDN tags:** If you must load an external script or stylesheet, include `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` so the browser refuses tampered bytes.",
+          "**Tighten CSP `script-src`:** Avoid `'unsafe-inline'` and `'unsafe-eval'`, and restrict `script-src` to `'self'` (or nonces) plus explicitly reviewed origins.",
+          "**Isolate untrusted widgets in sandboxed iframes:** Render third-party previews or untrusted embeds inside `<iframe sandbox=\"allow-scripts\">` on a separate origin without `allow-same-origin`."
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "SRI tag and sandboxed iframe isolation",
+        "content": "Combining SRI hashes with strict iframe sandboxing limits what external resources can access.",
+        "language": "html",
+        "code": "<script\n  src=\"https://cdn.example.com/widget/1.4.2/widget.min.js\"\n  integrity=\"sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC\"\n  crossorigin=\"anonymous\"></script>\n\n<!-- Untrusted HTML preview isolated from app origin and scripts -->\n<iframe\n  title=\"Untrusted preview\"\n  sandbox=\"\"\n  srcDoc=\"<p>Preview content</p>\"></iframe>"
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Every external `<script>` shares full DOM access with your app.",
+          "Prefer self-hosted hashed bundles, or require SRI (`integrity` + `crossorigin`) on static CDN files.",
+          "Keep untrusted third-party embeds isolated inside `sandbox`ed iframes."
+        ],
+        "takeaway": "Minimize third-party scripts in sensitive pages (especially login and billing) and verify everything you load."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "jsx-escaping-and-dangerouslysetinnerhtml",
+    "sanitizing-html-markdown-and-urls"
+  ],
+  "furtherReading": [
+    {
+      "title": "MDN: Subresource Integrity",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity",
+      "type": "article",
+      "author": "MDN Web Docs",
+      "description": "How browsers verify cryptographic hashes on external scripts and styles."
+    }
+  ]
+}

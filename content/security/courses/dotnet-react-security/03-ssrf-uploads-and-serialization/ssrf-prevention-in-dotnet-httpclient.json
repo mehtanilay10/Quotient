@@ -1,0 +1,59 @@
+{
+  "id": "lesson-dnr-sec-03-ssrf-dotnet",
+  "slug": "ssrf-prevention-in-dotnet-httpclient",
+  "moduleSlug": "03-ssrf-uploads-and-serialization",
+  "courseSlug": "dotnet-react-security",
+  "title": "SSRF Prevention in .NET HttpClient",
+  "description": "Block private IPs, DNS rebinding, and redirect bypasses inside `SocketsHttpHandler.ConnectCallback`.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 22,
+  "tags": ["ssrf", "httpclient", "sockets", "cloud", "dotnet"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Features like webhook test buttons, RSS importers, link-preview cards, and avatar URL downloads cause .NET backends to fetch user-supplied URLs. Simply checking `uri.Host != \"localhost\"` fails against `127.0.0.1`, `[::1]`, decimal/hex IPs (`http://2130706433/`), DNS records resolving to `169.254.169.254`, or HTTP `302` redirects."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Validating resolved IPs in SocketsHttpHandler.ConnectCallback",
+        "content": "Checking the IP inside `ConnectCallback` inspects the exact IP address the TCP socket connects to—eliminating TOCTOU DNS rebinding—while disabling auto-redirects blocks `302` pivots.",
+        "language": "csharp",
+        "code": "static bool IsBlockedAddress(IPAddress ip)\n{\n    if (ip.IsIPv4MappedToIPv6) ip = ip.MapToIPv4();\n    if (IPAddress.IsLoopback(ip) || ip.Equals(IPAddress.Any) || ip.Equals(IPAddress.IPv6Any))\n        return true;\n\n    byte[] bytes = ip.GetAddressBytes();\n    if (ip.AddressFamily == AddressFamily.InterNetwork)\n    {\n        return bytes[0] == 10 ||\n               (bytes[0] == 172 && bytes[1] >= 16 && bytes[1] <= 31) ||\n               (bytes[0] == 192 && bytes[1] == 168) ||\n               (bytes[0] == 169 && bytes[1] == 254) || // Link-local & cloud IMDS\n               (bytes[0] == 100 && bytes[1] >= 64 && bytes[1] <= 127); // CGNAT\n    }\n    return ip.IsIPv6LinkLocal || ip.IsIPv6SiteLocal || (bytes[0] & 0xFE) == 0xFC; // ULA\n}\n\nvar handler = new SocketsHttpHandler\n{\n    AllowAutoRedirect = false,\n    ConnectCallback = async (ctx, ct) =>\n    {\n        var addrs = await Dns.GetHostAddressesAsync(ctx.DnsEndPoint.Host, ct);\n        var safeIp = addrs.FirstOrDefault(a => !IsBlockedAddress(a))\n            ?? throw new InvalidOperationException(\"Blocked destination IP.\");\n        var socket = new Socket(safeIp.AddressFamily, SocketType.Stream, ProtocolType.Tcp);\n        await socket.ConnectAsync(new IPEndPoint(safeIp, ctx.DnsEndPoint.Port), ct);\n        return new NetworkStream(socket, ownsSocket: true);\n    }\n};"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "note",
+        "title": "Validate scheme, port, and response size too",
+        "text": "Before calling `HttpClient`, enforce `uri.Scheme == Uri.UriSchemeHttps` and `uri.IsDefaultPort`, set a short `Timeout` (e.g. 5 seconds), and read responses with a bounded byte cap so an attacker's server cannot stream 5 GB into memory."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Validate URL scheme/port AND inspect the resolved IP address right in `ConnectCallback`.",
+          "Handle IPv4-mapped IPv6 addresses (`::ffff:127.0.0.1`) and link-local ranges (`169.254.0.0/16`).",
+          "Disable automatic redirects and cap response size and timeouts."
+        ],
+        "takeaway": "Validate the socket destination IP—not just the URL hostname string."
+      }
+    }
+  ],
+  "relatedLessons": ["secure-file-uploads-and-downloads", "safe-serialization-and-xxe-prevention"],
+  "furtherReading": [
+    {
+      "title": "OWASP SSRF Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "IP range blocking, redirect handling, and network-layer isolation."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "lesson-sec-fund-02-stride",
+  "slug": "stride-threat-modeling",
+  "moduleSlug": "02-threat-modeling-basics",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "STRIDE Threat Modeling",
+  "description": "Walk through all six STRIDE categories with a worked feature example to uncover design flaws before coding.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedMinutes": 22,
+  "tags": ["stride", "threat-modeling", "spoofing", "tampering", "idor"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Asking \"is this feature secure?\" in a design review rarely surfaces concrete bugs because the question is too broad. **STRIDE** breaks security review into six targeted questions—one for each major way software fails."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Category", "Threat Question", "Property Violated", "Typical Mitigation"],
+        "rows": [
+          [
+            "**S**poofing",
+            "Can an attacker pretend to be another user, service, or webhook?",
+            "Authentication",
+            "Signed sessions/JWTs, mTLS, HMAC webhook signatures"
+          ],
+          [
+            "**T**ampering",
+            "Can someone modify data in transit, in the DB, or in client-controlled fields?",
+            "Integrity",
+            "HTTPS, server-derived prices/roles, DB constraints, HMACs"
+          ],
+          [
+            "**R**epudiation",
+            "Can an actor perform a critical change without traceable evidence?",
+            "Non-repudiation",
+            "Immutable audit logs capturing actor, action, resource, and UTC timestamp"
+          ],
+          [
+            "**I**nformation Disclosure",
+            "Can unauthorized callers read records, files, or internal errors?",
+            "Confidentiality",
+            "Ownership checks, minimal DTO projections, generic errors"
+          ],
+          [
+            "**D**enial of Service",
+            "Can someone exhaust CPU, DB connections, storage, or third-party quotas?",
+            "Availability",
+            "Rate limits, pagination caps, timeouts, payload limits"
+          ],
+          [
+            "**E**levation of Privilege",
+            "Can a standard user run admin operations or cross tenant boundaries?",
+            "Authorization",
+            "Server-side role/policy handlers, fail-closed defaults"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Worked Example: STRIDE on an Invoice Export Endpoint"
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Reviewing GET /api/invoices/{id}/pdf before implementation",
+        "content": "Walking through all six letters immediately surfaces concrete requirements:",
+        "language": "text",
+        "code": "S (Spoofing): Require authenticated session; never trust an `X-User-Id` header from the client.\nT (Tampering): Look up line items and totals from the DB; ignore any `discount` or `total` query param.\nR (Repudiation): Record an audit event whenever an invoice PDF is generated or shared.\nI (Info Disclosure): Enforce `invoice.OrganizationId == currentUser.OrganizationId` (stops IDOR across sequential IDs).\nD (Denial of Service): Cap PDF generation per minute and use request timeouts because headless PDF rendering is CPU-heavy.\nE (Elevation): Ensure `Viewer` roles can download only if permitted by org policy, and cannot trigger `Regenerate`."
+      }
+    },
+    {
+      "type": "faq-block",
+      "data": {
+        "title": "Common Questions About STRIDE",
+        "items": [
+          {
+            "question": "Do we have to run STRIDE on every tiny UI change?",
+            "answer": "No. Save full STRIDE sessions for new services, auth/billing flows, file uploads, external webhooks, or AI tool integrations. Use a quick 4-question check on routine PRs."
+          },
+          {
+            "question": "What if two STRIDE categories overlap?",
+            "answer": "That is completely normal—an IDOR bug is both Information Disclosure and Elevation of Privilege. The goal is catching the flaw, not debating taxonomy."
+          }
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "STRIDE turns vague security reviews into six concrete threat questions.",
+          "Each threat maps directly to a verifiable engineering control or acceptance test.",
+          "Running STRIDE before writing code prevents expensive post-launch rewrites."
+        ],
+        "takeaway": "A 15-minute STRIDE pass on a whiteboard catches design bugs that static scanners cannot see."
+      }
+    }
+  ],
+  "relatedLessons": ["assets-entry-points-and-trust-boundaries", "threat-modeling-in-code-reviews"],
+  "furtherReading": [
+    {
+      "title": "OWASP Threat Modeling Process",
+      "url": "https://owasp.org/www-community/Threat_Modeling_Process",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Community reference for practical threat modeling steps."
+    }
+  ]
+}

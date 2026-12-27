@@ -1,0 +1,23 @@
+{
+  "id": "module-dnr-sec-03",
+  "slug": "03-ssrf-uploads-and-serialization",
+  "courseSlug": "dotnet-react-security",
+  "title": "SSRF, File Uploads, and Serialization",
+  "description": "Defend outbound HttpClient calls, file storage, and JSON/XML parsers in .NET.",
+  "longDescription": "Applications frequently fetch user-provided URLs, accept uploaded documents, and parse JSON or XML. Each of those features can turn into SSRF, arbitrary file overwrite, or remote code execution if implemented naively.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedHours": 2,
+  "icon": "📎",
+  "tags": ["ssrf", "file-uploads", "serialization", "xxe"],
+  "lessonSlugs": [
+    "ssrf-prevention-in-dotnet-httpclient",
+    "secure-file-uploads-and-downloads",
+    "safe-serialization-and-xxe-prevention"
+  ],
+  "whatYouLearn": [
+    "Validate outbound URLs, DNS resolutions, and redirects in `HttpClient`",
+    "Handle file uploads safely using allowlists, magic bytes, random keys, and isolated origins",
+    "Avoid polymorphic deserialization and XML External Entity (XXE) vulnerabilities"
+  ]
+}

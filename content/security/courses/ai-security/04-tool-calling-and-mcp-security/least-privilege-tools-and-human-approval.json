@@ -1,0 +1,51 @@
+{
+  "id": "lesson-ai-sec-04-least-privilege-tools",
+  "slug": "least-privilege-tools-and-human-approval",
+  "moduleSlug": "04-tool-calling-and-mcp-security",
+  "courseSlug": "ai-security",
+  "title": "Least-Privilege Tools and Human-in-the-Loop Gates",
+  "description": "Build safe AI tools with server-bound identity, Zod/C# argument validation, and out-of-band confirmation for mutations.",
+  "order": 2,
+  "difficulty": "advanced",
+  "estimatedMinutes": 22,
+  "tags": ["tool-calling", "hitl", "least-privilege", "dotnet", "authorization"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "When an LLM emits a tool call like `{\"name\": \"issue_refund\", \"arguments\": {\"orderId\": \"...\", \"amount\": 500}}`, treat those arguments exactly like an untrusted HTTP request body from the public internet. Never expose `userId` or `tenantId` as model-filled arguments, validate ranges deterministically, and gate irreversible actions behind **out-of-band human confirmation**."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Two-phase Draft + UI Confirm pattern in C#",
+        "content": "The AI tool can only create a pending draft scoped to `ICurrentUser`; executing the mutation requires an authenticated click in the React UI with a normal CSRF-protected endpoint.",
+        "language": "csharp",
+        "code": "public sealed class OrderAssistantTools(ICurrentUser currentUser, IOrderService orders)\n{\n    // Notice: userId and tenantId are injected from the verified HTTP session, NEVER tool args\n    public async Task<RefundDraftDto> CreateRefundDraftAsync(\n        Guid orderId,\n        string reason,\n        CancellationToken ct)\n    {\n        if (string.IsNullOrWhiteSpace(reason) || reason.Length > 300)\n            throw new ArgumentException(\"Invalid reason.\");\n\n        var order = await orders.GetOwnedOrderAsync(\n            orderId, currentUser.UserId, currentUser.TenantId, ct)\n            ?? throw new UnauthorizedAccessException(\"Order not accessible.\");\n\n        // Creates a pending draft; money only moves when the user clicks Confirm in the UI\n        return await orders.CreateRefundDraftAsync(order.Id, reason.Trim(), ct);\n    }\n}"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "warning",
+        "title": "Why confirmation must live outside the LLM chat loop",
+        "text": "Do not rely on the model \"asking the user in chat\" before calling a destructive tool—an indirect prompt injection can hallucinate or fake confirmation in multi-turn context. Render a structured confirmation card in the React UI tied to a non-LLM backend endpoint."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Bind `userId` and `tenantId` strictly from the authenticated request context, never tool arguments.",
+          "Validate all tool arguments with strict types, ranges, and ownership lookups.",
+          "Separate read/draft AI tools from human-confirmed execution endpoints."
+        ],
+        "takeaway": "Let the AI prepare safe drafts; require deterministic backend policy and real UI confirmation to commit side effects."
+      }
+    }
+  ],
+  "relatedLessons": ["confused-deputy-and-excessive-agency", "securing-mcp-servers-and-sandboxes"],
+  "furtherReading": []
+}

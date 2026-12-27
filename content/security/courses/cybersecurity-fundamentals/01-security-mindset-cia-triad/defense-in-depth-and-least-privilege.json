@@ -1,0 +1,105 @@
+{
+  "id": "lesson-sec-fund-01-defense-in-depth",
+  "slug": "defense-in-depth-and-least-privilege",
+  "moduleSlug": "01-security-mindset-cia-triad",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Defense in Depth and Least Privilege",
+  "description": "Design layered controls and fail-closed defaults so a single bug never compromises the entire system.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedMinutes": 20,
+  "tags": ["defense-in-depth", "least-privilege", "fail-closed", "zero-trust"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Any single security control will eventually fail—because of a missed edge case, a misconfigured deploy, or an unexpected library upgrade. Resilient software stacks **independent layers of defense** so that bypassing one barrier still hits two or three more."
+      }
+    },
+    {
+      "type": "mermaid",
+      "data": {
+        "id": "sec-fund-defense-layers",
+        "caption": "Layered defenses mean an attacker bypassing the edge still meets API authz, parameterized queries, and minimal DB privileges.",
+        "definition": "flowchart LR\n  Edge[\"1. Edge TLS + Rate Limit\"] --> Auth[\"2. Session + Role/Owner Authz\"]\n  Auth --> App[\"3. Zod / DTO Validation\"]\n  App --> Data[\"4. Parameterized SQL + Least-Privilege DB Role\"]"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Four Foundational Engineering Rules"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "items": [
+          "**Defense in depth:** Never rely on one check (for instance, React UI hiding a button, or a WAF rule alone). Enforce protections at the edge, API, domain, and database layers.",
+          "**Least privilege:** Grant users, API keys, containers, and database accounts only the exact permissions they need. Your web API should not connect to PostgreSQL or SQL Server as `sa` / `postgres` superuser.",
+          "**Fail closed (deny by default):** If a permission lookup returns `null`, throws an error, or encounters an unknown enum value, reject the request rather than letting it proceed.",
+          "**Economy of mechanism (keep security simple):** Complex custom authorization DSLs hide edge-case bypasses. Prefer small, explicit, easy-to-test helpers."
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Fail-open bug vs. fail-closed authorization check in C#",
+        "content": "Negated checks (`!= \"Guest\"`) accidentally allow new roles, null values, or corrupted claims. Positive allowlists fail closed.",
+        "language": "csharp",
+        "code": "// DANGEROUS (fails open): if role is null, empty, or \"Support\", deletion is allowed!\nbool canDeleteUnsafe = !string.Equals(userRole, \"Guest\", StringComparison.OrdinalIgnoreCase);\n\n// SAFE (fails closed): only explicitly permitted roles succeed\nbool canDeleteSafe = userRole is \"Admin\" or \"Owner\";\n\n// Even better: use a centralized policy in ASP.NET Core\napp.MapDelete(\"/api/projects/{id:guid}\", DeleteProject)\n   .RequireAuthorization(\"ProjectOwnerOnly\");"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "warning",
+        "title": "Never treat client-side checks as security",
+        "text": "Disabling a button in React or filtering fields in TypeScript improves UX, but attackers talk directly to your HTTP endpoints with `curl` or a script. Authorization and validation always belong on the server."
+      }
+    },
+    {
+      "type": "checklist",
+      "data": {
+        "title": "Applying These Principles Today",
+        "items": [
+          {
+            "text": "Use a dedicated non-admin database user for runtime API traffic",
+            "hint": "Run schema migrations from a separate deployment role or CI step."
+          },
+          {
+            "text": "Scope cloud storage/API keys to one bucket, prefix, or environment",
+            "hint": "A staging key compromise should never touch production data."
+          },
+          {
+            "text": "Default every switch/policy/CORS rule to deny",
+            "hint": "Require explicit allowlists for origins, file types, and roles."
+          }
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Layer independent controls across edge, API, application logic, and database.",
+          "Limit runtime accounts and tokens to minimum required privileges.",
+          "Always fail closed using explicit allowlists rather than blocklists."
+        ],
+        "takeaway": "Design every layer assuming the layer in front of it will eventually have a bug."
+      }
+    }
+  ],
+  "relatedLessons": ["cia-triad-and-security-goals", "threats-vulnerabilities-and-risk"],
+  "furtherReading": [
+    {
+      "title": "OWASP Security by Design Principles",
+      "url": "https://owasp.org/www-project-developer-guide/draft/design/security_principles/",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Core software security design principles including least privilege and fail-safe defaults."
+    }
+  ]
+}

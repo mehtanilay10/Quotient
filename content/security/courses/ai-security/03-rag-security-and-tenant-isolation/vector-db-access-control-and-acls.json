@@ -1,0 +1,70 @@
+{
+  "id": "lesson-ai-sec-03-vector-acl",
+  "slug": "vector-db-access-control-and-acls",
+  "moduleSlug": "03-rag-security-and-tenant-isolation",
+  "courseSlug": "ai-security",
+  "title": "Vector DB Access Control and Pre-Retrieval ACLs",
+  "description": "Enforce tenant and document-level permissions inside vector search before chunks reach the LLM prompt.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "tags": ["rag", "acl", "vector-db", "authorization", "multi-tenancy"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "In a company knowledge base, HR payroll documents, engineering postmortems, and public help articles may all live in one RAG pipeline. A classic flaw is indexing every chunk without access metadata and relying on the LLM (or post-retrieval filtering) to hide restricted records. Once an unauthorized chunk enters the context window, prompt injection or model leakage can expose it."
+      }
+    },
+    {
+      "type": "mermaid",
+      "data": {
+        "id": "ai-sec-rag-acl",
+        "caption": "Permission filtering must execute inside the vector query before chunks ever enter the prompt.",
+        "definition": "flowchart LR\n  User[\"Authenticated User (Tenant + Groups)\"] --> API[\"Backend RAG Service\"]\n  API -->|\"Embed Query + Inject Server ACL Filter\"| VDB[(\"Vector DB\")]\n  VDB -->|\"Only Authorized Chunks\"| Prompt[\"LLM Prompt Context\"]\n  Prompt --> Resp[\"Grounded Response + Citations\"]"
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Server-resolved ACL metadata filter on vector search",
+        "content": "Never let the user or the LLM supply `tenantId` or `allowedGroups`—derive them from the verified session.",
+        "language": "csharp",
+        "code": "// Resolved strictly from verified ClaimsPrincipal / server identity\nstring tenantId = currentUser.TenantId;\nIReadOnlyList<string> callerPrincipals = currentUser.EffectiveGroupAndUserIds;\n\nvar searchOptions = new VectorSearchOptions\n{\n    Top = 5,\n    Filter = chunk =>\n        chunk.TenantId == tenantId &&\n        chunk.Visibility == \"public\" || chunk.AllowedPrincipals.Any(p => callerPrincipals.Contains(p))\n};\n\n// Note: keep parentheses explicit in real queries:\n// chunk.TenantId == tenantId && (chunk.Visibility == \"public\" || ...)"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "danger",
+        "title": "Watch operator precedence and stale ACLs!",
+        "text": "Notice in the comment above: mixing `&&` and `||` without parentheses (`TenantId == t && Visibility == \"public\" || Allowed...`) leaks public chunks across tenants! Also ensure document permission revocations and deletions re-index or purge vector chunks promptly."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Store `tenantId` and `allowedPrincipals` on every embedded chunk.",
+          "Apply server-resolved ACL filters *before* chunks enter the LLM prompt.",
+          "Sync deletions and permission changes continuously from source systems to the vector store."
+        ],
+        "takeaway": "Authorization happens inside retrieval—never inside the system prompt."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "rag-data-poisoning-and-untrusted-docs",
+    "preventing-cross-tenant-context-leaks"
+  ],
+  "furtherReading": [
+    {
+      "title": "Azure AI Search Document-Level Access Control",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search",
+      "type": "article",
+      "author": "Microsoft",
+      "description": "Patterns for security trimming in enterprise RAG search pipelines."
+    }
+  ]
+}

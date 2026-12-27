@@ -85,7 +85,8 @@ This is the most important performance rule in the repository.
 
 ### Dynamic imports
 
-- Shiki code blocks, Mermaid, and heavy modals are loaded with `next/dynamic`.
+- Shiki code blocks, Mermaid, PDF export (`jspdf` / `html2canvas`), and heavy
+  modals are loaded with `next/dynamic` or dynamic `import(...)`.
 - Mermaid must never be imported server-side.
 - Do not replace these with static imports for convenience.
 
@@ -201,7 +202,7 @@ security decisions, or content quirks; preserve that context when editing.
   the 60/minute pre-auth wrapper intact.
 - Scope every query by the authenticated user ID. Never accept a user ID from
   the request body.
-- Clear the relevant in-memory cache after writes.
+- Clear the relevant cache (`clearCache` from `lib/cache.ts`) after writes.
 - Dynamic-import Prisma inside handlers (`const { prisma } = await import(...)`)
   to match the existing pattern.
 - Do not log secrets, tokens, full note content, or email bodies.

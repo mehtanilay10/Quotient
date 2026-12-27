@@ -1,0 +1,62 @@
+{
+  "id": "lesson-dnr-sec-02-fromsql",
+  "slug": "parameterized-queries-and-fromsql-pitfalls",
+  "moduleSlug": "02-ef-core-and-sql-injection-safety",
+  "courseSlug": "dotnet-react-security",
+  "title": "Parameterized Queries and FromSql Pitfalls",
+  "description": "Understand `FromSql` vs `FromSqlRaw`, dynamic `ORDER BY` allowlists, and `LIKE` wildcard escaping in EF Core and Dapper.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "tags": ["ef-core", "fromsql", "sql-injection", "dapper", "like-escaping"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Standard EF Core LINQ queries compile into parameterized SQL automatically—so `.Where(u => u.Email == email)` is safe even if `email` contains `' OR 1=1 --`. SQL injection sneaks into .NET apps when developers drop to raw SQL for complex reports, pass an interpolated `string` into `FromSqlRaw`, or build dynamic `ORDER BY` clauses."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "FromSql (FormattableString) vs. FromSqlRaw (string) and safe sorting",
+        "content": "Notice the subtle C# overload rule: assigning an interpolated expression to a `string` variable before passing it to `FromSql` fails to compile—protecting you at build time—whereas `FromSqlRaw` silently accepts pre-interpolated strings.",
+        "language": "csharp",
+        "code": "// VULNERABLE: C# evaluates $\"...\" into a plain string before FromSqlRaw runs\nvar bad = await db.Users\n    .FromSqlRaw($\"SELECT * FROM Users WHERE Email = '{email}'\")\n    .ToListAsync();\n\n// SAFE: FromSql takes FormattableString and parameterizes {email} as @p0\nvar good = await db.Users\n    .FromSql($\"SELECT * FROM Users WHERE Email = {email}\")\n    .ToListAsync();\n\n// SAFE Dapper: pass anonymous parameter object, never string interpolation\nvar dapperRows = await conn.QueryAsync<UserDto>(\n    \"SELECT Id, Email FROM Users WHERE TenantId = @TenantId\",\n    new { TenantId = tenantId });\n\n// SAFE dynamic sorting: map client string through a strict switch allowlist\nIQueryable<User> query = sortField switch\n{\n    \"createdAt\" => db.Users.OrderByDescending(u => u.CreatedAt),\n    \"displayName\" => db.Users.OrderBy(u => u.DisplayName),\n    _ => db.Users.OrderBy(u => u.Id)\n};"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "note",
+        "title": "Bonus edge case: LIKE wildcards",
+        "text": "Parameterized `LIKE` stops SQL injection, but user input containing `%` or `_` still acts as a wildcard—letting users force slow full-table scans. Escape `%` and `_` (or use `EF.Functions.ILike` / full-text search) when exposing user-driven prefix/contains queries."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Prefer LINQ or `FromSql` / `ExecuteSql` (`FormattableString`), avoiding `FromSqlRaw` and `ExecuteSqlRaw`.",
+          "Identifiers like `ORDER BY` columns cannot be SQL parameters—always map them through a C# `switch` allowlist.",
+          "Use Roslyn analyzers to flag interpolated strings inside raw SQL calls during CI."
+        ],
+        "takeaway": "One `$\"...\"` inside `FromSqlRaw` bypasses all of EF Core's SQL injection protection."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "over-posting-and-dto-boundaries",
+    "tenant-isolation-with-global-query-filters"
+  ],
+  "furtherReading": [
+    {
+      "title": "EF Core: SQL Queries and SQL Injection",
+      "url": "https://learn.microsoft.com/en-us/ef/core/querying/sql-queries",
+      "type": "article",
+      "author": "Microsoft",
+      "description": "How `FromSql` and `FromSqlInterpolated` parameterize queries safely."
+    }
+  ]
+}

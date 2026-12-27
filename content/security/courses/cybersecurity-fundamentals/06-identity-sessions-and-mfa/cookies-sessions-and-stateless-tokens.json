@@ -1,0 +1,96 @@
+{
+  "id": "lesson-sec-fund-06-sessions",
+  "slug": "cookies-sessions-and-stateless-tokens",
+  "moduleSlug": "06-identity-sessions-and-mfa",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Cookies, Sessions, and Stateless Tokens",
+  "description": "Compare server-side session cookies with bearer JWTs, harden cookie flags, and stop session fixation.",
+  "order": 2,
+  "difficulty": "beginner",
+  "estimatedMinutes": 20,
+  "tags": ["cookies", "sessions", "jwt", "httponly", "samesite"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "HTTP is stateless, so once a user signs in, every follow-up request needs an authenticated credential. Choosing between an **opaque server-side session cookie** and a **stateless JWT** determines whether an XSS bug can steal tokens and how quickly you can revoke a compromised session."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Property", "HttpOnly Session Cookie", "Stateless Bearer JWT (in JS storage)"],
+        "rows": [
+          [
+            "Accessible to JavaScript (`document.cookie`)?",
+            "No (`HttpOnly` blocks JS access)",
+            "Yes (`localStorage`/`sessionStorage` are readable by any XSS script)"
+          ],
+          [
+            "Requires CSRF protection?",
+            "Yes (`SameSite=Lax/Strict` + CSRF token)",
+            "No when sent manually via `Authorization: Bearer ...`"
+          ],
+          [
+            "Instant logout / compromise revocation?",
+            "Immediate (delete server session record)",
+            "Requires short access TTL (5–15 min) + refresh token revocation"
+          ],
+          [
+            "Payload visibility",
+            "Opaque random ID; data stays on server",
+            "Base64-encoded claims visible to caller"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Hardened __Host- session cookie header",
+        "content": "Using the `__Host-` prefix forces browsers to reject the cookie unless `Secure` is set, `Path=/`, and no `Domain` attribute widens it to subdomains.",
+        "language": "http",
+        "code": "Set-Cookie: __Host-session=8f3c...opaque256bitToken; Path=/; Secure; HttpOnly; SameSite=Lax"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Session Lifecycle Rules"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "items": [
+          "**Regenerate session IDs on login and privilege changes:** Prevents **session fixation**, where an attacker tricks a user into logging in with a pre-set session ID.",
+          "**Enforce both idle and absolute timeouts:** Expire inactive sessions and cap total session lifetime even with activity.",
+          "**Invalidate active sessions on password reset or MFA change:** Kick out any attacker holding a previously stolen session."
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "For browser apps, `HttpOnly`, `Secure`, `SameSite` cookies paired with CSRF defense protect credentials from JS theft.",
+          "Always rotate session IDs at login and revoke sessions on password/MFA changes.",
+          "If using JWTs, keep lifetimes short and pair them with rotating, revocable refresh tokens."
+        ],
+        "takeaway": "Keep session secrets unreadable to browser JavaScript and always maintain a fast server-side kill switch."
+      }
+    }
+  ],
+  "relatedLessons": ["passwords-mfa-and-passkeys", "account-recovery-and-brute-force-defense"],
+  "furtherReading": [
+    {
+      "title": "OWASP Session Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Cookie attributes, session ID generation, rotation, and expiration rules."
+    }
+  ]
+}

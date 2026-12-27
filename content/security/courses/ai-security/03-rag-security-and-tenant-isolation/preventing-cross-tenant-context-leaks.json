@@ -1,0 +1,65 @@
+{
+  "id": "lesson-ai-sec-03-cross-tenant-leaks",
+  "slug": "preventing-cross-tenant-context-leaks",
+  "moduleSlug": "03-rag-security-and-tenant-isolation",
+  "courseSlug": "ai-security",
+  "title": "Preventing Cross-Tenant Context and Cache Leaks",
+  "description": "Eliminate subtle cross-customer leaks in semantic caches, conversation memory, and shared fine-tunes.",
+  "order": 3,
+  "difficulty": "advanced",
+  "estimatedMinutes": 18,
+  "tags": ["multi-tenancy", "semantic-cache", "rag", "fine-tuning"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Securing the vector store is only half of multi-tenant AI isolation. Teams frequently add performance optimizations—like **semantic caching**, shared embedding pools, or periodic fine-tuning—that accidentally bridge tenant boundaries."
+      }
+    },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Shared Component", "Leak Scenario", "Safe Isolation Design"],
+        "rows": [
+          [
+            "**Semantic Response Cache**",
+            "Tenant A asks \"Summarize our Q4 contract\"; Tenant B asks a similar question and gets Tenant A's cached summary",
+            "Include `tenantId` AND user permission hash in cache keys—or disable semantic caching on personalized/RAG routes"
+          ],
+          [
+            "**Conversation Memory**",
+            "Thread ID is sequential or unchecked, allowing IDOR on `/api/threads/{id}`",
+            "Enforce `thread.TenantId == caller.TenantId && thread.UserId == caller.UserId`"
+          ],
+          [
+            "**Fine-Tuned Model Weights**",
+            "Model trained on Customer A's private tickets reproduces verbatim snippets to Customer B",
+            "Keep customer-private knowledge in isolated RAG stores, never in shared model weights"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "Consider physical index partitioning for regulated tenants",
+        "text": "Metadata filtering (`tenantId == X`) works well at scale, while per-tenant namespaces/collections—or dedicated indexes for enterprise healthcare/finance customers—provide an extra structural wall against query bugs."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Partition exact and semantic caches by both `tenantId` and permission scope.",
+          "Enforce strict ownership/tenant checks on conversation history and uploaded files.",
+          "Keep tenant data in retrieval layers rather than baking it into shared fine-tuned weights."
+        ],
+        "takeaway": "Audit caches, thread storage, and model training pipelines—not just the vector DB—for tenant isolation."
+      }
+    }
+  ],
+  "relatedLessons": ["vector-db-access-control-and-acls", "rag-data-poisoning-and-untrusted-docs"],
+  "furtherReading": []
+}

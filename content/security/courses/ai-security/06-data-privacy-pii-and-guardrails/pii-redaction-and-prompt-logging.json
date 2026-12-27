@@ -1,0 +1,54 @@
+{
+  "id": "lesson-ai-sec-06-pii-logging",
+  "slug": "pii-redaction-and-prompt-logging",
+  "moduleSlug": "06-data-privacy-pii-and-guardrails",
+  "courseSlug": "ai-security",
+  "title": "PII Redaction and Safe Prompt Logging",
+  "description": "Keep personal data, secrets, and regulated records out of external model calls and observability logs.",
+  "order": 1,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["pii", "redaction", "logging", "privacy", "compliance"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Debugging AI features tempts developers to save every prompt, retrieved document, and completion into application logs or trace dashboards. In production, users paste API keys, customer emails, financial statements, and medical details into AI inputs—turning unredacted prompt logs into an immediate privacy breach."
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "title": "Practical PII & Secret Hygiene for AI",
+        "items": [
+          "**Minimize context at the source:** Only pass fields the model genuinely needs. Replace real user emails/names/account numbers with opaque placeholders (`[USER_1]`, `[ACCOUNT_A]`) when summarizing.",
+          "**Pre-flight secret & PII scanning:** Detect high-confidence patterns (API keys like `sk-...`/`ghp_...`, credit cards, SSNs) before sending text to external LLM APIs.",
+          "**Log operational metadata, not raw text by default:** Record `traceId`, `userId`, `model`, `promptTokens`, `completionTokens`, `latencyMs`, and `finishReason`. Keep raw trace capture off in production or scrub PII with short TTLs."
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Redacting sensitive patterns before logging or external dispatch",
+        "content": "A lightweight pre-flight scrubber catches common secret tokens before they hit logs or third-party endpoints.",
+        "language": "csharp",
+        "code": "public static partial class SensitiveTextScrubber\n{\n    [GeneratedRegex(@\"(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|Bearer\\s+[A-Za-z0-9._-]+)\")]\n    private static partial Regex SecretTokenRegex();\n\n    public static string ScrubSecrets(string input)\n        => SecretTokenRegex().Replace(input, \"[REDACTED_SECRET]\");\n}"
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Strip unnecessary PII and replace identifiers with placeholders before calling external models.",
+          "Scrub secrets (`sk-`, `Bearer`, `ghp_`) at the boundary.",
+          "Default production AI telemetry to metadata (tokens, latency, status) instead of full user prompts."
+        ],
+        "takeaway": "Data you never send to a third-party model or write to logs can never leak in a vendor or log breach."
+      }
+    }
+  ],
+  "relatedLessons": ["denial-of-wallet-and-token-quotas", "cloud-api-vs-local-model-boundaries"],
+  "furtherReading": []
+}

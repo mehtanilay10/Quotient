@@ -1,0 +1,20 @@
+{
+  "id": "course-dotnet-react-security",
+  "slug": "dotnet-react-security",
+  "title": ".NET & React Application Security",
+  "subtitle": "Deep defensive engineering for ASP.NET Core, EF Core, React, and Next.js",
+  "description": "Go beyond basic login and CORS to harden real full-stack .NET and React applications. Covers ASP.NET Core headers and Data Protection, EF Core injection/IDOR defense, SSRF and file upload safety, React XSS/DOM sanitization, the BFF pattern, Next.js Server Component & Server Action security, and automated authz testing.",
+  "icon": "🛡️",
+  "color": "danger",
+  "order": 107,
+  "category": "security",
+  "moduleSlugs": [
+    "01-aspnet-core-hardening",
+    "02-ef-core-and-sql-injection-safety",
+    "03-ssrf-uploads-and-serialization",
+    "04-react-xss-and-dom-security",
+    "05-token-storage-and-bff-pattern",
+    "06-nextjs-full-stack-security",
+    "07-security-testing-and-cicd-for-dotnet-react"
+  ]
+}

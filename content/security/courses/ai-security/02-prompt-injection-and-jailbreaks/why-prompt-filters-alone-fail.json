@@ -1,0 +1,54 @@
+{
+  "id": "lesson-ai-sec-02-filters-fail",
+  "slug": "why-prompt-filters-alone-fail",
+  "moduleSlug": "02-prompt-injection-and-jailbreaks",
+  "courseSlug": "ai-security",
+  "title": "Why Prompt Filters Alone Fail",
+  "description": "Understand why regex blocklists and LLM-judge classifiers are telemetry layers, never reliable security gates.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 16,
+  "tags": ["guardrails", "prompt-injection", "defense-in-depth", "classifiers"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Faced with prompt injection, teams often try blocking phrases like `ignore previous instructions` or inserting a second \"guardrail LLM\" to score every input. While input classifiers help catch naive attacks and supply useful security telemetry, relying on them as your primary barrier always fails against creative rephrasing."
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "title": "Why Text Filters Are Easily Bypassed",
+        "items": [
+          "**Paraphrasing and synonyms:** Natural language has infinite ways to express an override without hitting a keyword list.",
+          "**Encoding & obfuscation:** Attackers use Base64, leetspeak, split tokens, or ask the model to decode instructions first.",
+          "**Multilingual switching:** A guardrail tuned on English often misses injections written in another language or mixed scripts.",
+          "**Classifier false positives:** Over-aggressive filters frustrate normal users asking legitimate security or programming questions."
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "The right role for guardrail classifiers",
+        "text": "Treat prompt-shield classifiers as **one sensor in defense in depth**—log hits, raise alerts, or trigger stricter human review—while guaranteeing via **pre-retrieval ACLs**, **least-privilege tools**, and **output escaping** that even a 100% undetected injection cannot steal cross-tenant data or execute unsafe actions."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Regex blocklists fail immediately against synonyms, encodings, and other languages.",
+          "ML guardrail classifiers reduce casual noise but cannot guarantee 100% blocking.",
+          "Architectural controls (ACLs, tool scoping, output sanitization) remain essential."
+        ],
+        "takeaway": "Use prompt shields for detection and friction, never as a replacement for backend authorization."
+      }
+    }
+  ],
+  "relatedLessons": ["direct-vs-indirect-prompt-injection", "system-prompt-leakage-and-secrets"],
+  "furtherReading": []
+}

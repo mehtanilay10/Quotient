@@ -1,0 +1,23 @@
+{
+  "id": "module-sec-fund-07",
+  "slug": "07-supply-chain-and-secrets",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Supply Chain and Secrets Hygiene",
+  "description": "Keep credentials out of source control and defend your dependencies and CI/CD pipelines.",
+  "longDescription": "Modern applications consist largely of third-party packages and automated build pipelines. This module covers secret management and rotation, dependency vulnerability hygiene, and securing CI/CD runners and artifacts.",
+  "order": 7,
+  "difficulty": "intermediate",
+  "estimatedHours": 1.5,
+  "icon": "📦",
+  "tags": ["secrets", "supply-chain", "cicd", "dependencies"],
+  "lessonSlugs": [
+    "secrets-management-and-rotation",
+    "dependency-risks-and-sboms",
+    "cicd-pipeline-security-basics"
+  ],
+  "whatYouLearn": [
+    "Store, scope, and rotate secrets without committing them to Git",
+    "Reduce third-party dependency risks with lockfiles, audits, and SBOMs",
+    "Lock down GitHub Actions and CI/CD workflows against token and script injection"
+  ]
+}

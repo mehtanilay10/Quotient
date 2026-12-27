@@ -1,0 +1,62 @@
+{
+  "id": "lesson-dnr-sec-02-overposting",
+  "slug": "over-posting-and-dto-boundaries",
+  "moduleSlug": "02-ef-core-and-sql-injection-safety",
+  "courseSlug": "dotnet-react-security",
+  "title": "Over-Posting and DTO Boundaries",
+  "description": "Eliminate mass assignment and accidental data exposure by decoupling HTTP contracts from EF Core entities.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["over-posting", "mass-assignment", "dtos", "ef-core", "asp.net core"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "**Over-posting** (also called **mass assignment**) occurs when an ASP.NET Core endpoint accepts an EF Core entity directly as its `[FromBody]` parameter. Even if your React form only sends `{ \"displayName\": \"Ada\" }`, an attacker sending `{ \"displayName\": \"Ada\", \"role\": \"Admin\", \"emailVerified\": true }` can overwrite internal properties if your code binds or saves the entity."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Strict request & response DTOs in Minimal APIs",
+        "content": "Define immutable C# `record` types containing only the fields a caller is allowed to write or read.",
+        "language": "csharp",
+        "code": "public sealed record UpdateProfileRequest(\n    [property: Required, StringLength(80, MinimumLength = 2)] string DisplayName,\n    [property: StringLength(300)] string? Bio\n);\n\npublic sealed record ProfileResponse(Guid Id, string DisplayName, string? Bio);\n\napp.MapPatch(\"/api/profile\", async (\n    UpdateProfileRequest req,\n    ClaimsPrincipal user,\n    AppDbContext db) =>\n{\n    var userId = user.GetRequiredUserId();\n    var account = await db.Users.SingleAsync(u => u.Id == userId);\n\n    // Only explicitly mapped fields can ever change\n    account.DisplayName = req.DisplayName.Trim();\n    account.Bio = req.Bio?.Trim();\n    await db.SaveChangesAsync();\n\n    return Results.Ok(new ProfileResponse(account.Id, account.DisplayName, account.Bio));\n}).RequireAuthorization();"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "warning",
+        "title": "Watch out for response-side over-exposure too",
+        "text": "Returning an EF Core entity directly from an endpoint risks serializing `PasswordHash`, `SecurityStamp`, `DeletedAt`, internal admin notes, or lazy-loaded navigation properties straight to the browser."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Never bind HTTP JSON directly into EF Core domain/database entities.",
+          "Always project responses into minimal response DTOs instead of returning entities.",
+          "Validate DTO properties with DataAnnotations or FluentValidation at the API boundary."
+        ],
+        "takeaway": "Dedicated input and output records make mass assignment and accidental property leaks structurally impossible."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "parameterized-queries-and-fromsql-pitfalls",
+    "tenant-isolation-with-global-query-filters"
+  ],
+  "furtherReading": [
+    {
+      "title": "OWASP Mass Assignment Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Why binding models directly to persistence entities creates privilege-escalation bugs."
+    }
+  ]
+}

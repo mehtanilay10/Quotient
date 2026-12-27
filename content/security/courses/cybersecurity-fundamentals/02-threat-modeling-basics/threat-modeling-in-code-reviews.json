@@ -1,0 +1,71 @@
+{
+  "id": "lesson-sec-fund-02-code-reviews",
+  "slug": "threat-modeling-in-code-reviews",
+  "moduleSlug": "02-threat-modeling-basics",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Lightweight Threat Modeling in Code Reviews",
+  "description": "Embed practical security questions into pull requests and design docs without slowing down delivery.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedMinutes": 18,
+  "tags": ["code-review", "threat-modeling", "sdlc", "pull-requests"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Security teams fail when threat modeling becomes a heavy PDF gatekeeper once a year. Instead, high-performing engineering teams build lightweight threat-modeling habits right into feature kickoffs and everyday pull request reviews."
+      }
+    },
+    {
+      "type": "numbered-list",
+      "data": {
+        "title": "The Four-Question PR Security Check",
+        "items": [
+          "**What new entry point or data flow did this PR introduce?** Look for new routes, query flags, webhooks, uploaded files, queue consumers, or outbound HTTP calls.",
+          "**Who is allowed to invoke it, and where is ownership enforced?** Verify both authentication *and* object-level authorization (`ownerId` / `tenantId`) on the server.",
+          "**How does it behave with malicious, malformed, or huge input?** Check schema validation, string/array length limits, pagination bounds, and timeouts.",
+          "**What could leak in responses, errors, or logs?** Check DTO field selection, exception handlers, and log redaction."
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Spotting a subtle flaw in a 10-line PR diff",
+        "content": "Notice how quickly the four questions catch an IDOR and over-posting risk in a tiny endpoint diff:",
+        "language": "csharp",
+        "code": "// PR diff under review:\napp.MapPut(\"/api/comments/{id:guid}\", async (Guid id, Comment entity, AppDbContext db) =>\n{\n    var existing = await db.Comments.FindAsync(id);\n    if (existing is null) return Results.NotFound();\n    existing.Body = entity.Body;\n    existing.IsPinned = entity.IsPinned; // <-- Anyone can pin their own comment!\n    await db.SaveChangesAsync();\n    return Results.Ok(existing); // <-- No owner check! Any user can edit any comment!\n});"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "Triggers for a deeper 20-minute review",
+        "text": "Pause for a quick synchronous threat model whenever a change touches: login/session/OAuth logic, role or tenant authorization, payments, file uploads, cryptography, outbound URL fetching, or AI tool execution."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Four focused questions catch most real AppSec bugs during normal PR review.",
+          "Check authentication, object ownership, input bounds, and response/log leakage on every new endpoint.",
+          "Escalate high-risk boundaries (auth, payments, uploads, AI tools) to a short design review."
+        ],
+        "takeaway": "Consistent PR security habits beat annual audits every time."
+      }
+    }
+  ],
+  "relatedLessons": ["assets-entry-points-and-trust-boundaries", "stride-threat-modeling"],
+  "furtherReading": [
+    {
+      "title": "OWASP Code Review Guide",
+      "url": "https://owasp.org/www-project-code-review-guide/",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Reference patterns for spotting security bugs during code review."
+    }
+  ]
+}

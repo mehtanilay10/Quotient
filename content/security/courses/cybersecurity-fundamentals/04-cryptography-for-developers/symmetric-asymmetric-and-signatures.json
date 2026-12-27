@@ -1,0 +1,97 @@
+{
+  "id": "lesson-sec-fund-04-symmetric-asymmetric",
+  "slug": "symmetric-asymmetric-and-signatures",
+  "moduleSlug": "04-cryptography-for-developers",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Symmetric, Asymmetric Cryptography, and Signatures",
+  "description": "Choose correctly between AES-GCM, HMAC-SHA256, and Ed25519/ECDSA signatures—and avoid classic nonce/ECB traps.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedMinutes": 22,
+  "tags": ["aes-gcm", "hmac", "signatures", "keys", "cryptography"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Application developers rarely implement math primitives—instead, you select among three workhorse patterns: **authenticated symmetric encryption** for confidential data at rest, **HMAC** for verifying shared-secret messages like webhooks, and **asymmetric signatures** when external verifiers must not hold the signing secret."
+      }
+    },
+    {
+      "type": "comparison-cards",
+      "data": {
+        "title": "Choosing the Right Primitive",
+        "cards": [
+          {
+            "title": "AES-GCM / ChaCha20-Poly1305 (AEAD)",
+            "description": "One secret key encrypts data AND produces an authentication tag detecting tampering.",
+            "pros": ["Hardware-accelerated and fast", "Protects both secrecy and integrity"],
+            "cons": ["Reusing a nonce with the same key catastrophically breaks confidentiality"],
+            "tags": ["encryption", "aead", "secrets-at-rest"]
+          },
+          {
+            "title": "HMAC-SHA256",
+            "description": "Keyed hash proving a message came from a party holding the shared secret.",
+            "pros": [
+              "Ideal for webhook verification (GitHub, Stripe) and signed internal URLs",
+              "Fast and simple"
+            ],
+            "cons": [
+              "Payload remains readable unless also encrypted",
+              "Must use constant-time equality"
+            ],
+            "tags": ["webhooks", "integrity", "shared-secret"]
+          },
+          {
+            "title": "Ed25519 / ECDSA / RSA Signatures",
+            "description": "Private key signs; public key (e.g., via JWKS) lets anyone verify without forging.",
+            "pros": [
+              "Decouples token issuers from verifiers",
+              "Great for OIDC, microservices, and artifact signing"
+            ],
+            "cons": ["Slower than HMAC", "Requires key rotation & `kid` tracking"],
+            "tags": ["oidc", "jwks", "asymmetric"]
+          }
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Verifying a webhook HMAC signature safely in C#",
+        "content": "Always verify over the raw request body bytes and compare digests in constant time to prevent timing side-channels.",
+        "language": "csharp",
+        "code": "using System.Security.Cryptography;\nusing System.Text;\n\npublic static bool VerifyWebhookSignature(byte[] rawBody, string headerHexSignature, byte[] secretKey)\n{\n    byte[] expected = HMACSHA256.HashData(secretKey, rawBody);\n    byte[] provided;\n    try\n    {\n        provided = Convert.FromHexString(headerHexSignature);\n    }\n    catch (FormatException)\n    {\n        return false;\n    }\n\n    return expected.Length == provided.Length &&\n           CryptographicOperations.FixedTimeEquals(expected, provided);\n}"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "danger",
+        "title": "Classic pitfalls: ECB mode, unauthenticated CBC, and nonce reuse",
+        "text": "Never use `CipherMode.ECB` (identical plaintext blocks produce identical ciphertext blocks) or raw `CBC` without an HMAC (vulnerable to padding oracle attacks). When using `AesGcm`, generate a fresh random 96-bit nonce per encryption—or rely on platform wrappers like ASP.NET Core Data Protection or cloud KMS."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Always choose Authenticated Encryption (AEAD such as AES-GCM) for confidential storage.",
+          "Use HMAC-SHA256 + `FixedTimeEquals` for shared-secret message authenticity.",
+          "Use asymmetric signatures (Ed25519/ECDSA/RSA) whenever verifiers should not be able to mint tokens."
+        ],
+        "takeaway": "Use high-level AEAD and signature APIs, generate fresh nonces, and store keys in a managed KMS or Vault."
+      }
+    }
+  ],
+  "relatedLessons": ["encoding-hashing-and-encryption", "password-hashing-and-salts"],
+  "furtherReading": [
+    {
+      "title": ".NET Cryptography Model",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/security/cryptography-model",
+      "type": "article",
+      "author": "Microsoft",
+      "description": "Official .NET guidance on AEAD, hashing, HMACs, and random number generation."
+    }
+  ]
+}

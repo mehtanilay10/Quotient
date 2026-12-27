@@ -1,0 +1,23 @@
+{
+  "id": "module-dnr-sec-05",
+  "slug": "05-token-storage-and-bff-pattern",
+  "courseSlug": "dotnet-react-security",
+  "title": "Token Storage and the BFF Pattern",
+  "description": "Keep OAuth tokens out of browser JavaScript using the Backend-for-Frontend pattern.",
+  "longDescription": "Storing OAuth access and refresh tokens in `localStorage` exposes them to any XSS flaw or compromised script. Learn why modern React + .NET architectures use the Backend-for-Frontend (BFF) pattern with `HttpOnly` cookies and CSRF defense.",
+  "order": 5,
+  "difficulty": "advanced",
+  "estimatedHours": 2,
+  "icon": "🔀",
+  "tags": ["bff", "oauth", "cookies", "csrf"],
+  "lessonSlugs": [
+    "browser-token-storage-tradeoffs",
+    "backend-for-frontend-bff-with-dotnet-and-react",
+    "csrf-protection-with-double-submit-and-antiforgery"
+  ],
+  "whatYouLearn": [
+    "Compare `localStorage`, in-memory tokens, and `HttpOnly` cookies",
+    "Architect a .NET Backend-for-Frontend (BFF) proxy for React SPAs",
+    "Combine `HttpOnly` + `SameSite` cookies with CSRF token verification"
+  ]
+}

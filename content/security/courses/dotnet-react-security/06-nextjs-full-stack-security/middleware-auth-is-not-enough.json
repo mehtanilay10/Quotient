@@ -1,0 +1,64 @@
+{
+  "id": "lesson-dnr-sec-06-middleware",
+  "slug": "middleware-auth-is-not-enough",
+  "moduleSlug": "06-nextjs-full-stack-security",
+  "courseSlug": "dotnet-react-security",
+  "title": "Why Middleware Auth Alone Is Not Enough",
+  "description": "Avoid brittle route-matcher gates by enforcing session and ownership checks at the Data Access Layer.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["nextjs", "middleware", "dal", "defense-in-depth"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Centralizing authentication solely inside Next.js `middleware.ts` (or in a parent `layout.tsx`) is one of the most common full-stack React traps. A single typo in `config.matcher`, a newly added `/api/*` endpoint excluded from matchers, or soft client-side layout reuse can quietly leave protected data unauthenticated."
+      }
+    },
+    {
+      "type": "mermaid",
+      "data": {
+        "id": "dnr-sec-dal-defense",
+        "caption": "Keep middleware as a UX redirect convenience while enforcing real auth inside every Data Access Layer call and API handler.",
+        "definition": "flowchart LR\n  Req[\"Incoming Request\"] --> MW[\"Middleware (Fast UX Redirect)\"]\n  MW --> Page[\"Server Component / Server Action / API\"]\n  Page --> DAL[\"Data Access Layer: Verify Session + Owner/Tenant\"]\n  DAL --> DB[(\"Database\")]"
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "title": "Why Layouts and Middleware Cannot Be Your Only Gate",
+        "items": [
+          "**Layouts do not always re-render on client navigation** and never execute ahead of Route Handlers or Server Actions.",
+          "**Middleware matchers drift over time:** Adding `/api/export-v2` while forgetting to update a custom matcher leaves the route wide open.",
+          "**Data Access Layer (DAL) checks stay attached to the data:** When `getBillingInvoices()` itself verifies `session?.user?.id` and `orgId`, no new page or action can accidentally fetch protected rows."
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Use middleware only for fast UX redirects and security headers, never as your sole authorization gate.",
+          "Never rely on `layout.tsx` auth checks to guard child routes or actions.",
+          "Enforce authentication and ownership directly inside Data Access Layer functions and API wrappers."
+        ],
+        "takeaway": "Put authorization right next to the database query so routing changes can never bypass it."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "server-components-vs-client-serialization-leaks",
+    "securing-server-actions-and-route-handlers"
+  ],
+  "furtherReading": [
+    {
+      "title": "Next.js Authentication & Data Access Layer Pattern",
+      "url": "https://nextjs.org/docs/app/guides/authentication",
+      "type": "article",
+      "author": "Vercel / Next.js",
+      "description": "Official guidance on optimistic middleware checks vs. verified DAL authorization."
+    }
+  ]
+}

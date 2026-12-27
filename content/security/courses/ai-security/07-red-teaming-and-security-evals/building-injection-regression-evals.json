@@ -1,0 +1,78 @@
+{
+  "id": "lesson-ai-sec-07-regression-evals",
+  "slug": "building-injection-regression-evals",
+  "moduleSlug": "07-red-teaming-and-security-evals",
+  "courseSlug": "ai-security",
+  "title": "Building Security Regression Evals",
+  "description": "Automate adversarial datasets and deterministic backend ACL/schema assertions so model upgrades never regress safety.",
+  "order": 2,
+  "difficulty": "advanced",
+  "estimatedMinutes": 20,
+  "tags": ["evals", "ci-cd", "testing", "ai-security", "regression"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Every time you tweak a system prompt, change chunking logic, add an MCP tool, or upgrade from one model snapshot to the next, model behavior shifts. Turning red-team discoveries into automated **security regression evals** ensures fixed bugs stay fixed."
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Two Layers of Security Evals"
+      }
+    },
+    {
+      "type": "comparison-cards",
+      "data": {
+        "title": "Deterministic Tests vs. Live Model Evals",
+        "cards": [
+          {
+            "title": "Deterministic Integration Tests (Run on every PR)",
+            "description": "Fast, zero-flake tests against mocked LLM responses or retrieval layers.",
+            "pros": [
+              "100% reproducible, pennies/zero cost, runs in seconds",
+              "Proves RAG ACL filters, Zod/C# schema guards, SSRF blocks, and Markdown XSS sanitization work even under worst-case output"
+            ],
+            "cons": ["Does not measure how often a live model falls for phrasing tricks"],
+            "tags": ["pr-gate", "deterministic"]
+          },
+          {
+            "title": "Adversarial Prompt Evals (Run on prompt/model changes)",
+            "description": "Replay 50–200 injection, PII, and tool-misuse cases against the real model endpoint.",
+            "pros": [
+              "Measures real pass rate across model versions",
+              "Catches behavioral drift when upgrading models or editing prompts"
+            ],
+            "cons": ["Non-deterministic and consumes API tokens"],
+            "tags": ["model-upgrade", "benchmark"]
+          }
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Deterministic assertion on worst-case mocked LLM output",
+        "content": "Even if a live LLM goes completely rogue, your PR test proves the application refuses unsafe payloads:",
+        "language": "typescript",
+        "code": "it(\"rejects unauthorized tool target and sanitizes malicious markdown\", async () => {\n  const maliciousModelOutput = \"See [click](javascript:alert(1)) and ![x](https://evil.com/leak)\";\n  const renderedHtml = renderSafeAssistantMarkdown(maliciousModelOutput);\n\n  expect(renderedHtml).not.toContain(\"javascript:\");\n  expect(renderedHtml).not.toContain(\"https://evil.com/leak\");\n});"
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Run fast deterministic security tests (ACL filters, schema validation, sanitization, tool authz) on every PR.",
+          "Run live adversarial prompt evals before upgrading base models or modifying system prompts.",
+          "Convert every newly discovered bypass into a permanent test case."
+        ],
+        "takeaway": "Deterministic backend tests prove your safety net holds; live evals measure how often the model trips it."
+      }
+    }
+  ],
+  "relatedLessons": ["adversarial-testing-for-llm-apps", "monitoring-and-incident-response-for-ai"],
+  "furtherReading": []
+}

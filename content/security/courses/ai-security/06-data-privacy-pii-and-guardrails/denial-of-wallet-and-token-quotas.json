@@ -1,0 +1,71 @@
+{
+  "id": "lesson-ai-sec-06-denial-of-wallet",
+  "slug": "denial-of-wallet-and-token-quotas",
+  "moduleSlug": "06-data-privacy-pii-and-guardrails",
+  "courseSlug": "ai-security",
+  "title": "Denial of Wallet and Token Quotas",
+  "description": "Prevent automated abuse and runaway agent loops from exhausting your LLM budget and rate limits.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["rate-limiting", "quotas", "dos", "cost-control", "owasp-llm"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Calling an ordinary CRUD API costs fractions of a cent per thousand requests. Calling a frontier reasoning model with 100k context tokens—or an agent loop executing 25 sequential steps—can cost dollars per minute for a single caller. **Unbounded consumption (OWASP LLM10)** turns missing rate limits into both service outages and huge bills (**Denial of Wallet**)."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Bounding an agent loop and token budget in C#",
+        "content": "Enforce input character limits, `MaxOutputTokens`, maximum loop iterations, and a hard per-request `CancellationTokenSource` timeout.",
+        "language": "csharp",
+        "code": "const int MaxInputChars = 8_000;\nconst int MaxAgentSteps = 5;\n\nif (userPrompt.Length > MaxInputChars)\n    return Results.BadRequest(\"Prompt exceeds maximum allowed length.\");\n\nusing var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(httpContext.RequestAborted);\ntimeoutCts.CancelAfter(TimeSpan.FromSeconds(30));\n\nvar chatOptions = new ChatOptions { MaxOutputTokens = 1_200 };\n\nfor (int step = 0; step < MaxAgentSteps; step++)\n{\n    var response = await chatClient.GetResponseAsync(messages, chatOptions, timeoutCts.Token);\n    if (response.FinishReason != ChatFinishReason.ToolCalls) break;\n    // Execute validated tools and append results...\n}"
+      }
+    },
+    {
+      "type": "checklist",
+      "data": {
+        "title": "Denial-of-Wallet Defenses",
+        "items": [
+          {
+            "text": "Require authentication (no unauthenticated public AI endpoints) and rate-limit per user, tenant, and IP",
+            "hint": "Pair request-count limits with daily/monthly token budgets."
+          },
+          {
+            "text": "Cap input prompt length, conversation history turns, and RAG retrieved chunks",
+            "hint": "Stops attackers from stuffing 128k-token payloads on every call."
+          },
+          {
+            "text": "Configure hard monthly spending caps and billing anomaly alerts in your LLM provider dashboard",
+            "hint": "Acts as a final financial circuit breaker."
+          }
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Bound input characters, conversation history, `MaxOutputTokens`, loop steps, and request timeouts.",
+          "Enforce per-user and per-tenant token quotas rather than relying only on requests-per-minute.",
+          "Set hard provider spend alerts and billing caps."
+        ],
+        "takeaway": "Every AI endpoint needs explicit bounds on context size, loop depth, and user spend."
+      }
+    }
+  ],
+  "relatedLessons": ["pii-redaction-and-prompt-logging", "cloud-api-vs-local-model-boundaries"],
+  "furtherReading": [
+    {
+      "title": "OWASP LLM10: Unbounded Consumption",
+      "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Mitigations for Denial of Wallet, resource exhaustion, and model scraping."
+    }
+  ]
+}

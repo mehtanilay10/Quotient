@@ -1,0 +1,85 @@
+{
+  "id": "lesson-sec-fund-02-trust-boundaries",
+  "slug": "assets-entry-points-and-trust-boundaries",
+  "moduleSlug": "02-threat-modeling-basics",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Assets, Entry Points, and Trust Boundaries",
+  "description": "Map where untrusted data enters your system, where privilege levels change, and what assets need protection.",
+  "order": 1,
+  "difficulty": "beginner",
+  "estimatedMinutes": 20,
+  "tags": ["threat-modeling", "trust-boundaries", "attack-surface", "dfd"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Before you can defend an application, you need to see it the way an attacker sees it: a collection of **entry points** leading across **trust boundaries** toward **valuable assets**. A trust boundary is any line where data moves from a lower-trust zone (a browser, a public webhook, an uploaded file) into a higher-trust zone (your backend API, database, or cloud account)."
+      }
+    },
+    {
+      "type": "mermaid",
+      "data": {
+        "id": "sec-fund-trust-boundaries",
+        "caption": "Every dotted boundary crossing requires explicit authentication, authorization, and validation.",
+        "definition": "flowchart LR\n  Browser[\"Untrusted Browser\"] -->|\"1. HTTPS + Auth + CSRF\"| Api[\"ASP.NET Core API\"]\n  Webhook[\"Stripe / GitHub Webhook\"] -->|\"2. HMAC Signature Check\"| Api\n  Api -->|\"3. Parameterized SQL + Owner Check\"| Db[(\"Database\")]\n  Api -->|\"4. SSRF-Safe Outbound Fetch\"| Ext[\"External URLs\"]"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "How to Map a Feature in 10 Minutes"
+      }
+    },
+    {
+      "type": "numbered-list",
+      "data": {
+        "items": [
+          "**List your assets:** What would hurt most if stolen, forged, or deleted? (e.g., customer emails, payment tokens, admin privileges, API spend).",
+          "**Inventory every entry point:** Not just REST endpoints—also query parameters, HTTP headers (`Host`, `X-Forwarded-For`), webhooks, uploaded files, queue messages, URL imports, and LLM prompts.",
+          "**Mark privilege transitions:** Where does unauthenticated become authenticated, regular user become org admin, or tenant A meet shared infrastructure?",
+          "**Trim unnecessary exposure:** Remove unused endpoints, internal health/metrics routes on public ports, and overly verbose fields before securing what remains."
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Hidden entry points developers often overlook",
+        "content": "Attackers do not only target login forms. Look at headers and background inputs that silently cross trust boundaries:",
+        "language": "text",
+        "code": "1. X-Forwarded-For / Forwarded header -> trusted blindly for rate limiting or IP allowlists\n2. Webhook JSON payload -> processed without verifying provider HMAC signature\n3. Uploaded CSV export/import -> formula injection (=CMD|...) opened in Excel\n4. Markdown / SVG attachment -> script execution when rendered inline\n5. Public S3 / Blob URL -> fetched by server-side PDF generator (SSRF)"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "important",
+        "title": "Attack surface reduction beats complex filtering",
+        "text": "Every public route, optional query flag, and third-party integration adds maintenance and vulnerability risk. Turning off unused features or keeping internal tools off the public internet eliminates entire categories of attacks at zero runtime cost."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Trust boundaries mark every transition between different trust or privilege levels.",
+          "Hidden entry points—headers, webhooks, files, queue messages—must be validated just like form inputs.",
+          "Shrinking the attack surface is often the highest-leverage security improvement."
+        ],
+        "takeaway": "Draw the boxes and arrows first—every line crossing a trust boundary needs an explicit check."
+      }
+    }
+  ],
+  "relatedLessons": ["stride-threat-modeling", "threat-modeling-in-code-reviews"],
+  "furtherReading": [
+    {
+      "title": "OWASP Attack Surface Analysis Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Practical guidance on identifying entry points and minimizing exposure."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "module-ai-sec-05",
+  "slug": "05-insecure-output-handling",
+  "courseSlug": "ai-security",
+  "title": "Insecure Output Handling",
+  "description": "Treat LLM responses as untrusted input before rendering HTML, building SQL, or calling APIs.",
+  "longDescription": "Even when a model is not malicious, prompt injection or hallucination can make it emit `<script>` tags, `javascript:` Markdown links, broken SQL, or internal URLs. Learn how to escape, validate, and schema-check every model output.",
+  "order": 5,
+  "difficulty": "intermediate",
+  "estimatedHours": 1.5,
+  "icon": "📤",
+  "tags": ["output-handling", "xss", "zod", "structured-outputs"],
+  "lessonSlugs": [
+    "treating-llm-output-as-untrusted-input",
+    "preventing-xss-sqli-and-ssrf-from-ai-output",
+    "structured-outputs-and-schema-validation"
+  ],
+  "whatYouLearn": [
+    "Apply classic web escaping and parameterization to AI-generated text",
+    "Block Markdown image/link exfiltration and `javascript:` URIs in React chat UIs",
+    "Enforce strict JSON schemas (Zod / `System.Text.Json`) on structured LLM responses"
+  ]
+}

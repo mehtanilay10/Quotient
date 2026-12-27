@@ -1,0 +1,57 @@
+{
+  "id": "lesson-ai-sec-07-ai-monitoring",
+  "slug": "monitoring-and-incident-response-for-ai",
+  "moduleSlug": "07-red-teaming-and-security-evals",
+  "courseSlug": "ai-security",
+  "title": "Monitoring and Incident Response for AI",
+  "description": "Detect injection probes, anomalous tool invocations, and token spikes—and contain incidents with instant kill-switches.",
+  "order": 3,
+  "difficulty": "advanced",
+  "estimatedMinutes": 18,
+  "tags": ["monitoring", "incident-response", "kill-switch", "ai-security", "audit"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "When an AI feature runs in production, you need visibility into how users and external documents interact with models and tools—without logging sensitive user prompts in plaintext. Pairing targeted telemetry with instant tool **kill-switches** lets teams contain AI abuse in seconds."
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "title": "Production AI Telemetry & Containment Controls",
+        "items": [
+          "**Per-feature and per-tool kill-switches:** Gate every write tool, MCP server, and expensive reasoning model behind a dynamic feature flag so you can downgrade to read-only or disable a tool without a full redeploy.",
+          "**Monitor tool-call and guardrail anomalies:** Alert on repeated guardrail triggers, unusual tool-call sequences (e.g., an agent hitting 403/Unauthorized inside tools repeatedly), or sudden per-tenant token bursts.",
+          "**Maintain an agent audit log:** Whenever an AI tool runs, log `traceId`, authenticated `userId`, `tenantId`, `toolName`, validated target resource ID, and whether human UI confirmation occurred."
+        ]
+      }
+    },
+    {
+      "type": "numbered-list",
+      "data": {
+        "title": "Responding to an AI Security Incident",
+        "items": [
+          "**Disable the abused tool or RAG source immediately** via feature flag.",
+          "**Revoke affected user sessions or API tokens** and check provider spend logs.",
+          "**Trace which document or prompt triggered the bad behavior** using `traceId` and audit logs.",
+          "**Purge any poisoned RAG chunks**, patch the backend boundary or UI sink, and add a regression eval before re-enabling."
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Ship every agentic tool and external MCP integration behind a fast kill-switch.",
+          "Track token spikes, guardrail hits, and tool authorization denials per tenant.",
+          "Log structured tool audit trails linking every action to the authenticated caller."
+        ],
+        "takeaway": "Instant tool kill-switches and structured tool audit logs turn AI surprises into fast, contained fixes."
+      }
+    }
+  ],
+  "relatedLessons": ["adversarial-testing-for-llm-apps", "building-injection-regression-evals"],
+  "furtherReading": []
+}

@@ -1,0 +1,58 @@
+{
+  "id": "lesson-ai-sec-03-rag-poisoning",
+  "slug": "rag-data-poisoning-and-untrusted-docs",
+  "moduleSlug": "03-rag-security-and-tenant-isolation",
+  "courseSlug": "ai-security",
+  "title": "RAG Data Poisoning and Untrusted Documents",
+  "description": "Defend knowledge bases when external tickets, uploads, or web pages are indexed into vector stores.",
+  "order": 2,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "tags": ["rag", "poisoning", "indirect-injection", "ingestion"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Many teams feed support tickets, user uploads, or crawled external docs straight into a RAG vector store. If an attacker crafts a document containing invisible text (tiny white font in a PDF, HTML comments, or zero-width characters) designed to match popular questions, that poisoned chunk gets retrieved for future users and steers the assistant's answers."
+      }
+    },
+    {
+      "type": "checklist",
+      "data": {
+        "title": "Hardening the RAG Ingestion Pipeline",
+        "items": [
+          {
+            "text": "Separate curated internal docs from untrusted external/user-submitted content into distinct trust tiers",
+            "hint": "Never mix unreviewed user forum posts into the authoritative policy index."
+          },
+          {
+            "text": "Normalize and strip hidden formatting during document extraction",
+            "hint": "Remove HTML comments, script/style tags, suspicious hidden text, and control characters before chunking."
+          },
+          {
+            "text": "Attach immutable source provenance (`sourceUrl`, `author`, `trustLevel`, `ingestedAt`) and render citations",
+            "hint": "Lets users verify claims and helps responders purge bad sources quickly."
+          },
+          {
+            "text": "Require review/approval before external content enters shared company-wide knowledge bases",
+            "hint": "Limit who can write to global retrieval corpora."
+          }
+        ]
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Untrusted text indexed into RAG becomes persistent indirect prompt injection.",
+          "Segregate curated knowledge from user-submitted or web-scraped content.",
+          "Track document provenance so poisoned sources can be identified and purged fast."
+        ],
+        "takeaway": "Validate and tier every document before embedding it into a shared RAG store."
+      }
+    }
+  ],
+  "relatedLessons": ["vector-db-access-control-and-acls", "preventing-cross-tenant-context-leaks"],
+  "furtherReading": []
+}

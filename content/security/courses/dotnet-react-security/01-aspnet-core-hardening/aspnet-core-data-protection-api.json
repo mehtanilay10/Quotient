@@ -1,0 +1,75 @@
+{
+  "id": "lesson-dnr-sec-01-data-protection",
+  "slug": "aspnet-core-data-protection-api",
+  "moduleSlug": "01-aspnet-core-hardening",
+  "courseSlug": "dotnet-react-security",
+  "title": "ASP.NET Core Data Protection API",
+  "description": "Persist and encrypt Data Protection keys across containers, and use purpose strings and time-limited protectors safely.",
+  "order": 3,
+  "difficulty": "intermediate",
+  "estimatedMinutes": 20,
+  "tags": ["data-protection", "keys", "cookies", "scaling", "asp.net core"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "ASP.NET Core relies on the **Data Protection API** (`IDataProtectionProvider`) to encrypt and authenticate auth cookies, anti-forgery tokens, and OAuth correlation cookies. In local single-process development it stores keys in your user profile directory—but in Docker/Kubernetes or multi-instance cloud hosting, ephemeral local keys mean every container restart logs all users out and breaks CSRF tokens across replicas."
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Shared key ring + purpose-isolated time-limited protector",
+        "content": "Set a shared `ApplicationName`, persist keys in shared storage (DB, Redis, or Blob Storage), encrypt keys at rest with KMS/Key Vault, and isolate custom tokens with `CreateProtector` purpose strings.",
+        "language": "csharp",
+        "code": "builder.Services.AddDataProtection()\n    .SetApplicationName(\"quotient-web\")\n    .PersistKeysToDbContext<AppDbContext>();\n    // In cloud: .ProtectKeysWithAzureKeyVault(keyUri, new DefaultAzureCredential());\n\n// Using Data Protection for short-lived, tamper-proof tokens\nvar timeLimited = provider\n    .CreateProtector(\"EmailInvite.v1\")\n    .ToTimeLimitedDataProtector();\n\nstring inviteToken = timeLimited.Protect(userId.ToString(), TimeSpan.FromHours(24));\nstring verifiedUserId = timeLimited.Unprotect(inviteToken); // throws if expired or tampered"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "level": 2,
+        "text": "Why Purpose Strings Matter"
+      }
+    },
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Every call to `CreateProtector(\"Feature.Purpose\")` derives an independent subkey cryptographically. That ensures an encrypted payload created for `\"EmailInvite.v1\"` can **never** be accepted by `\"PasswordReset.v1\"`, eliminating cross-feature token replay."
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "warning",
+        "title": "Do not use Data Protection for multi-year database encryption",
+        "text": "Data Protection rotates keys every 90 days by default and requires keeping old keys available to unprotect historical payloads. Use it for operational web tokens (cookies, CSRF, short invites), not long-term archival encryption."
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Externalize Data Protection keys and set a consistent `ApplicationName` before scaling beyond one instance.",
+          "Wrap the persisted key ring with Key Vault, KMS, or a certificate.",
+          "Use distinct purpose strings and `ToTimeLimitedDataProtector()` for custom short-lived tokens."
+        ],
+        "takeaway": "Shared, encrypted Data Protection keys keep cookies and antiforgery reliable across every deploy and replica."
+      }
+    }
+  ],
+  "relatedLessons": [
+    "security-headers-csp-and-hsts",
+    "request-limits-validation-and-error-handling"
+  ],
+  "furtherReading": [
+    {
+      "title": "ASP.NET Core Data Protection Overview",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/introduction",
+      "type": "article",
+      "author": "Microsoft",
+      "description": "Key storage providers, key encryption at rest, and purpose isolation."
+    }
+  ]
+}

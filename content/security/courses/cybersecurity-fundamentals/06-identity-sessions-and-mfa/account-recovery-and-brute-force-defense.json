@@ -1,0 +1,63 @@
+{
+  "id": "lesson-sec-fund-06-recovery-brute-force",
+  "slug": "account-recovery-and-brute-force-defense",
+  "moduleSlug": "06-identity-sessions-and-mfa",
+  "courseSlug": "cybersecurity-fundamentals",
+  "title": "Account Recovery and Brute-Force Defense",
+  "description": "Harden login, magic-link, and password-reset endpoints against spraying, enumeration, and open redirects.",
+  "order": 3,
+  "difficulty": "beginner",
+  "estimatedMinutes": 18,
+  "tags": ["rate-limiting", "brute-force", "account-recovery", "enumeration", "open-redirect"],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "data": {
+        "text": "Attackers constantly test login, magic-link, and password-reset routes—trying one common password across thousands of emails (**password spraying**), probing which email addresses are registered (**account enumeration**), or phishing users with manipulated `returnUrl` parameters."
+      }
+    },
+    {
+      "type": "bullet-list",
+      "data": {
+        "title": "Essential Protections for Login & Recovery Flows",
+        "items": [
+          "**Three-tier rate limiting:** Throttle per IP, per target email/account, and globally (protects email/SMS budgets too).",
+          "**Uniform responses and timing:** Return the same generic message (\"If an account matches that email, we sent instructions\") on signup/reset/magic-link so attackers cannot harvest registered emails.",
+          "**High-entropy, single-use, hashed recovery tokens:** Generate 256-bit random tokens (`RandomNumberGenerator.GetBytes(32)`), store only their SHA-256 hash in the DB, expire them in ~15 minutes, and atomically mark them consumed on first use.",
+          "**Safe `returnUrl` validation:** On login/logout redirects, check `Url.IsLocalUrl(returnUrl)` or an exact host allowlist so attackers cannot craft `https://yourapp.com/login?returnUrl=https://evil-phishing.com`."
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "data": {
+        "title": "Atomic single-use recovery token consumption",
+        "content": "Mark a reset token used in a single conditional update so concurrent requests cannot race a single-use token twice.",
+        "language": "csharp",
+        "code": "var tokenHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(rawToken)));\n\nint updated = await db.PasswordResetTokens\n    .Where(t => t.TokenHash == tokenHash && t.UsedAt == null && t.ExpiresAt > DateTimeOffset.UtcNow)\n    .ExecuteUpdateAsync(s => s.SetProperty(t => t.UsedAt, DateTimeOffset.UtcNow));\n\nif (updated != 1) return Results.BadRequest(\"Invalid or expired token.\");"
+      }
+    },
+    {
+      "type": "summary-box",
+      "data": {
+        "title": "Key Takeaways",
+        "points": [
+          "Rate-limit auth and recovery routes by IP, account identifier, and global ceiling.",
+          "Prevent email enumeration with generic confirmation messages.",
+          "Hash reset/magic-link tokens at rest, consume them atomically, and validate `returnUrl` redirects."
+        ],
+        "takeaway": "Account recovery bypasses the password by design—protect it as strictly as login itself."
+      }
+    }
+  ],
+  "relatedLessons": ["passwords-mfa-and-passkeys", "cookies-sessions-and-stateless-tokens"],
+  "furtherReading": [
+    {
+      "title": "OWASP Forgot Password Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+      "type": "article",
+      "author": "OWASP",
+      "description": "Best practices for token generation, rate limits, and anti-enumeration."
+    }
+  ]
+}

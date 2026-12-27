@@ -7,6 +7,7 @@ import databaseRoadmap from "./database/roadmaps/roadmap.json";
 import devopsRoadmap from "./devops/roadmaps/roadmap.json";
 import frontendRoadmap from "./frontend/roadmaps/roadmap.json";
 import fundamentalsRoadmap from "./fundamentals/roadmaps/roadmap.json";
+import securityRoadmap from "./security/roadmaps/roadmap.json";
 
 export const roadmaps: Roadmap[] = [
 	{ ...aiRoadmap, category: "ai", slug: "roadmap" },
@@ -16,6 +17,7 @@ export const roadmaps: Roadmap[] = [
 	{ ...devopsRoadmap, category: "devops", slug: "roadmap" },
 	{ ...frontendRoadmap, category: "frontend", slug: "roadmap" },
 	{ ...fundamentalsRoadmap, category: "fundamentals", slug: "roadmap" },
+	{ ...securityRoadmap, category: "security", slug: "roadmap" },
 ] as unknown as Roadmap[];
 
 export function getRoadmapByCategory(category: string): Roadmap | undefined {

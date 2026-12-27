@@ -143,11 +143,20 @@ export const CATEGORY_META: Record<string, CategoryMeta> = {
   ai: { label: "AI", icon: "🤖" },
   devops: { label: "DevOps", icon: "🚀" },
   architecture: { label: "Architecture", icon: "🏗️" },
+  security: { label: "Security", icon: "🛡️" },
   fundamentals: { label: "Fundamentals", icon: "🌱" },
 };
 
 /** Preferred display order; any other categories found in content are appended alphabetically. */
-const CATEGORY_ORDER = ["backend", "frontend", "database", "ai", "devops", "architecture"];
+const CATEGORY_ORDER = [
+  "backend",
+  "frontend",
+  "database",
+  "ai",
+  "devops",
+  "architecture",
+  "security",
+];
 
 /** Categories that exist in content but are intentionally omitted from the navigation bar. */
 const HIDDEN_CATEGORIES = new Set(["fundamentals"]);

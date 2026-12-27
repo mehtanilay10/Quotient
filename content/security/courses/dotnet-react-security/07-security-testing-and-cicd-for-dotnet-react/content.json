@@ -1,0 +1,23 @@
+{
+  "id": "module-dnr-sec-07",
+  "slug": "07-security-testing-and-cicd-for-dotnet-react",
+  "courseSlug": "dotnet-react-security",
+  "title": "Security Testing & CI/CD for .NET and React",
+  "description": "Catch authorization regressions, vulnerable packages, and header mistakes before merge.",
+  "longDescription": "Security rules decay unless verified automatically. Learn how to write xUnit authorization tests with `WebApplicationFactory`, audit NuGet and npm/Yarn dependencies, and wire lightweight security checks into CI.",
+  "order": 7,
+  "difficulty": "intermediate",
+  "estimatedHours": 1.5,
+  "icon": "🧪",
+  "tags": ["testing", "xunit", "ci-cd", "auditing"],
+  "lessonSlugs": [
+    "writing-authorization-integration-tests-in-xunit",
+    "auditing-nuget-and-npm-dependencies",
+    "automated-security-checks-in-pr-pipelines"
+  ],
+  "whatYouLearn": [
+    "Test 401, 403, and cross-tenant IDOR boundaries in ASP.NET Core integration tests",
+    "Run and triage `dotnet list package --vulnerable` and `npm`/`yarn` audits",
+    "Add secret scanning, security headers checks, and SAST to pull-request CI"
+  ]
+}
