@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Clock, BookOpen } from "lucide-react";
 import type { Metadata } from "next";
 import {
-  getAllCourses,
   getCourseBySlug,
   getModulesForCourse,
   getModuleBySlug,
@@ -23,18 +22,14 @@ interface Params {
   params: Promise<{ category: string; courseSlug: string; moduleSlug: string }>;
 }
 
-export const dynamicParams = false;
+// Render module pages on demand (ISR) instead of prerendering all ~440
+// modules at build time so the Amplify/Lambda compute bundle stays well under
+// the 250 MB limit. Invalid slugs still return 404 via notFound().
+export const dynamicParams = true;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
-  const courses = getAllCourses();
-  return courses.flatMap((c) => {
-    const category = getCourseCategory(c.slug);
-    return getModulesForCourse(c.slug).map((m) => ({
-      category,
-      courseSlug: c.slug,
-      moduleSlug: m.slug,
-    }));
-  });
+  return [];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

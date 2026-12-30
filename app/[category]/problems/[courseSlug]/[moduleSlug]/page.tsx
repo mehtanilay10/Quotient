@@ -7,7 +7,6 @@ import {
   getModulesForCourse,
   getModuleBySlug,
   getLessonsForModule,
-  getProblemCourses,
   getCourseCategory,
   toLessonNavItem,
 } from "@/lib/content";
@@ -21,18 +20,14 @@ interface Params {
   params: Promise<{ category: string; courseSlug: string; moduleSlug: string }>;
 }
 
-export const dynamicParams = false;
+// Render problem module pages on demand (ISR) instead of prerendering all
+// ~111 modules at build time so the Amplify/Lambda compute bundle stays well
+// under the 250 MB limit. Invalid slugs still return 404 via notFound().
+export const dynamicParams = true;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
-  const courses = getProblemCourses();
-  return courses.flatMap((c) => {
-    const category = getCourseCategory(c.slug);
-    return getModulesForCourse(c.slug).map((m) => ({
-      category,
-      courseSlug: c.slug,
-      moduleSlug: m.slug,
-    }));
-  });
+  return [];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   getCategoryMeta,
-  getQuestionCategories,
   getQuestionAnswers,
   getQuestionTechnologies,
   getLessonBySlug,
@@ -22,21 +21,14 @@ interface Params {
   params: Promise<{ category: string; technology: string; slug: string }>;
 }
 
-// Every question answer is prerendered to a static file at build time. This
-// is safe for Vercel's per-deployment route limit only because `cacheComponents`
-// is disabled in next.config.ts (see the course lesson page for details).
-export const dynamicParams = false;
+// Render question-answer pages on demand (ISR) instead of prerendering all
+// items at build time so the Amplify/Lambda compute bundle stays under the
+// 250 MB limit. Invalid slugs still return 404 via notFound().
+export const dynamicParams = true;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
-  const params: { category: string; technology: string; slug: string }[] = [];
-  for (const category of getQuestionCategories()) {
-    for (const tech of getQuestionTechnologies(category)) {
-      for (const question of getQuestionAnswers(tech.slug, category)) {
-        params.push({ category, technology: tech.slug, slug: question.slug });
-      }
-    }
-  }
-  return params;
+  return [];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

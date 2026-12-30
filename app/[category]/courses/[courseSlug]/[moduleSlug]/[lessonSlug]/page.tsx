@@ -3,13 +3,11 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import {
-  getAllCourses,
   getCourseBySlug,
   getModulesForCourse,
   getModuleBySlug,
   getLessonBySlug,
   getLessonsForModule,
-  getLessonsForCourse,
   extractTOC,
   getCourseCategory,
   isRegularCourse,
@@ -38,25 +36,14 @@ interface Params {
   params: Promise<{ category: string; courseSlug: string; moduleSlug: string; lessonSlug: string }>;
 }
 
-// Every lesson is prerendered to a static file at build time. This is safe for
-// Vercel's per-deployment route limit (2048) only because `cacheComponents` is
-// disabled in next.config.ts: without it, statically generated pages are emitted
-// as static assets rather than as counted route entries. Do NOT re-enable
-// `cacheComponents` while prerendering all lessons here, or the route count
-// will exceed the limit again.
-export const dynamicParams = false;
+// Render lesson pages on demand (ISR) instead of prerendering all ~2,000+
+// lessons at build time so the Amplify/Lambda compute bundle stays under the
+// 250 MB limit. Invalid slugs still return 404 via notFound().
+export const dynamicParams = true;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
-  const courses = getAllCourses();
-  return courses.flatMap((c) => {
-    const category = getCourseCategory(c.slug);
-    return getLessonsForCourse(c.slug).map((l) => ({
-      category,
-      courseSlug: c.slug,
-      moduleSlug: l.moduleSlug,
-      lessonSlug: l.slug,
-    }));
-  });
+  return [];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

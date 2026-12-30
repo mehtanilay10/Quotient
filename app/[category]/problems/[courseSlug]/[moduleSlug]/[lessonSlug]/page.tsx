@@ -8,8 +8,6 @@ import {
   getModuleBySlug,
   getLessonBySlug,
   getLessonsForModule,
-  getLessonsForCourse,
-  getProblemCourses,
   extractTOC,
   getCourseCategory,
   toLessonNavItem,
@@ -36,22 +34,14 @@ interface Params {
   params: Promise<{ category: string; courseSlug: string; moduleSlug: string; lessonSlug: string }>;
 }
 
-// Every problem lesson is prerendered to a static file at build time. This is
-// safe for Vercel's per-deployment route limit only because `cacheComponents` is
-// disabled in next.config.ts (see the course lesson page for details).
-export const dynamicParams = false;
+// Render problem pages on demand (ISR) instead of prerendering all problems
+// at build time so the Amplify/Lambda compute bundle stays under the 250 MB
+// limit. Invalid slugs still return 404 via notFound().
+export const dynamicParams = true;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
-  const courses = getProblemCourses();
-  return courses.flatMap((c) => {
-    const category = getCourseCategory(c.slug);
-    return getLessonsForCourse(c.slug).map((l) => ({
-      category,
-      courseSlug: c.slug,
-      moduleSlug: l.moduleSlug,
-      lessonSlug: l.slug,
-    }));
-  });
+  return [];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
