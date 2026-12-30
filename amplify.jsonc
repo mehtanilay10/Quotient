@@ -2,7 +2,7 @@
   "name": "quotient",
   "deploy": {
     "install": "yarn install --frozen-lockfile && yarn db:generate",
-    "build": "npx --yes @aws-amplifygen3/adapter-nextjs",
+    "build": "node scripts/amplify-build.js",
     "output_directory": ".amplify",
   },
 }
