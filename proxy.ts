@@ -4,14 +4,14 @@ import { jwtDecrypt } from "jose";
 import { hkdf } from "@panva/hkdf";
 
 /**
- * Middleware for security policies, the optional site-wide auth gate, and
- * request handling. Runs before routes are matched and can modify the
- * request/response.
+ * Proxy (Next.js 16 Node.js runtime) for security policies, the optional
+ * site-wide auth gate, and request handling. Runs before routes are matched
+ * and can modify the request/response.
  *
  * Auth gate: when SITE_REQUIRE_AUTH=true, every page request must carry a
- * valid Auth.js session JWT or it is redirected to /login at the edge —
- * before the ISR cache is consulted — so anonymous/bot traffic stops
- * generating ISR reads. Default (unset) keeps the site fully public.
+ * valid Auth.js session JWT or it is redirected to /login — before the ISR
+ * cache is consulted — so anonymous/bot traffic stops generating ISR reads.
+ * Default (unset) keeps the site fully public.
  */
 
 const SESSION_COOKIE_NAMES = ["__Secure-authjs.session-token", "authjs.session-token"];
@@ -64,7 +64,7 @@ async function hasValidSession(request: NextRequest): Promise<boolean> {
   return false;
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (isSitePrivate() && !isPublicPath(pathname) && !(await hasValidSession(request))) {
@@ -83,8 +83,8 @@ export async function middleware(request: NextRequest) {
 }
 
 /**
- * Configure which paths the middleware should run on.
- * Matches all paths except static files, API routes that don't need middleware,
+ * Configure which paths the proxy should run on.
+ * Matches all paths except static files, API routes that don't need proxy,
  * and Next.js internal paths.
  */
 export const config = {
