@@ -18,6 +18,7 @@
     "db:migrate": "prisma migrate dev",
     "vercel-build": "node scripts/vercel-build.js",
     "generate:content": "tsx scripts/generate-content-indices.ts",
+    "export:android": "tsx scripts/export-android-assets.ts",
     "prebuild": "npm run generate:content",
     "predev": "npm run generate:content",
     "prepare": "husky"

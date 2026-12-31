@@ -1,11 +1,12 @@
 import { auth } from "@/auth";
-import { getOrCreateUser } from "@/lib/prisma";
+import { getOrCreateUser, type AuthUser } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { type User } from "@prisma/client";
 import { AuthError, DatabaseError } from "@/lib/errorHandler";
 import { logError } from "@/lib/errorHandler";
 import { ensureCsrfCookie, validateCsrf } from "@/lib/csrf";
 import { rateLimit } from "@/lib/rateLimit";
+import { extractBearerToken, verifyMobileToken } from "@/lib/mobileAuth";
 
 export async function getAuthenticatedUser() {
   const session = await auth();
@@ -49,12 +50,31 @@ export function createApiAuthHandler(
       );
     }
 
-    const user = await requireAuthenticatedUser();
-    if (user instanceof NextResponse) {
-      return user;
+    const bearerToken = extractBearerToken(request);
+    let user: AuthUser;
+    let isBearerAuth = false;
+
+    if (bearerToken !== null) {
+      const mobileUser = await verifyMobileToken(bearerToken);
+      if (!mobileUser) {
+        const error = new AuthError("Unauthorized");
+        logError("authMiddleware:bearer", error);
+        return NextResponse.json(
+          { code: error.code, message: error.message },
+          { status: error.statusCode }
+        );
+      }
+      user = mobileUser;
+      isBearerAuth = true;
+    } else {
+      const sessionUser = await requireAuthenticatedUser();
+      if (sessionUser instanceof NextResponse) {
+        return sessionUser;
+      }
+      user = sessionUser;
     }
 
-    if (requireCsrf && request.method !== "GET" && request.method !== "HEAD") {
+    if (!isBearerAuth && requireCsrf && request.method !== "GET" && request.method !== "HEAD") {
       const csrf = validateCsrf(request);
       if (!csrf.valid) {
         const response = NextResponse.json(
@@ -78,9 +98,9 @@ export function createApiAuthHandler(
 
       const response = await handler(databaseUser, request);
 
-      // Ensure the CSRF cookie is present on every response (including errors and GETs).
-      // The client reads this non-httpOnly cookie and echoes it back via the x-csrf-token header.
-      return ensureCsrfCookie(response, request);
+      // Ensure the CSRF cookie is present on every browser response (including errors and GETs).
+      // The web client reads this non-httpOnly cookie and echoes it back via x-csrf-token.
+      return isBearerAuth ? response : ensureCsrfCookie(response, request);
     } catch (error) {
       const appError = new DatabaseError("Failed to load user", error);
       logError("authMiddleware", appError);
